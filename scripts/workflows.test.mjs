@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { test } from 'node:test';
+import { parse } from 'yaml';
+
+const workflow = async name => parse(await readFile('.github/workflows/' + name + '.yml', 'utf8'));
+const ci = await workflow('ci');
+const deploy = await workflow('publicar');
+
+test('CI valida PR e push na main sem escrita nem publicação', () => {
+  assert.deepEqual(ci.on, { pull_request: { branches: ['main'] }, push: { branches: ['main'] } });
+  assert.deepEqual(Object.keys(ci.jobs), ['build']);
+  assert.notEqual(ci.concurrency.group, deploy.concurrency.group);
+  assert.equal(ci.concurrency['cancel-in-progress'], true);
+  assert.equal(deploy.concurrency['cancel-in-progress'], false);
+});
+
+test('validação idêntica nos dois builds, com acesso apenas de leitura', () => {
+  for (const flow of [ci, deploy]) {
+    assert.deepEqual(flow.permissions, { contents: 'read' });
+    assert.deepEqual(flow.jobs.build.permissions, { contents: 'read' });
+  }
+  const steps = ci.jobs.build.steps;
+  assert.deepEqual(deploy.jobs.build.steps.slice(0, -1), steps);
+  assert.equal(steps[0].uses, 'actions/checkout@v5');
+  assert.equal(steps[0].with['persist-credentials'], false);
+  assert.equal(steps[1].uses, 'actions/setup-node@v5');
+  assert.equal(steps[1].with['node-version'], 22);
+  assert.deepEqual(steps.slice(2).map(step => step.run), [
+    'npm ci', 'npm test', 'rm -rf -- dist && npm run build',
+    'npm exec -- playwright install --with-deps chromium', 'npm run test:browser',
+  ]);
+});
+
+test('publicação exclusivamente manual na main, com escrita isolada', () => {
+  assert.deepEqual(Object.keys(deploy.on), ['workflow_dispatch']);
+  assert.deepEqual(Object.keys(deploy.jobs), ['build', 'publicar']);
+  for (const job of Object.values(deploy.jobs)) assert.equal(job.if, "github.ref == 'refs/heads/main'");
+  assert.equal(deploy.jobs.publicar.needs, 'build');
+  assert.deepEqual(deploy.jobs.publicar.permissions, { contents: 'write' });
+});
+
+test('transfere arquivos ocultos e exige dist/.htaccess antes do rsync', () => {
+  const upload = deploy.jobs.build.steps.at(-1);
+  assert.equal(upload.uses, 'actions/upload-artifact@v4');
+  assert.equal(upload.with['include-hidden-files'], true);
+  assert.equal(upload.with.path, 'dist/');
+  const [download, sync] = deploy.jobs.publicar.steps;
+  assert.equal(download.uses, 'actions/download-artifact@v4');
+  assert.equal(download.with.name, upload.with.name);
+  assert.equal(download.with.path, 'dist/');
+  assert.match(sync.run, /^test -s dist\/\.htaccess$[\s\S]*^rsync -a --checksum --delete --exclude \.git dist\//m);
+  assert.match(sync.run, /^git push origin publicacao$/m);
+  assert.doesNotMatch(sync.run, /--force|git push -f/);
+});

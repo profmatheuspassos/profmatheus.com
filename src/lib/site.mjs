@@ -1,0 +1,10 @@
+export const SITE_URL = 'https://profmatheus.com';
+export const LANGUAGE = 'pt-BR';
+export const ARCHIVE_NOTICE = '';
+
+/** @param {string} path */
+export function siteUrl(path) {
+  const url = new URL(path, SITE_URL);
+  if (url.origin !== SITE_URL) throw new Error('URL fora do site.');
+  return url.href;
+}
