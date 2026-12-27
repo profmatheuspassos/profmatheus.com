@@ -1,0 +1,46 @@
+# WordPress, backups e material de trabalho privado
+*.[xX][mM][lL]
+*.[xX][mM][lL].*
+*.wxr
+*.sql
+*.sql.*
+*.wpress
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+wp-content/
+uploads/
+wp-export-tmp/
+dpo-na-pratica-site/
+tese_doutorado/
+backups/
+exports/
+tmp/
+temp/
+*.local.json
+.env*
+*.pem
+*.key
+
+# Node, Astro, Pagefind e verificações
+node_modules/
+dist/
+.astro/
+.vite/
+.pagefind/
+coverage/
+*.tsbuildinfo
+*.log
+
+# Editores e sistema
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*.tmp
+*.bak
+*~
