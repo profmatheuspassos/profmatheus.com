@@ -8,3 +8,9 @@ export function siteUrl(path) {
   if (url.origin !== SITE_URL) throw new Error('URL fora do site.');
   return url.href;
 }
+
+export const SITE_NAME = 'profmatheus.com';
+export const NAVIGATION = [
+  { href: '/', label: 'Início' },
+  { href: '/buscar/', label: 'Buscar' },
+];

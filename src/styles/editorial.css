@@ -1,0 +1,46 @@
+@layer components {
+  .data, .interna > h1 + .data {
+    font-size: var(--text-pequeno);
+    line-height: var(--text-pequeno--line-height);
+    color: var(--texto-secundario);
+    margin-top: .75rem;
+  }
+  .prose :is(p, ul, ol, table, blockquote, pre, figure, hr) { margin-bottom: 1.25rem; }
+  .prose :is(h2,h3,h4,h5,h6) { margin: 3rem 0 1rem; }
+  .prose h2, .cartao h2 {
+    font-size: var(--text-subtitulo);
+    line-height: var(--text-subtitulo--line-height);
+    letter-spacing: -.015em;
+    font-weight: 750;
+  }
+  .prose h3 { font-size: var(--text-destaque); line-height: var(--text-destaque--line-height); }
+  .prose ul { list-style: disc; padding-left: 1.25rem; }
+  .prose ol { list-style: decimal; padding-left: 2rem; }
+  .prose li { margin-bottom: .5rem; }
+  .prose li::marker { color: var(--texto-secundario); font-weight: 650; }
+  .prose blockquote { border-left: 3px solid var(--destaque); padding-left: 1.25rem; }
+  .prose :is(pre, code) { background: var(--superficie); font-size: .9375rem; }
+  .prose :not(pre) > code { padding: .125rem .25rem; border-radius: .25rem; }
+  .prose pre { padding: 1rem 1.25rem; border-radius: var(--radius-cartao); white-space: pre-wrap; }
+  .prose :is(hr, .footnotes, [data-footnotes]) { border-top: 1px solid var(--divisoria); }
+  .prose :is(figcaption, .footnotes, [data-footnotes]) {
+    color: var(--texto-secundario);
+    font-size: var(--text-pequeno);
+    padding-top: .75rem;
+  }
+  .prose img { max-width: 100%; height: auto; }
+  .prose table { width: 100%; border-collapse: collapse; font-size: var(--text-pequeno); }
+  .prose :is(th, td) {
+    vertical-align: top;
+    text-align: left;
+    padding: .75rem .75rem .75rem 0;
+    border-bottom: 1px solid var(--divisoria);
+  }
+  .prose th { font-weight: 650; }
+  @media screen and (max-width: 42rem) {
+    .prose table { display: block; overflow-x: auto; }
+  }
+  .lista-posts { display: grid; gap: 1.25rem; }
+  .cartao { background: var(--superficie); padding: 1.5rem; border-radius: var(--radius-cartao); }
+  .cartao p + p { margin-top: .75rem; }
+}

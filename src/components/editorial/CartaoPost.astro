@@ -1,0 +1,13 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { postRoute } from '../../lib/post-route.mjs';
+import DataPublicacao from './DataPublicacao.astro';
+
+interface Props { post: CollectionEntry<'posts'>['data'] }
+const { post } = Astro.props;
+---
+<article class="cartao">
+  <h2><a href={postRoute(post)}>{post.title}</a></h2>
+  <DataPublicacao pubDate={post.pubDate} />
+  {post.description && <p>{post.description}</p>}
+</article>

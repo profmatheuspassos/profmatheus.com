@@ -1,6 +1,6 @@
 # Pendências
 
-## Decisões fechadas nas Sessões 1 e 1.5
+## Decisões fechadas nas Sessões 1, 1.5 e 2
 
 As escolhas abaixo substituem as alternativas ainda apresentadas como abertas nos documentos de descoberta. A data e as evidências constam no [histórico](historico.md).
 
@@ -17,6 +17,11 @@ As escolhas abaixo substituem as alternativas ainda apresentadas como abertas no
 | S1.5-B | A | Atualizar Astro e Vite sem acrescentar dependências ou mudar os demais pacotes diretos. |
 | S1.5-C | A | Usar Node ≥ 22.23.4 e manter a série 22 nos workflows. |
 | S1.5-D | A | Usar Sätteri e testar imagens em Markdown e HTML bruto. |
+| S2-A | A | Tema do sistema, escolha manual persistida e inicialização antecipada com hash da CSP. |
+| S2-B | A | Layouts, cartões e rotas preparados. Somente a raiz, a busca e a 404 geram HTML. |
+| S2-C | A | Inter Variable 5.3.0 local em WOFF2, latino e latino estendido. |
+| S2-D | A | Menu configurável com Início e Buscar, mais controle de tema. |
+| S2-E | A | Aviso exclusivo do rodapé controlado por `ARCHIVE_NOTICE`, vazio nesta entrega. |
 
 ## Decisões em aberto
 
@@ -61,13 +66,15 @@ O Astro carrega o SVGO ao executar o otimizador. O projeto mantém `experimental
 
 O executor e o revisor devem repetir a auditoria e verificar as cadeias a cada mudança da árvore, novo aviso ou correção disponível e antes de habilitar qualquer otimização SVG. Manter o recurso desativado até nova avaliação. Retirar a exceção quando os avisos desaparecerem. Qualquer exposição ativa ou alerta adicional exige avaliação própria.
 
+Na Sessão 2, as auditorias JSON anteriores e posteriores à instalação exata de `@fontsource-variable/inter@5.3.0` e após a reinstalação limpa apresentaram os mesmos nove GHSAs, severidades e pacotes afetados. O lockfile acrescentou apenas a fonte. A exceção S1.5-A permanece inalterada.
+
 **Produção continua bloqueada.** Não disparar `publicar.yml`. Manter o fluxo manual restrito à `main`, validar mídias antes do processamento e sanitizar HTML externo antes da importação. O tratamento de imagens pelo Sätteri cobre somente parte desse trabalho.
 
 A inspeção do Playwright confirmou que, com `CHROMIUM_PATH` ausente ou vazio, o teste usa o Chromium gerenciado pelo Playwright. Confirmar esse comportamento no GitHub Actions ao abrir o PR.
 
 | Estado | Responsável | Evidência necessária |
 | --- | --- | --- |
-| Em revisão | Executor e revisor | Conferir o lockfile, a exceção S1.5-A e o processamento de imagens antes do merge. |
+| Em revisão | Executor e revisor | Conferir a alteração da fonte no lockfile, a exceção S1.5-A e os hashes do build na revisão da Sessão 2. |
 | A confirmar | Matheus e revisor | Conferir o resultado da CI no PR e após o merge. Confirmar permissões de escrita restritas à publicação e proteção da branch de destino. |
 | A confirmar | Matheus e executor | Conferir DNS, TLS dos dois hosts e comportamento do servidor para 301, HSTS, CSP, MIME, cache e 404 na homologação. |
 | A confirmar | Matheus | Confirmar acesso, backup restaurável, diretório de destino e vínculo da Hostinger com `publicacao`. Validar a transferência do .htaccess e só ativar o gatilho automático na virada aprovada. |
@@ -78,8 +85,9 @@ A raiz permanece reservada para a página 177212, com corpo próprio. A listagem
 
 | Estado | Responsável | Próxima ação e evidência de conclusão |
 | --- | --- | --- |
-| A revisar | Revisor e Matheus | Revisar a migração da Sessão 1.5 e os testes de Markdown e HTML bruto antes do merge. |
-| Aberta | Executor da Sessão 2 | Após o merge da Sessão 1.5, planejar identidade visual, acessibilidade e aviso exclusivo do rodapé. Validar o aviso com texto e vazio. |
+| Integrada | Sessão 1.5 | Merge confirmado em `de0d037`. |
+| Validada localmente | Executor da Sessão 2 | 35 testes, três páginas, duas fontes, dois estados do aviso, Playwright e 30 telas conferidas. Aguardar revisão independente e CI. |
+| Aberta | Executor da Sessão 3 | Ao introduzir Markdown aprovado, atualizar a lista de saídas e as contagens do índice nos verificadores. Conferir a raiz 177212, as páginas hierárquicas e os posts diários com conteúdo real. |
 | Aberta | Matheus e executor da sessão 3 | Comparar os seis casos incompletos, tratar dados protegidos, 85 diferenças de dia UTC e recursos dinâmicos. Demonstrar paridade de 810 registros. |
 | Aberta | Matheus e executor da sessão 4 | Confirmar backup, tamanho, licenças e privacidade. Revisar 38 IDs de destaque ausentes, colisões com privados, caminho repetido, ícone e host legado. |
 | Aberta | Executor das sessões 5 e 6 | Conferir menus, termos, regras antigas, paginação, arquivos, feeds e rotas reais. Demonstrar equivalência após 301. |

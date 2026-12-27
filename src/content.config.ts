@@ -1,8 +1,24 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
-import { glob } from 'astro/loaders';
+import { glob, type Loader } from 'astro/loaders';
 import { isLocalDate, isSlug } from './lib/post-route.mjs';
 import { isPagePath } from './lib/page-route.mjs';
+import { onlyPlaceholder } from './lib/editorial.mjs';
+
+// Uma coleção reservada ainda não tem Markdown. No dev, manter o watcher do glob.
+function markdown(name: 'posts' | 'pages'): Loader {
+  const loader = glob({ base: './src/content/' + name, pattern: '**/*.md' });
+  return {
+    ...loader,
+    async load(context) {
+      if (!context.watcher && onlyPlaceholder(name)) {
+        context.store.clear();
+        return;
+      }
+      await loader.load(context);
+    },
+  };
+}
 
 const common = z.object({
   title: z.string(),
@@ -13,7 +29,7 @@ const common = z.object({
 });
 
 const posts = defineCollection({
-  loader: glob({ base: './src/content/posts', pattern: '**/*.md' }),
+  loader: markdown('posts'),
   schema: common.extend({
     slug: z.string().refine(isSlug),
     categories: z.array(z.string()).default([]),
@@ -22,7 +38,7 @@ const posts = defineCollection({
 });
 
 const pages = defineCollection({
-  loader: glob({ base: './src/content/pages', pattern: '**/*.md' }),
+  loader: markdown('pages'),
   schema: common.extend({ path: z.string().refine(isPagePath) }),
 });
 

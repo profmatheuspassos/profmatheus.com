@@ -1,0 +1,9 @@
+---
+import { ARCHIVE_NOTICE, SITE_NAME } from '../../lib/site.mjs';
+---
+<footer class="rodape">
+  <div class="margem estrutura">
+    <strong>{SITE_NAME}</strong>
+    {ARCHIVE_NOTICE && <p data-aviso>{ARCHIVE_NOTICE}</p>}
+  </div>
+</footer>
