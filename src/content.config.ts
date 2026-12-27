@@ -21,6 +21,7 @@ function markdown(name: 'posts' | 'pages'): Loader {
 }
 
 const common = z.object({
+  wordpressId: z.number().int().positive().optional(),
   title: z.string(),
   description: z.string().optional(),
   pubDate: z.string().refine(isLocalDate, 'Informe uma data local em AAAA-MM-DD.'),

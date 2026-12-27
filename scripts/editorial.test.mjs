@@ -20,7 +20,7 @@ test('publicações têm ordem decrescente de data com desempate por id', () => 
 });
 
 test('as coleções reservadas não criam caminhos estáticos', async () => {
-  assert.deepEqual(await collectionPaths(() => assert.fail('Coleção ainda vazia')), {
+  assert.deepEqual(await collectionPaths(() => assert.fail('Coleção ainda vazia'), () => true), {
     postPaths: [], pagePaths: [],
   });
 });

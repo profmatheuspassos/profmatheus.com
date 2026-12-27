@@ -56,8 +56,8 @@ export function onlyPlaceholder(name) {
 }
 
 /** @param {typeof import('astro:content').getCollection} getCollection */
-export async function collectionPaths(getCollection) {
-  const posts = onlyPlaceholder('posts') ? [] : await getCollection('posts');
-  const pages = onlyPlaceholder('pages') ? [] : await getCollection('pages');
+export async function collectionPaths(getCollection, empty = onlyPlaceholder) {
+  const posts = empty('posts') ? [] : await getCollection('posts');
+  const pages = empty('pages') ? [] : await getCollection('pages');
   return editorialPaths(posts, pages);
 }

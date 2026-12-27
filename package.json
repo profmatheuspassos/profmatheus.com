@@ -15,7 +15,8 @@
     "build:htaccess": "node scripts/gerar-htaccess.mjs",
     "check:build": "node scripts/conferir-build.mjs",
     "test:browser": "node scripts/conferir-busca.mjs",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "importar:wordpress": "node scripts/importar-wordpress.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.0",
@@ -26,8 +27,10 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@mixmark-io/domino": "2.2.0",
+    "fast-xml-parser": "5.12.2",
     "pagefind": "1.6.0",
     "playwright": "1.56.1",
+    "turndown": "7.2.5",
     "typescript": "5.9.3",
     "vite": "8.4.6",
     "yaml": "2.9.1"

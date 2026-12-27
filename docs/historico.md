@@ -1,5 +1,19 @@
 # Histórico do profmatheus.com
 
+## 2026-12-27 · Sessão 3A · Importador WordPress e piloto
+
+A branch `feat/sessao-3a-importador-piloto` partiu de `0667494533f838d1ce5f47d8eccfff478c87797d`. A divisão da Sessão 3 reservou a carga integral para a 3B. O WXR 1.2 da revisão registrada no inventário foi lido fora do projeto e a referência temporária foi removida.
+
+**Importação.** O comando `npm run importar:wordpress -- --help` documenta as opções. Informe o arquivo externo por `--xml` ou pela variável de ambiente indicada na ajuda. Sem IDs, a simulação só conta os elegíveis. Para o piloto, use `--ids 8,177261,183315,1651,1661,2212,2644,2942,163698,3407,3424,177581,177639,180665` com um modo por execução. A sequência `--dry-run`, `--write` e duas execuções de `--check` confirmou 810 elegíveis, 11 posts e três páginas selecionados e arquivos idênticos. O importador recusa arquivos divergentes e valida a seleção contra o inventário. A CI usa o Markdown versionado e testes com dados sintéticos.
+
+**Conteúdo.** O importador preserva títulos, dias locais, caminhos, taxonomias, links e referências de imagens. Reconstrói HTML permitido, trata parágrafos clássicos, blocos Gutenberg e shortcodes e substitui incorporações ativas por referências estáticas. O campo `wordpressId` é obrigatório na geração e opcional no esquema comum. O Sätteri neutraliza também imagens dos uploads legados da própria origem. O verificador limita as exceções de links históricos a destinos e publicações específicos. A raiz provisória, as rotas, os layouts e o CSS permanecem iguais.
+
+**Dependências.** Node 24.22.3 e npm 11.19.1. As dependências de desenvolvimento fast-xml-parser 5.12.2 e turndown 7.2.5 foram fixadas. Antes e depois da instalação e após novo `npm ci`, os relatórios de vulnerabilidades foram idênticos. A auditoria retornou código 1 com os nove GHSAs de S1.5-A, dois altos e sete moderados, sem críticos. As cadeias de SVGO 4.1.0 foram conferidas com `npm explain`. O otimizador continua desativado.
+
+**Validação local.** Passaram 49 testes, incluindo 13 do importador. O Astro verificou 38 arquivos com zero erros, zero avisos e duas sugestões sobre a API obsoleta `XMLValidator`. A validação estrutural foi mantida com o pacote aprovado. O build limpo e a segunda conferência validaram 17 HTMLs e 15 documentos em pt-br no Pagefind 1.6.0. O Chromium local 156.0.8078.79 com Playwright 1.56.1 exercitou as 17 rotas nos dois temas e em cinco larguras, impressão, teclado, persistência e busca com zero, um e três resultados. A CSP veio do artefato. Não houve violações, workers, requisições externas automáticas ou transmissão dos termos pesquisados.
+
+A revisão independente e a CI do PR continuam pendentes. D5, D6, S3-C e a paridade integral ficam para a 3B. Mídias aguardam a Sessão 4. Produção segue bloqueada.
+
 ## 2026-12-27 · Sessão 2 · Identidade visual e layouts
 
 A branch `feat/sessao-2-identidade-visual` partiu de `origin/main` em `de0d037f3115c96c8ad5ffdb09150939172d0fec`. A referência visual foi `tese_doutorado` em `7af4cdfbd02fcc1142ef471d14ef60bfd1a216ee`. As cinco decisões da Sessão 2 receberam a opção A.
