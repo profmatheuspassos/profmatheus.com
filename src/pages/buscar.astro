@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Buscar | profmatheus.com">
+  <h1>Buscar no acervo</h1>
+  <p id="privacidade">A busca é feita neste navegador. Os termos ficam no dispositivo.</p>
+  <form role="search" hidden>
+    <label for="termo">Termo de busca</label>
+    <input class="border" id="termo" type="search" required autocomplete="off"
+      spellcheck="false" aria-describedby="privacidade" />
+    <button class="border" type="submit">Buscar</button>
+  </form>
+  <noscript>Ative o JavaScript para pesquisar.</noscript>
+  <p role="status"></p>
+  <ul aria-label="Resultados"></ul>
+  <a class="underline" href="/">Voltar ao início</a>
+
+  <script>
+    const form = document.querySelector('form')!;
+    const input = document.querySelector('input')!;
+    const status = document.querySelector('[role=status]')!;
+    const list = document.querySelector('ul')!;
+
+    async function loadIndex() {
+      const path = '/pagefind/pagefind.js';
+      const module = await import(/* @vite-ignore */ path);
+      const index = module.createInstance({ noWorker: true });
+      await index.init();
+      return index;
+    }
+
+    let pending: ReturnType<typeof loadIndex> | undefined;
+    let revision = 0;
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const term = input.value.trim();
+      const request = ++revision;
+      list.replaceChildren();
+      if (!term) {
+        status.textContent = 'Informe um termo de busca.';
+        return;
+      }
+      status.textContent = 'Buscando…';
+      try {
+        pending ??= loadIndex();
+        const { results } = await (await pending).search(term);
+        const items = document.createDocumentFragment();
+        for (const result of results) {
+          const { url, meta } = await result.data();
+          const target = new URL(url, location.origin);
+          if (target.origin !== location.origin) throw new Error('Destino inválido.');
+          const link = document.createElement('a');
+          link.href = target.href;
+          link.textContent = meta.title;
+          link.className = 'underline';
+          const item = document.createElement('li');
+          item.append(link);
+          items.append(item);
+        }
+        if (request !== revision) return;
+        list.append(items);
+        status.textContent = results.length === 0 ? 'Nenhum resultado.' :
+          results.length === 1 ? '1 resultado.' : results.length + ' resultados.';
+      } catch {
+        if (request !== revision) return;
+        pending = undefined;
+        status.textContent = 'Não foi possível buscar. Tente novamente.';
+      }
+    });
+    form.hidden = false;
+  </script>
+</Base>
