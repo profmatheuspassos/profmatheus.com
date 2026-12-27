@@ -8,7 +8,8 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  markdown: { syntaxHighlight: false, rehypePlugins: [adaptarMarkdown] },
+  markdown: { syntaxHighlight: false },
+  integrations: [adaptarMarkdown],
   vite: {
     plugins: [tailwindcss()],
     build: {

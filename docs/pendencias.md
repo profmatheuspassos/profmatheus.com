@@ -1,6 +1,6 @@
 # Pendências
 
-## Decisões fechadas na Sessão 1
+## Decisões fechadas nas Sessões 1 e 1.5
 
 As escolhas abaixo substituem as alternativas ainda apresentadas como abertas nos documentos de descoberta. A data e as evidências constam no [histórico](historico.md).
 
@@ -12,7 +12,11 @@ As escolhas abaixo substituem as alternativas ainda apresentadas como abertas no
 | S1-B | A | CI em PR e push na `main`. Publicação manual apenas pela `main` até a virada aprovada na Sessão 8. |
 | S1-C | A | Playwright e Chromium validam a busca com a CSP do build. |
 | S1-D | Concluída | Diagnóstico dos avisos do npm, das dependências afetadas e da exposição no site e no build. |
-| S1-E | B | Exceção temporária para manter as versões fixas neste PR. Avaliar a atualização na Sessão 1.5, antes da Sessão 2. |
+| S1-E | B | Exceção do Astro 5 encerrada na Sessão 1.5. |
+| S1.5-A | A | Aceitar apenas os nove avisos do otimizador SVG desativado, conforme a seção de segurança. |
+| S1.5-B | A | Atualizar Astro e Vite sem acrescentar dependências ou mudar os demais pacotes diretos. |
+| S1.5-C | A | Usar Node ≥ 22.23.4 e manter a série 22 nos workflows. |
+| S1.5-D | A | Usar Sätteri e testar imagens em Markdown e HTML bruto. |
 
 ## Decisões em aberto
 
@@ -27,20 +31,43 @@ As [opções completas](plano-migracao.md#decisões-de-matheus) orientam a revis
 
 ## Segurança e operação
 
-**S1-D.** O `npm audit` agrupou 27 avisos de segurança em nove pacotes da árvore de `astro@5.18.2`. O Astro recebeu classificação crítica pelo [GHSA-26w7-cxv4-gfx2](https://github.com/advisories/GHSA-26w7-cxv4-gfx2), que envolve possível execução de código ao otimizar AVIF não confiável via Sharp. Os cinco pacotes de severidade alta são `css-select`, `domutils`, `sharp`, `zod` e `zod-to-ts`. Outros dois pacotes têm severidade moderada e um, baixa. Não foi identificado caminho de exploração pública direta no `dist/` técnico atual. O risco de processar entradas externas no build permanece.
+### Exceção encerrada do Astro 5
 
-**S1-E = B.** A exceção vale para a base técnica da Sessão 1. Enquanto o projeto usar `astro@5.18.2`, aplicar as quatro medidas de contenção.
+Na Sessão 1, S1-D identificou 27 avisos em nove pacotes. S1-E permitiu temporariamente `astro@5.18.2` com `sharp@0.34.5`. O upgrade para `astro@7.5.3` com `sharp@0.35.6` eliminou o crítico [GHSA-26w7-cxv4-gfx2](https://github.com/advisories/GHSA-26w7-cxv4-gfx2) de AVIF e encerrou essa exceção. O [histórico](historico.md) preserva as medidas da época.
 
-1. Não publicar em produção. Manter `publicar.yml` exclusivamente em `workflow_dispatch` e não o disparar.
-2. Não processar imagens não confiáveis com `sharp@0.34.5`.
-3. Manter `experimental.svgo` desativado.
-4. Sanitizar o HTML externo antes de incorporá-lo.
+### Exceção vigente de S1.5-A
+
+O comando `npm audit --audit-level=high` retorna **código 1**. Há zero críticos e nove avisos individuais, dois altos e sete moderados. Por propagação, o npm contabiliza cinco pacotes afetados, dois altos (`domutils` e `css-select`) e três moderados (`css-what`, `svgo` e `astro`).
+
+A exceção cobre exclusivamente os avisos abaixo nas cadeias confirmadas por `npm explain`.
+
+- **C1** — `astro@7.5.3 → svgo@4.1.0 → css-select@6.0.0 → domutils@3.2.2`.
+- **C2** — `astro@7.5.3 → svgo@4.1.0 → css-what@7.0.0`.
+- **C3** — `astro@7.5.3 → svgo@4.1.0 → css-select@6.0.0 → css-what@7.0.0`.
+
+| Aviso | Severidade | Cadeia | Impacto |
+| --- | --- | --- | --- |
+| [GHSA-42h4-gpjh-8xhf](https://github.com/advisories/GHSA-42h4-gpjh-8xhf) | Alta | C1 | CPU excessiva em `removeSubsets()` |
+| [GHSA-67qx-9g9r-35qr](https://github.com/advisories/GHSA-67qx-9g9r-35qr) | Alta | C1 | Multiplicação de objetos de mídia em `getFeed()` |
+| [GHSA-qx47-vpjg-465w](https://github.com/advisories/GHSA-qx47-vpjg-465w) | Moderada | C1 | Custo quadrático em buscas |
+| [GHSA-f3vc-4w2g-4762](https://github.com/advisories/GHSA-f3vc-4w2g-4762) | Moderada | C1 | Estouro de pilha ao extrair texto |
+| [GHSA-5pwf-qwq7-cwxj](https://github.com/advisories/GHSA-5pwf-qwq7-cwxj) | Moderada | C1 | Estouro de pilha em consultas |
+| [GHSA-pvqx-4ghw-x6gp](https://github.com/advisories/GHSA-pvqx-4ghw-x6gp) | Moderada | C1 | Custo quadrático ao comparar posições |
+| [GHSA-4x64-245j-54h4](https://github.com/advisories/GHSA-4x64-245j-54h4) | Moderada | C2 e C3 | Injeção de delimitadores CSS |
+| [GHSA-2xp8-p559-r942](https://github.com/advisories/GHSA-2xp8-p559-r942) | Moderada | C2 e C3 | Estouro de pilha ao analisar seletores |
+| [GHSA-9j36-46c5-8qff](https://github.com/advisories/GHSA-9j36-46c5-8qff) | Moderada | C2 e C3 | Estouro de pilha ao serializar seletores |
+
+O Astro carrega o SVGO ao executar o otimizador. O projeto mantém `experimental.svgOptimizer` desativado e não chama `svgoOptimizer()`. Não foi identificado caminho ativo para esses avisos no build ou no site estático. A resolução usa o lockfile, sem `overrides` nem `resolutions`.
+
+O executor e o revisor devem repetir a auditoria e verificar as cadeias a cada mudança da árvore, novo aviso ou correção disponível e antes de habilitar qualquer otimização SVG. Manter o recurso desativado até nova avaliação. Retirar a exceção quando os avisos desaparecerem. Qualquer exposição ativa ou alerta adicional exige avaliação própria.
+
+**Produção continua bloqueada.** Não disparar `publicar.yml`. Manter o fluxo manual restrito à `main`, validar mídias antes do processamento e sanitizar HTML externo antes da importação. O tratamento de imagens pelo Sätteri cobre somente parte desse trabalho.
 
 A inspeção do Playwright confirmou que, com `CHROMIUM_PATH` ausente ou vazio, o teste usa o Chromium gerenciado pelo Playwright. Confirmar esse comportamento no GitHub Actions ao abrir o PR.
 
 | Estado | Responsável | Evidência necessária |
 | --- | --- | --- |
-| Programada | Executor e revisor da Sessão 1.5 | Em branch e PR próprios, avaliar Astro 7.5.3, Node ≥ 22.23.4, Vite 8 e Zod 4. Repetir a auditoria, o build e os testes, incluindo Chromium. Verificar se persistem avisos transitivos de `svgo@^4.1.0`. |
+| Em revisão | Executor e revisor | Conferir o lockfile, a exceção S1.5-A e o processamento de imagens antes do merge. |
 | A confirmar | Matheus e revisor | Conferir o resultado da CI no PR e após o merge. Confirmar permissões de escrita restritas à publicação e proteção da branch de destino. |
 | A confirmar | Matheus e executor | Conferir DNS, TLS dos dois hosts e comportamento do servidor para 301, HSTS, CSP, MIME, cache e 404 na homologação. |
 | A confirmar | Matheus | Confirmar acesso, backup restaurável, diretório de destino e vínculo da Hostinger com `publicacao`. Validar a transferência do .htaccess e só ativar o gatilho automático na virada aprovada. |
@@ -51,8 +78,8 @@ A raiz permanece reservada para a página 177212, com corpo próprio. A listagem
 
 | Estado | Responsável | Próxima ação e evidência de conclusão |
 | --- | --- | --- |
-| A revisar | Revisor e Matheus | Revisar a base técnica da Sessão 1, seus testes e as limitações registradas antes do merge. |
-| Aberta | Executor da Sessão 2 | Após a avaliação da Sessão 1.5, planejar identidade visual, acessibilidade e aviso exclusivo do rodapé. Validar o aviso com texto e vazio. |
+| A revisar | Revisor e Matheus | Revisar a migração da Sessão 1.5 e os testes de Markdown e HTML bruto antes do merge. |
+| Aberta | Executor da Sessão 2 | Após o merge da Sessão 1.5, planejar identidade visual, acessibilidade e aviso exclusivo do rodapé. Validar o aviso com texto e vazio. |
 | Aberta | Matheus e executor da sessão 3 | Comparar os seis casos incompletos, tratar dados protegidos, 85 diferenças de dia UTC e recursos dinâmicos. Demonstrar paridade de 810 registros. |
 | Aberta | Matheus e executor da sessão 4 | Confirmar backup, tamanho, licenças e privacidade. Revisar 38 IDs de destaque ausentes, colisões com privados, caminho repetido, ícone e host legado. |
 | Aberta | Executor das sessões 5 e 6 | Conferir menus, termos, regras antigas, paginação, arquivos, feeds e rotas reais. Demonstrar equivalência após 301. |

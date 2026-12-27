@@ -4,13 +4,13 @@ Acervo estático em português do Brasil para preservar textos, páginas, datas 
 
 ## Estado da migração
 
-A Sessão 1 prepara o projeto e a validação automatizada. A saída tem uma página inicial técnica temporária, a busca em `/buscar/` e uma página de erro em `/404.html`. As coleções estão vazias. O mapa descreve 779 posts e 31 páginas que serão migrados em etapas posteriores.
+A Sessão 1.5 atualiza a base técnica e mantém a validação automatizada. A saída tem uma página inicial técnica temporária, a busca em `/buscar/` e uma página de erro em `/404.html`. As coleções estão vazias. O mapa descreve 779 posts e 31 páginas que serão migrados em etapas posteriores.
 
 A raiz fica reservada à página 177212. Os posts usarão `/AAAA/MM/DD/slug/` com a data local original. As páginas poderão ter vários segmentos e manterão a barra final. Links históricos podem apontar a outros sites. Não há servidor de aplicação, comentários ou execução de plugins do WordPress.
 
 ## Requisitos e instalação
 
-Use Node.js 22.19.0 ou superior e npm. O projeto usa Astro 5.18.2, TypeScript 5.9.3 em modo estrito, Vite 6.4.6, Tailwind CSS 4.3.5, Pagefind 1.6.0 e Playwright 1.56.1. As coleções usam Zod via `astro:content`. O lockfile fixa a árvore de dependências.
+Use Node.js 22.23.4 ou superior e npm 9.6.5 ou superior. A CI usa a série 22 LTS. O projeto usa Astro 7.5.3, TypeScript 5.9.3 em modo estrito, Vite 8.4.6, Tailwind CSS 4.3.5, Pagefind 1.6.0 e Playwright 1.56.1. As coleções usam Zod 4 via `astro/zod`. O lockfile fixa a árvore de dependências.
 
 ```sh
 npm ci
@@ -62,6 +62,12 @@ npm run preview
 
 Abra o endereço indicado pelo Astro. Encerre a prévia com Ctrl+C. Os avisos do carregador de coleções vazias são esperados nesta etapa.
 
+## Markdown e HTML embutido
+
+A integração local em `src/lib/markdown.mjs` registra um visitante HAST no Sätteri, o processador padrão do Astro 7. Por padrão, o Sätteri preserva o HTML bruto em nós opacos. Com `features.rawHtml: true`, ele interpreta as tags antes da visita, normaliza atributos e pode alterar a serialização. O visitante aplica a mesma regra às imagens de Markdown e às tags `<img>` do WordPress.
+
+Imagens da própria origem permanecem no documento. Uma imagem HTTP ou HTTPS externa vira um link com o texto alternativo. Dentro de um link existente, somente o texto substitui a imagem externa e o destino original é preservado. Fontes inválidas ou de outros protocolos viram texto. Ainda é necessário sanitizar o HTML externo antes da importação.
+
 ## Busca local e privacidade
 
 Use a prévia após o build. O servidor de desenvolvimento não gera o índice. Pesquise por `acervoteste` para encontrar a página inicial. O Pagefind carrega JavaScript, WebAssembly e partes do índice da própria origem e pesquisa no navegador com `noWorker: true`. A página de busca e a página de erro ficam fora do índice.
@@ -69,6 +75,8 @@ Use a prévia após o build. O servidor de desenvolvimento não gera o índice. 
 O teste de navegador usa um servidor temporário de loopback, aplica a CSP de `dist/.htaccess` e verifica teclado, navegação, consultas com e sem resultados e ausência de termos nas requisições HTTP.
 
 ## Segurança e hospedagem
+
+O upgrade eliminou o alerta crítico de AVIF. A auditoria ainda retorna código 1 por nove avisos transitivos na árvore do SVGO. Mantenha `experimental.svgOptimizer` desativado e confira a [exceção e os critérios de revisão](docs/pendencias.md#segurança-e-operação). A publicação em produção continua vedada.
 
 O domínio canônico é `https://profmatheus.com`. O servidor deverá encaminhar HTTP e o host com www em um único 301, preservando caminho e consulta. A política HSTS vale por um ano exclusivamente em HTTPS e apenas para o host atendido.
 
