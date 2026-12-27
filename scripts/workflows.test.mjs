@@ -25,7 +25,7 @@ test('validação idêntica nos dois builds, com acesso apenas de leitura', () =
   assert.equal(steps[0].uses, 'actions/checkout@v5');
   assert.equal(steps[0].with['persist-credentials'], false);
   assert.equal(steps[1].uses, 'actions/setup-node@v5');
-  assert.equal(steps[1].with['node-version'], 22);
+  assert.equal(steps[1].with['node-version'], '22');
   assert.deepEqual(steps.slice(2).map(step => step.run), [
     'npm ci', 'npm test', 'rm -rf -- dist && npm run build',
     'npm exec -- playwright install --with-deps chromium', 'npm run test:browser',

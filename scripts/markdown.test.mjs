@@ -1,36 +1,94 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { adaptarMarkdown } from '../src/lib/markdown.mjs';
+import domino from '@mixmark-io/domino';
+import { validateConfig } from 'astro/config';
+import settings from '../astro.config.mjs';
+import { substituirImagem } from '../src/lib/markdown.mjs';
 
-const image = src => ({ type: 'element', tagName: 'img', properties: { src, alt: 'Ilustração' } });
-function transform(...children) {
-  const root = { type: 'root', children };
-  adaptarMarkdown()(root);
-  return root.children;
-}
+const remote = 'https://example.org/a.png?id=1&id=2&si=a%20b#parte';
 
-test('preserva links históricos, consultas repetidas, codificação e âncoras', () => {
-  for (const href of ['http://example.org/a?id=1&id=2&si=a%20b#parte', 'https://example.org/?ref=livro',
-    '//example.org/?utm_medium=arquivo', '/pai/filha/#nota', '#seção']) {
-    const link = { type: 'element', tagName: 'a', properties: { href } };
-    assert.equal(transform(link)[0].properties.href, href);
+test('a regra mantém imagens HTTPS da origem e caminhos locais', () => {
+  for (const src of ['/figura.png', 'foto.jpg', 'https://profmatheus.com/a.png']) {
+    assert.equal(substituirImagem(src, 'Foto', false), undefined);
   }
 });
 
-test('mantém imagem local e converte imagem remota em link com texto alternativo', () => {
-  const src = 'https://example.org/figura.png?id=3#parte';
-  const [local, remote] = transform(image('/figura.png'), image(src));
-  assert.equal(local.properties.src, '/figura.png');
-  assert.equal(remote.tagName, 'a');
-  assert.equal(remote.properties.href, src);
-  assert.equal(remote.children[0].value, 'Ilustração');
+test('a regra mantém o endereço remoto original e evita links aninhados', () => {
+  for (const src of [remote, '//example.org/a', 'http://example.org/b']) {
+    const link = substituirImagem(src, 'Foto', false);
+    assert.equal(link.tagName, 'a');
+    assert.equal(link.properties.href, src);
+    assert.deepEqual(link.children, [{ type: 'text', value: 'Foto' }]);
+    assert.deepEqual(substituirImagem(src, 'Foto', true), link.children[0]);
+  }
 });
 
-test('evita links aninhados e descarta protocolos inadequados em imagens', () => {
-  const link = { type: 'element', tagName: 'a', properties: { href: '/texto/' },
-    children: [image('//example.org/a')] };
-  const [outer, invalid] = transform(link, image('javascript:void(0)'));
-  assert.equal(outer.children[0].type, 'text');
-  assert.equal(outer.properties.href, '/texto/');
-  assert.equal(invalid.type, 'text');
+test('a regra usa texto para fontes ausentes, inválidas ou de protocolo não permitido', () => {
+  for (const src of [undefined, '', 'https://[', 'javascript:void(0)', 'data:image/png;base64,AA==']) {
+    assert.deepEqual(substituirImagem(src, '', false), { type: 'text', value: 'Imagem externa' });
+  }
+});
+
+// Usa o processador resolvido pelo Astro e a integração registrada no projeto.
+const config = await validateConfig(settings, '.', 'build');
+const processor = config.markdown.processor;
+assert.equal(processor.name, 'satteri');
+const integration = config.integrations.find(item => item.name === 'acervo-markdown');
+await integration.hooks['astro:config:setup']({ config });
+const renderer = await processor.createRenderer(config.markdown);
+
+async function render(markdown) {
+  const { code } = await renderer.render(markdown);
+  return domino.createDocument(code).body;
+}
+
+test('Sätteri preserva links históricos, consultas repetidas, codificação e âncoras', async () => {
+  for (const href of ['http://example.org/a?id=1&id=2&si=a%20b#parte', 'https://example.org/?ref=livro',
+    '//example.org/?utm_medium=arquivo', '/pai/filha/#nota']) {
+    const body = await render('[Texto](' + href + ')');
+    assert.equal(body.querySelector('a').getAttribute('href'), href);
+  }
+  const body = await render('<a href="#seção">Texto</a>');
+  assert.equal(body.querySelector('a').getAttribute('href'), '#seção');
+});
+
+test('Sätteri mantém a imagem Markdown local e converte a remota em link', async () => {
+  const body = await render('![Local](/figura.png) ![Foto](' + remote + ')');
+  assert.equal(body.querySelectorAll('img').length, 1);
+  assert.equal(body.querySelector('img').getAttribute('src'), '/figura.png');
+  assert.equal(body.querySelector('a').getAttribute('href'), remote);
+  assert.equal(body.querySelector('a').textContent, 'Foto');
+});
+
+test('Sätteri mantém o destino do link Markdown que envolve uma imagem remota', async () => {
+  const body = await render('[![Foto](' + remote + ')](/texto/)');
+  assert.equal(body.querySelectorAll('img').length, 0);
+  assert.equal(body.querySelectorAll('a').length, 1);
+  assert.equal(body.querySelector('a').getAttribute('href'), '/texto/');
+  assert.equal(body.querySelector('a').textContent, 'Foto');
+});
+
+test('Sätteri substitui protocolos inadequados por texto em Markdown e HTML bruto', async () => {
+  for (const source of ['![Foto](javascript:void(0))', '<img src="javascript:void(0)" alt="Foto">']) {
+    const body = await render(source);
+    assert.equal(body.querySelectorAll('img, a').length, 0);
+    assert.equal(body.textContent.trim(), 'Foto');
+  }
+});
+
+test('HTML bruto em bloco mantém a imagem local e converte a remota com entidades', async () => {
+  const body = await render('<p><img src="/local.jpg" alt="Local"> ' +
+    '<img src="https://example.org/a.png?id=1&amp;id=2&amp;si=a%20b#parte" alt="Foto"></p>');
+  assert.equal(body.querySelectorAll('img').length, 1);
+  assert.equal(body.querySelector('img').getAttribute('src'), '/local.jpg');
+  assert.equal(body.querySelector('a').getAttribute('href'), remote);
+  assert.equal(body.querySelector('a').textContent, 'Foto');
+});
+
+test('HTML bruto inline preserva o link original da imagem e o texto alternativo', async () => {
+  const body = await render('Veja <a href="/post/#foto"><img src="//example.org/a" alt="Foto"></a>.');
+  assert.equal(body.querySelectorAll('img').length, 0);
+  assert.equal(body.querySelectorAll('a').length, 1);
+  assert.equal(body.querySelector('a').getAttribute('href'), '/post/#foto');
+  assert.equal(body.querySelector('a').textContent, 'Foto');
 });
