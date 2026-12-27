@@ -7,6 +7,7 @@ import { createServer } from 'node:http';
 import { extname, resolve, sep } from 'node:path';
 import { chromium } from 'playwright';
 import { readCsp } from './htaccess.mjs';
+import { pilot } from './piloto.mjs';
 
 const root = resolve('dist');
 const csp = readCsp(await readFile('dist/.htaccess', 'utf8'));
@@ -19,7 +20,7 @@ const types = {
   '.json': 'application/json',
   '.wasm': 'application/wasm',
 };
-const terms = ['publicações', 'zzzinexistentexyz'];
+const terms = ['publicações', 'zzzinexistentexyz', 'indigestão', 'criptomoedas', 'metodologia'];
 const failures = [];
 const loaded = new Set();
 
@@ -85,13 +86,14 @@ try {
     page.on('worker', () => failures.push('Worker inesperado.'));
     page.on('response', response => {
       if (response.ok()) loaded.add(new URL(response.url()).pathname);
+      else failures.push('HTTP ' + response.status() + ' em ' + new URL(response.url()).pathname);
     });
     return page;
   }
 
   const page = await newPage();
   const theme = page.getByRole('button', { name: 'Tema escuro' });
-  const paths = ['/', '/buscar/', '/404.html'];
+  const paths = ['/', '/buscar/', '/404.html', ...Array.from(pilot.values(), entry => entry.path)];
   const colors = { light: 'rgb(255, 255, 255)', dark: 'rgb(15, 17, 20)' };
   const captures = process.argv.includes('--capturas') ?
     await mkdtemp(resolve(tmpdir(), 'acervo-telas-')) : null;
@@ -160,6 +162,14 @@ try {
   await page.evaluate(() => localStorage.setItem('tema', 'inválido'));
   await visit('/', 'light');
   await page.evaluate(() => localStorage.removeItem('tema'));
+
+  for (const [id, host] of [[177581, 'docs.google.com/forms/'], [2644, 'pensarpoliticamente.files.wordpress.com/'],
+    [183315, 'profmatheus.com/wp-content/uploads/']]) {
+    await visit(pilot.get(id).path, 'light');
+    assert.equal(await page.locator('.prose img, .prose iframe, .prose form, .prose script').count(), 0);
+    assert.equal(await page.locator('.prose a[href*="' + host + '"]').count(), 1);
+    assert.ok(await page.locator('figure figcaption').isVisible());
+  }
 
   for (const colorScheme of ['light', 'dark']) {
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
@@ -232,15 +242,27 @@ try {
 
   await search(terms[0], '1 resultado.', 'light');
   assert.equal(await result.count(), 1);
+  for (const [term, id] of [[terms[2], 180665], [terms[3], 177261]]) {
+    await search(term, '1 resultado.', 'dark');
+    assert.equal(await result.innerText(), pilot.get(id).title);
+    assert.equal(new URL(await result.getAttribute('href'), origin).pathname, pilot.get(id).path);
+    await tabTo(page.getByRole('button', { name: 'Buscar', exact: true }));
+    await tabTo(result);
+    await page.keyboard.press('Enter');
+    await page.waitForURL(origin + pilot.get(id).path);
+    assert.equal(await page.locator('h1').innerText(), pilot.get(id).title);
+  }
+  await search(terms[4], '3 resultados.', 'light');
+  assert.equal(await result.count(), 3);
   await search(terms[1], 'Nenhum resultado.', 'light');
   assert.equal(await result.count(), 0);
   await search(terms[1], 'Nenhum resultado.', 'dark');
   assert.equal(await result.count(), 0);
   await page.waitForLoadState('networkidle');
   assert.deepEqual(failures, []);
-  console.log('3 páginas × 2 temas × 5 larguras, impressão e teclado. Primeiro quadro e persistência conferidos.');
+  console.log('17 páginas × 2 temas × 5 larguras, impressão e teclado. Primeiro quadro e persistência conferidos.');
   console.log('Armazenamento indisponível, preferência inválida, sem JS e 2 fontes sem duplicação verificados.');
-  console.log('Chromium %s: JS e WASM, 1 e 0 resultados, teclado e retorno à raiz verificados.', browser.version());
+  console.log('Chromium %s com JS e WASM, 0, 1 e 3 resultados, raiz, post e página filha verificados.', browser.version());
   console.log('Nenhuma violação de CSP, requisição externa ou termo transmitido.');
 } finally {
   try {

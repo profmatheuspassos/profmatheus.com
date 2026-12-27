@@ -9,7 +9,8 @@ import { SITE_URL } from './site.mjs';
  */
 export function substituirImagem(src, alt, inLink) {
   const url = typeof src === 'string' && src ? URL.parse(src, SITE_URL) : null;
-  if (url?.origin === SITE_URL && url.protocol === 'https:') return;
+  // Até a recuperação das mídias, uploads do WordPress também são referências históricas.
+  if (url?.origin === SITE_URL && url.protocol === 'https:' && !url.pathname.startsWith('/wp-content/uploads/')) return;
 
   /** @type {import('hast').Text} */
   const label = { type: 'text', value: typeof alt === 'string' && alt ? alt : 'Imagem externa' };

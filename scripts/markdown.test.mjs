@@ -92,3 +92,15 @@ test('HTML bruto inline preserva o link original da imagem e o texto alternativo
   assert.equal(body.querySelector('a').getAttribute('href'), '/post/#foto');
   assert.equal(body.querySelector('a').textContent, 'Foto');
 });
+
+test('uploads legados viram links mesmo na origem, sem afetar imagens novas', async () => {
+  for (const prefix of ['', 'https://profmatheus.com', '//profmatheus.com']) {
+    const src = prefix + '/wp-content/uploads/2019/foto.png?x=1#capa';
+    for (const input of ['![Foto](' + src + ')', '<img src="' + src + '" alt="Foto">']) {
+      const body = await render(input);
+      assert.equal(body.querySelectorAll('img').length, 0);
+      assert.equal(body.querySelector('a').getAttribute('href'), src);
+    }
+  }
+  assert.equal(substituirImagem('/wp-content/uploads-novos/a.png', 'Foto', false), undefined);
+});

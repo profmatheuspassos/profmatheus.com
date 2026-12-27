@@ -1,6 +1,6 @@
 # Pendências
 
-## Decisões fechadas nas Sessões 1, 1.5 e 2
+## Decisões fechadas nas Sessões 1, 1.5, 2 e 3A
 
 As escolhas abaixo substituem as alternativas ainda apresentadas como abertas nos documentos de descoberta. A data e as evidências constam no [histórico](historico.md).
 
@@ -22,6 +22,11 @@ As escolhas abaixo substituem as alternativas ainda apresentadas como abertas no
 | S2-C | A | Inter Variable 5.3.0 local em WOFF2, latino e latino estendido. |
 | S2-D | A | Menu configurável com Início e Buscar, mais controle de tema. |
 | S2-E | A | Aviso exclusivo do rodapé controlado por `ARCHIVE_NOTICE`, vazio nesta entrega. |
+| S3-A | B | Separar o motor e o piloto da importação integral da Sessão 3B. |
+| S3-B | A | Versionar o importador e seus testes sintéticos. Manter a fonte fora do projeto. |
+| S3-D | A | Preservar referências originais de imagem no Markdown. |
+| S3A-1 | A | Fixar fast-xml-parser 5.12.2 e turndown 7.2.5 em desenvolvimento, sem novos alertas. |
+| S3A-2 | A | Neutralizar também uploads legados da própria origem no visitante HAST até a Sessão 4. |
 
 ## Decisões em aberto
 
@@ -31,8 +36,9 @@ As [opções completas](plano-migracao.md#decisões-de-matheus) orientam a revis
 | --- | --- | --- | --- |
 | D3 | Tags repetidas e grafias | C · consolidar duplicidades inequívocas com aliases | Sessão 5 |
 | D4 | Recuperação de mídias | C · backup privado e recuperação seletiva | Sessão 4 |
-| D5 | 1 título vazio e 5 corpos vazios | B · conferir elementos públicos na fonte | Sessão 3 |
-| D6 | Possíveis dados pessoais em textos publicados | B · revisão individual privada | Sessão 3 |
+| D5 | 1 título vazio e 5 corpos vazios | B · conferir elementos públicos na fonte | Sessão 3B |
+| D6 | Possíveis dados pessoais em textos publicados | B · revisão individual privada | Sessão 3B |
+| S3-C | Raiz e listagem de posts | Confirmar a função histórica de `/blog/` e escolher uma única URL canônica para a listagem | Sessão 3B |
 
 ## Segurança e operação
 
@@ -74,21 +80,22 @@ A inspeção do Playwright confirmou que, com `CHROMIUM_PATH` ausente ou vazio, 
 
 | Estado | Responsável | Evidência necessária |
 | --- | --- | --- |
-| Em revisão | Executor e revisor | Conferir a alteração da fonte no lockfile, a exceção S1.5-A e os hashes do build na revisão da Sessão 2. |
+| Em revisão | Executor e revisor | Conferir as duas dependências da 3A, a exceção S1.5-A e os hashes do build na revisão independente. |
 | A confirmar | Matheus e revisor | Conferir o resultado da CI no PR e após o merge. Confirmar permissões de escrita restritas à publicação e proteção da branch de destino. |
 | A confirmar | Matheus e executor | Conferir DNS, TLS dos dois hosts e comportamento do servidor para 301, HSTS, CSP, MIME, cache e 404 na homologação. |
 | A confirmar | Matheus | Confirmar acesso, backup restaurável, diretório de destino e vínculo da Hostinger com `publicacao`. Validar a transferência do .htaccess e só ativar o gatilho automático na virada aprovada. |
 
 ## Fila de trabalho
 
-A raiz permanece reservada para a página 177212, com corpo próprio. A listagem de posts usará `/artigos/`. Conferir se `/blog/` (177216) servia uma listagem dinâmica. Se confirmado, preservar essa função e definir uma única URL canônica para a listagem.
+A raiz provisória permanece intacta. A página 177212 tem corpo próprio e a 177216 está vazia no WXR. A escolha entre `/blog/` e `/artigos/` depende de S3-C.
 
 | Estado | Responsável | Próxima ação e evidência de conclusão |
 | --- | --- | --- |
 | Integrada | Sessão 1.5 | Merge confirmado em `de0d037`. |
-| Validada localmente | Executor da Sessão 2 | 35 testes, três páginas, duas fontes, dois estados do aviso, Playwright e 30 telas conferidas. Aguardar revisão independente e CI. |
-| Aberta | Executor da Sessão 3 | Ao introduzir Markdown aprovado, atualizar a lista de saídas e as contagens do índice nos verificadores. Conferir a raiz 177212, as páginas hierárquicas e os posts diários com conteúdo real. |
-| Aberta | Matheus e executor da sessão 3 | Comparar os seis casos incompletos, tratar dados protegidos, 85 diferenças de dia UTC e recursos dinâmicos. Demonstrar paridade de 810 registros. |
+| Integrada | Sessão 2 | Merge confirmado em `0667494`. |
+| Validada localmente | Executor da Sessão 3A | Piloto com 11 posts e 3 páginas, 17 HTMLs e 15 documentos indexados. Aguardar revisão independente e CI do PR. |
+| Aberta | Matheus e executor da Sessão 3B | Resolver D5, D6 e S3-C em privado, decidir o destino da página técnica de plugin e conferir os 810 registros, incluindo os 85 posts e duas páginas com mudança de dia GMT. |
+| Aberta | Executor da Sessão 3B | Rever a seleção em `scripts/piloto.mjs`, as exceções de links por origem e destino e as contagens dos verificadores. Avaliar a substituição da API de validação XML obsoleta antes de atualizar o parser. |
 | Aberta | Matheus e executor da sessão 4 | Confirmar backup, tamanho, licenças e privacidade. Revisar 38 IDs de destaque ausentes, colisões com privados, caminho repetido, ícone e host legado. |
 | Aberta | Executor das sessões 5 e 6 | Conferir menus, termos, regras antigas, paginação, arquivos, feeds e rotas reais. Demonstrar equivalência após 301. |
 | Aberta | Executor e revisor das sessões 7 e 8 | Validar homologação, backup, reversão, segurança e publicação. Registrar testes em produção. |
