@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -75,4 +75,20 @@ test('CSP calcula hashes distintos, deduplica e detecta alteração do HTML', as
   assert.ok(changed.includes(hash('  ' + script)));
   assert.ok(!changed.includes(hash(script)) && !changed.includes(hash(css)));
   assert.throws(() => readCsp(''));
+});
+
+test('CSP autoriza o inicializador de tema só em script-src e preserva as fontes locais', async t => {
+  const dir = await temporaryBuild(t);
+  const source = await readFile('src/layouts/BaseLayout.astro', 'utf8');
+  const [, code] = source.match(/<script is:inline data-iniciar-tema>([^<]+)<\/script>/);
+  const hash = "'sha256-" + createHash('sha256').update(code).digest('base64') + "'";
+  for (const file of ['index.html', '404.html']) {
+    await writeFile(join(dir, file), '<script>' + code + '</script>');
+  }
+  const lines = readCsp(await renderHtaccess(dir)).split('; ');
+  assert.ok(lines.includes("script-src 'self' 'wasm-unsafe-eval' " + hash));
+  assert.ok(lines.includes("style-src 'self'"));
+  assert.ok(lines.includes("font-src 'self'"));
+  assert.ok(lines.includes("form-action 'none'"));
+  assert.ok(lines.includes("connect-src 'self'"));
 });

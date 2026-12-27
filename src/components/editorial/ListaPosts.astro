@@ -1,0 +1,13 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { published } from '../../lib/editorial.mjs';
+import CartaoPost from './CartaoPost.astro';
+
+interface Props { posts: CollectionEntry<'posts'>[] }
+const posts = published(Astro.props.posts);
+---
+{posts.length > 0 && (
+  <ul class="lista-posts">
+    {posts.map(post => <li><CartaoPost post={post.data} /></li>)}
+  </ul>
+)}

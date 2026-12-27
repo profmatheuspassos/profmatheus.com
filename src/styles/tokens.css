@@ -1,0 +1,59 @@
+@theme static {
+  --font-sans: "Inter Variable", Arial, sans-serif;
+  --color-branco: #ffffff;
+  --color-nevoa: #f3f5f7;
+  --color-grafite: #0f1114;
+  --color-grafite-2: #1a1d21;
+  --color-tinta: #16181b;
+  --color-tinta-2: #50565e;
+  --color-gelo: #f1f4f7;
+  --color-gelo-2: #a7aeb6;
+  --color-ramo: #3d7a47;
+  --color-ramo-escuro: #7fc08a;
+  --color-semente: #b4532a;
+  --color-semente-escuro: #f0956a;
+  --color-linha: #6b727a;
+  --color-linha-escuro: #8c939b;
+
+  --text-display: clamp(2.75rem, 8vw, 6rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.035em;
+  --text-titulo: clamp(2rem, 4.5vw, 3.25rem);
+  --text-titulo--line-height: 1.08;
+  --text-titulo--letter-spacing: -0.025em;
+  --text-subtitulo: clamp(1.375rem, 2.5vw, 1.75rem);
+  --text-subtitulo--line-height: 1.25;
+  --text-destaque: clamp(1.25rem, 2.2vw, 1.5rem);
+  --text-destaque--line-height: 1.4;
+  --text-corpo: 1.125rem;
+  --text-corpo--line-height: 1.65;
+  --text-pequeno: 0.9375rem;
+  --text-pequeno--line-height: 1.5;
+  --radius-cartao: 12px;
+  --container-texto: 38rem;
+  --container-figura: 72rem;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --fundo: light-dark(var(--color-branco), var(--color-grafite));
+    --superficie: light-dark(var(--color-nevoa), var(--color-grafite-2));
+    --texto: light-dark(var(--color-tinta), var(--color-gelo));
+    --texto-secundario: light-dark(var(--color-tinta-2), var(--color-gelo-2));
+    --acao: light-dark(var(--color-ramo), var(--color-ramo-escuro));
+    --destaque: light-dark(var(--color-semente), var(--color-semente-escuro));
+    --borda: light-dark(var(--color-linha), var(--color-linha-escuro));
+    --divisoria: color-mix(in srgb, var(--texto) 15%, transparent);
+  }
+
+  /* O tema explícito tem precedência. Sem JS vale a preferência do sistema. */
+  @media screen {
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+    }
+  }
+  @media screen and (prefers-color-scheme: dark) {
+    :root:not([data-theme]) { color-scheme: dark; }
+  }
+}

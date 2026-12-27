@@ -1,0 +1,39 @@
+---
+import { LANGUAGE, SITE_NAME, siteUrl } from '../lib/site.mjs';
+import Cabecalho from '../components/site/Cabecalho.astro';
+import Rodape from '../components/site/Rodape.astro';
+import latin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: boolean;
+}
+
+const { title, description, canonical = true } = Astro.props;
+---
+<!doctype html>
+<html lang={LANGUAGE}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline data-iniciar-tema>
+      try {
+        const tema = localStorage.getItem('tema');
+        if (tema === 'light' || tema === 'dark') document.documentElement.dataset.theme = tema;
+      } catch { /* O CSS acompanha o sistema sem armazenamento. */ }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | {SITE_NAME}</title>
+    {description && <meta name="description" content={description} />}
+    {canonical ? <link rel="canonical" href={siteUrl(Astro.url.pathname)} /> :
+      <meta name="robots" content="noindex" />}
+    <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <Cabecalho />
+    <main id="conteudo" tabindex="-1"><slot /></main>
+    <Rodape />
+  </body>
+</html>

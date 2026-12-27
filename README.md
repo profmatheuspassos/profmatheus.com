@@ -4,7 +4,7 @@ Acervo estático em português do Brasil para preservar textos, páginas, datas 
 
 ## Estado da migração
 
-A Sessão 1.5 atualiza a base técnica e mantém a validação automatizada. A saída tem uma página inicial técnica temporária, a busca em `/buscar/` e uma página de erro em `/404.html`. As coleções estão vazias. O mapa descreve 779 posts e 31 páginas que serão migrados em etapas posteriores.
+A Sessão 2 implementa a identidade visual e os layouts editoriais. O build gera a apresentação do acervo em `/`, a busca em `/buscar/` e a página de erro em `/404.html`. Os diretórios de posts e páginas contêm somente `.gitkeep`. Os caminhos dinâmicos não geram documentos enquanto as coleções estiverem vazias. O mapa descreve 779 posts e 31 páginas que serão migrados em etapas posteriores.
 
 A raiz fica reservada à página 177212. Os posts usarão `/AAAA/MM/DD/slug/` com a data local original. As páginas poderão ter vários segmentos e manterão a barra final. Links históricos podem apontar a outros sites. Não há servidor de aplicação, comentários ou execução de plugins do WordPress.
 
@@ -27,8 +27,9 @@ Consulte os [alertas da auditoria de dependências](docs/pendencias.md#seguranç
 | --- | --- |
 | `astro.config.mjs`, `tsconfig.json` | Saída estática, domínio, barra final, Tailwind e TypeScript |
 | `src/content.config.ts`, `src/content/` | Schemas e diretórios de posts e páginas |
-| `src/lib/` | Origem do site, regras para links, datas e caminhos |
-| `src/layouts/`, `src/pages/`, `src/styles/` | Estrutura HTML, páginas técnicas e infraestrutura CSS |
+| `src/lib/` | Configuração do site, navegação, Markdown, datas, seleção de publicados e caminhos |
+| `src/layouts/`, `src/pages/`, `src/styles/` | Layouts, rotas, tipografia e tokens dos dois temas |
+| `src/components/`, `src/scripts/` | Cabeçalho, rodapé, tema, data de publicação, cartões e listagem |
 | `scripts/` | Build, segurança, validação e testes |
 | `.github/workflows/` | CI e publicação manual |
 | `docs/` | Decisões, inventário, mapa, governança e histórico |
@@ -40,27 +41,39 @@ Consulte os [alertas da auditoria de dependências](docs/pendencias.md#seguranç
 | --- | --- |
 | `npm run dev` | Servidor de desenvolvimento do Astro |
 | `npm run check` | Checagem de tipos e arquivos Astro |
-| `npm test` | Testes Node de rotas, Markdown, segurança e workflows |
+| `npm test` | Testes Node de rotas, Markdown, layouts, contraste, segurança e workflows |
 | `npm run build` | Checagem, compilação, indexação, geração do .htaccess e conferência da saída, nessa ordem |
 | `npm run build:astro` | Compilação estática em `dist/` |
 | `npm run build:search` | Indexação da saída pelo Pagefind |
 | `npm run build:htaccess` | Geração de `dist/.htaccess` a partir do HTML compilado |
 | `npm run check:build` | Conferência do build completo, inclusive uma consulta ao índice |
-| `npm run test:browser` | Teste do build em Chromium com a CSP gerada |
+| `npm run test:browser` | Teste das três páginas, temas, fontes, teclado e busca em Chromium com a CSP gerada |
 | `npm run preview` | Prévia local do build estático |
 
 Para validar uma alteração a partir de uma instalação limpa, execute na raiz do repositório, com o navegador disponível:
 
 ```sh
 npm ci
+npm run check
 npm test
 rm -rf -- dist .astro
 npm run build
+npm run check:build
 npm run test:browser
 npm run preview
 ```
 
-Abra o endereço indicado pelo Astro. Encerre a prévia com Ctrl+C. Os avisos do carregador de coleções vazias são esperados nesta etapa.
+Abra o endereço indicado pelo Astro. Encerre a prévia com Ctrl+C. No desenvolvimento, o carregador continua observando as pastas para detectar o primeiro Markdown. Na checagem e no build, uma pasta que só contém `.gitkeep` é tratada como coleção vazia.
+
+## Leitura, tema e navegação
+
+O `BaseLayout` compartilha cabeçalho, atalho para o conteúdo, rodapé e metadados. O menu em `src/lib/site.mjs` contém Início e Buscar. Nesse mesmo arquivo, `ARCHIVE_NOTICE` controla exclusivamente a linha opcional do rodapé. Com a string vazia, o HTML omite a linha.
+
+O CSS acompanha a preferência de cor do sistema. O botão **Tema escuro** alterna o tema e guarda a escolha em `localStorage`. Um script no início do documento aplica a preferência antes da primeira pintura. Sem armazenamento, a escolha manual funciona na página atual. Sem JavaScript, o sistema determina o tema. A impressão usa fundo claro.
+
+A coluna editorial mede até 38 rem. A Inter Variable 5.3.0 vem de `@fontsource-variable/inter`, nos subconjuntos latino e latino estendido. O Vite publica os dois WOFF2 em `dist/_astro/`. O repositório mantém só a configuração das fontes.
+
+`PostLayout` e `PageLayout` preservam o título e a data local original. A listagem ordena os publicados por data decrescente com desempate por ID. Os testes usam o Astro Container e dados em memória para renderizar layouts e cartões e provar os dois estados do aviso. Nenhuma rota de teste entra no build.
 
 ## Markdown e HTML embutido
 
@@ -70,9 +83,9 @@ Imagens da própria origem permanecem no documento. Uma imagem HTTP ou HTTPS ext
 
 ## Busca local e privacidade
 
-Use a prévia após o build. O servidor de desenvolvimento não gera o índice. Pesquise por `acervoteste` para encontrar a página inicial. O Pagefind carrega JavaScript, WebAssembly e partes do índice da própria origem e pesquisa no navegador com `noWorker: true`. A página de busca e a página de erro ficam fora do índice.
+Use a prévia após o build. O servidor de desenvolvimento não gera o índice. Pesquise por `publicações` para encontrar “Acervo de textos e publicações”. O Pagefind carrega JavaScript, WebAssembly e partes do índice da própria origem e pesquisa no navegador com `noWorker: true`. A página de busca e a página de erro ficam fora do índice.
 
-O teste de navegador usa um servidor temporário de loopback, aplica a CSP de `dist/.htaccess` e verifica teclado, navegação, consultas com e sem resultados e ausência de termos nas requisições HTTP.
+O teste de navegador usa um servidor temporário de loopback, aplica a CSP de `dist/.htaccess` e verifica teclado, navegação, consultas com e sem resultados e ausência de termos nas requisições HTTP. Também verifica o primeiro quadro, a persistência do tema, o carregamento das fontes, a impressão e a largura da página em 320, 390, 768, 1024 e 1440 px. Para inspeção visual, `npm run test:browser -- --capturas` salva 30 telas no diretório temporário indicado no terminal. Remova a pasta gerada depois da revisão.
 
 ## Segurança e hospedagem
 
@@ -92,7 +105,7 @@ Não dispare a publicação durante a preparação do acervo. A integração da 
 
 ## Próximas etapas e documentação
 
-A Sessão 2 tratará da identidade visual e do aviso opcional exclusivo do rodapé. A Sessão 3 começará pelo piloto privado de importação após as decisões editoriais e de privacidade. Mídias, navegação, rotas, feeds, homologação, publicação e limpeza terão etapas próprias.
+A Sessão 3 começará pelo piloto privado de importação após as decisões editoriais e de privacidade. Mídias, navegação, rotas, feeds, homologação, publicação e limpeza terão etapas próprias.
 
 - [Como trabalhamos](docs/como-trabalhamos.md)
 - [Arquitetura e design](docs/arquitetura-e-design.md)

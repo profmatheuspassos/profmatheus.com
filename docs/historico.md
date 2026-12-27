@@ -1,5 +1,25 @@
 # Histórico do profmatheus.com
 
+## 2026-12-27 · Sessão 2 · Identidade visual e layouts
+
+A branch `feat/sessao-2-identidade-visual` partiu de `origin/main` em `de0d037f3115c96c8ad5ffdb09150939172d0fec`. A referência visual foi `tese_doutorado` em `7af4cdfbd02fcc1142ef471d14ef60bfd1a216ee`. As cinco decisões da Sessão 2 receberam a opção A.
+
+**Tema e fonte (S2-A e S2-C).** Os 14 tokens da tese foram organizados em pares para os temas claro e escuro. O CSS acompanha o sistema e o botão guarda a escolha manual. O script no início do documento recebe hash SHA-256 do gerador existente. A Inter Variable 5.3.0 fornece os dois WOFF2 locais. O preload latino e o CSS usam a mesma URL. Os testes de contraste cobrem 20 combinações de texto, ações, destaques e bordas nos dois temas.
+
+**Estrutura e navegação (S2-B, S2-D e S2-E).** O layout comum reúne navegação configurável, atalho para o conteúdo e rodapé. Os layouts de posts e páginas exibem as datas originais. A raiz apresenta o acervo, a busca usa a API local do Pagefind e a 404 oferece caminhos de retorno. O menu contém Início e Buscar. O aviso do rodapé permanece vazio.
+
+O carregador glob emitia avisos ao encontrar somente `.gitkeep`. Na checagem e no build, o carregador agora limpa os registros dessa coleção reservada e as rotas retornam caminhos vazios. O glob continua ativo para conteúdo real e para observar os arquivos em desenvolvimento. Os schemas e o visitante HAST do Sätteri foram preservados.
+
+**Testes isolados.** O Astro Container renderizou os layouts, os cartões e a lista com dados em memória. A substituição de `site.mjs` em um servidor Vite exclusivo do teste comprovou o escape e a exibição única do aviso preenchido no rodapé. O valor original omitiu a linha. O teste dispensa o middleware HTTP de desenvolvimento e o WebSocket e fecha o Vite ao terminar.
+
+**Verificação local.** Node 24.22.3 e npm 11.19.1. Passaram `npm ci`, a instalação com pares estritos e `npm ls --all`. A checagem final dos 35 arquivos terminou sem erros, avisos ou sugestões. Passaram 35 testes Node, incluindo os 21 anteriores. Após a limpeza de `dist/`, o build e a segunda execução de `npm run check:build` confirmaram apenas `index.html`, `buscar/index.html` e `404.html`, os dois WOFF2, os links, canonical, CSP e HSTS. Somente a raiz entrou no índice pt-br do Pagefind 1.6.0.
+
+O Playwright 1.56.1 usou o Chromium local 156.0.8078.79 com a CSP do artefato. O teste confirmou a escolha de tema no primeiro quadro com CSS, a persistência entre páginas, o comportamento sem armazenamento ou JavaScript, o teclado, a impressão e as fontes sem download duplicado. A consulta por “publicações” retornou a raiz e a consulta negativa retornou zero resultados nos dois temas. Não houve violações de CSP, workers, requisições externas ou transmissão de termos. A verificação sem JavaScript leu diretamente o elemento `noscript`.
+
+A inspeção das 30 capturas cobriu as três páginas em ambos os temas a 320, 390, 768, 1024 e 1440 px. O botão de busca ficou abaixo do campo a 320 px e ao lado nas demais larguras. Não houve rolagem horizontal da página. As capturas temporárias foram removidas.
+
+**Segurança e limites.** Os relatórios de `npm audit --json` antes e depois da Inter e após a instalação limpa mantiveram os mesmos nove avisos individuais na árvore de SVGO 4.1.0, dois altos e sete moderados, sem críticos. O npm contabilizou cinco pacotes afetados e retornou código 1 com `--audit-level=high`. A exceção S1.5-A continua restrita aos avisos documentados. O otimizador SVG permanece desativado. A CI do PR, a revisão independente e a homologação do servidor seguem pendentes. A publicação continua bloqueada. A Sessão 3 depende de D5 e D6 antes do piloto privado.
+
 ## 2026-12-27 · Sessão 1.5 · Migração para Astro 7
 
 A branch `chore/sessao-1-5-astro-7` partiu de `origin/main` em `cdb648e9b1ba9b2a8a16d4eae47c23d2aa4aa148`. As decisões S1.5-A, S1.5-B, S1.5-C e S1.5-D receberam a opção A.

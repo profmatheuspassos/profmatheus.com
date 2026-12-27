@@ -1,0 +1,31 @@
+@layer components {
+  .busca form:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .5rem .75rem;
+  }
+  .busca label { grid-column: 1 / -1; font-weight: 650; }
+  .busca input {
+    min-width: 0;
+    border: 1px solid var(--borda);
+    border-radius: .625rem;
+    background: var(--fundo);
+    padding: .75rem;
+  }
+  .busca [role="status"], .busca noscript {
+    display: block;
+    margin-block: 1.5rem;
+    color: var(--texto-secundario);
+  }
+  #resultados li {
+    background: var(--superficie);
+    border-radius: var(--radius-cartao);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    font-weight: 650;
+  }
+  .busca > a { display: inline-block; margin-top: 1rem; font-size: var(--text-pequeno); }
+  @media (max-width: 24rem) {
+    .busca form:not([hidden]) { grid-template-columns: 1fr; }
+  }
+}

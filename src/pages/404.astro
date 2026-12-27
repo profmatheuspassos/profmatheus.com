@@ -1,7 +1,11 @@
 ---
-import Base from '../layouts/Base.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<Base title="Página não encontrada" canonical={false}>
-  <h1>Página não encontrada</h1>
-  <a class="underline" href="/">Voltar ao início</a>
-</Base>
+<BaseLayout title="Página não encontrada" canonical={false}>
+  <section class="margem interna">
+    <p class="rotulo">Erro 404</p>
+    <h1>Página não encontrada</h1>
+    <p>Confira o endereço ou use a <a href="/buscar/">busca do acervo</a> para encontrar o texto.</p>
+    <a class="botao" href="/">Voltar ao início</a>
+  </section>
+</BaseLayout>

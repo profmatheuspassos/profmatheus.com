@@ -1,0 +1,12 @@
+---
+import { formatDate } from '../../lib/editorial.mjs';
+
+interface Props { pubDate: string; updatedAt?: string }
+const { pubDate, updatedAt } = Astro.props;
+---
+<p class="data">
+  <time datetime={pubDate}>{formatDate(pubDate)}</time>
+  {updatedAt && updatedAt !== pubDate && (
+    <span> · Atualizado em <time datetime={updatedAt}>{formatDate(updatedAt)}</time></span>
+  )}
+</p>

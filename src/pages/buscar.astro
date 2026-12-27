@@ -1,25 +1,27 @@
 ---
-import Base from '../layouts/Base.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<Base title="Buscar | profmatheus.com">
-  <h1>Buscar no acervo</h1>
-  <p id="privacidade">A busca é feita neste navegador. Os termos ficam no dispositivo.</p>
-  <form role="search" hidden>
-    <label for="termo">Termo de busca</label>
-    <input class="border" id="termo" type="search" required autocomplete="off"
-      spellcheck="false" aria-describedby="privacidade" />
-    <button class="border" type="submit">Buscar</button>
-  </form>
-  <noscript>Ative o JavaScript para pesquisar.</noscript>
-  <p role="status"></p>
-  <ul aria-label="Resultados"></ul>
-  <a class="underline" href="/">Voltar ao início</a>
-
+<BaseLayout title="Buscar">
+  <section class="margem interna busca">
+    <h1>Buscar no acervo</h1>
+    <p id="privacidade">A busca é feita neste navegador. Os termos ficam no dispositivo.</p>
+    <form role="search" hidden>
+      <label for="termo">Termo de busca</label>
+      <input id="termo" type="search" required autocomplete="off"
+        spellcheck="false" aria-describedby="privacidade" />
+      <button class="botao" type="submit">Buscar</button>
+    </form>
+    <noscript>Ative o JavaScript para pesquisar.</noscript>
+    <p role="status"></p>
+    <ul id="resultados" aria-label="Resultados"></ul>
+    <a href="/">Voltar ao início</a>
+  </section>
   <script>
-    const form = document.querySelector('form')!;
-    const input = document.querySelector('input')!;
-    const status = document.querySelector('[role=status]')!;
-    const list = document.querySelector('ul')!;
+    const busca = document.querySelector('.busca')!;
+    const form = busca.querySelector('form')!;
+    const input = form.querySelector('input')!;
+    const status = busca.querySelector('[role=status]')!;
+    const list = busca.querySelector('#resultados')!;
 
     async function loadIndex() {
       const path = '/pagefind/pagefind.js';
@@ -52,7 +54,6 @@ import Base from '../layouts/Base.astro';
           const link = document.createElement('a');
           link.href = target.href;
           link.textContent = meta.title;
-          link.className = 'underline';
           const item = document.createElement('li');
           item.append(link);
           items.append(item);
@@ -69,4 +70,4 @@ import Base from '../layouts/Base.astro';
     });
     form.hidden = false;
   </script>
-</Base>
+</BaseLayout>
