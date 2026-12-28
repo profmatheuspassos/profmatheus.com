@@ -14,11 +14,9 @@ categories:
   - "politica"
   - "reforma-politica"
 tags:
-  - "aecio"
   - "aecio-neves"
   - "campanha-eleitoral"
   - "collor"
-  - "dilma"
   - "dilma-rousseff"
   - "direito-eleitoral"
   - "eleicao-presidencial"

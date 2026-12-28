@@ -30,7 +30,6 @@ tags:
   - "eleitorado"
   - "estado-democratico"
   - "estado-democratico-de-direito"
-  - "livro"
   - "livros"
   - "maquiavel"
   - "marketing-eleitoral"

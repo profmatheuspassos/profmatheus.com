@@ -10,7 +10,6 @@ tags:
   - "assessoria-academica"
   - "assessoria-profissional"
   - "bitcoin"
-  - "btc"
   - "canal-do-prof-matheus"
   - "canal-no-youtube"
   - "consultoria-academica"

@@ -8,7 +8,6 @@ categories:
   - "politica"
 tags:
   - "aldo-rebelo"
-  - "dilma"
   - "dilma-rousseff"
   - "orlando-silva"
   - "pcdob"

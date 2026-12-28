@@ -21,7 +21,6 @@ tags:
   - "luiz-fux"
   - "mcce"
   - "movimento-de-combate-a-corrupcao-eleitoral"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

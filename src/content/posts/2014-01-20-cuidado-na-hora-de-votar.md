@@ -13,7 +13,6 @@ categories:
 tags:
   - "coligacoes-partidarias"
   - "eleicoes"
-  - "partido-politico"
   - "partidos-politicos"
   - "sistema-eleitoral"
   - "sistema-partidario"

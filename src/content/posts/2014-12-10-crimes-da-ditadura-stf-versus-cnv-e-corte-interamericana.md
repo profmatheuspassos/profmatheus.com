@@ -23,11 +23,9 @@ tags:
   - "convencao-americana-de-direitos-humanos"
   - "corte-interamericana"
   - "declaracao-universal-dos-direitos-humanos"
-  - "dilma"
   - "dilma-rousseff"
   - "forcas-armadas"
   - "lei-de-anistia"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

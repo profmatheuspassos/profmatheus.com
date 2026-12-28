@@ -9,7 +9,7 @@ tags:
   - "direito"
   - "doutorado"
   - "doutoramento"
-  - "estudos"
+  - "estudo"
   - "lisboa"
   - "mestrado"
   - "portugal"

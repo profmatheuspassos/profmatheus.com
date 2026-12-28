@@ -13,10 +13,8 @@ categories:
   - "partidos-politicos"
   - "politica"
 tags:
-  - "aecio"
   - "aecio-neves"
   - "campanha-eleitoral"
-  - "dilma"
   - "dilma-rousseff"
   - "eduardo-campos"
   - "eleicao-federal"
@@ -24,7 +22,6 @@ tags:
   - "eleicoes"
   - "eleicoes-no-brasil"
   - "fernando-henrique-cardoso"
-  - "fhc"
   - "joaquim-barbosa"
   - "lula"
   - "presidencia-da-republica"

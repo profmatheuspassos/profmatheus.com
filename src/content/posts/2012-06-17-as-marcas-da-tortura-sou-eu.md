@@ -14,7 +14,6 @@ categories:
   - "participacao-politica"
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "direitos-humanos"
   - "ditadura"

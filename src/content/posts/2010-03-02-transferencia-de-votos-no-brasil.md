@@ -12,7 +12,6 @@ tags:
   - "camara-dos-deputados"
   - "candido-vaccarezza"
   - "ciro-gomes"
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"
@@ -27,7 +26,6 @@ tags:
   - "pv"
   - "sao-paulo"
   - "senado-federal"
-  - "serra"
   - "vaccarezza"
   - "votos"
 ---

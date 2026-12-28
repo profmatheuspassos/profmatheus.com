@@ -8,7 +8,7 @@ categories:
   - "politica-externa"
 tags:
   - "aeronautica"
-  - "eua"
+  - "estados-unidos"
   - "fab"
   - "forca-aerea-brasileira"
   - "franca"

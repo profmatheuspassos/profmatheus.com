@@ -12,7 +12,7 @@ tags:
   - "comunismo"
   - "dem"
   - "direita"
-  - "entrevistas"
+  - "entrevista"
   - "esquerda"
   - "liberalismo"
   - "perspectiva-politica"

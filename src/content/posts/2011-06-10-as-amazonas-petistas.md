@@ -11,7 +11,6 @@ tags:
   - "antonio-palocci"
   - "articulacao"
   - "articulacao-politica"
-  - "dilma"
   - "dilma-rousseff"
   - "dirceu"
   - "ideli-salvatti"

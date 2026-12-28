@@ -10,7 +10,7 @@ categories:
 tags:
   - "brasil"
   - "eleicoes"
-  - "eua"
+  - "estados-unidos"
   - "lula"
   - "paralisia-institucional"
   - "petrobras"

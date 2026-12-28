@@ -6,7 +6,6 @@ slug: "dilma-cresce-serra-cai"
 categories:
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"
@@ -14,7 +13,6 @@ tags:
   - "ibope"
   - "jose-serra"
   - "pesquisas-eleitorais"
-  - "serra"
 ---
 
 Serra está em queda livre desde o início do horário gratuito de propaganda eleitoral no rádio e na televisão. É o que as próximas pesquisas deverão confirmar.

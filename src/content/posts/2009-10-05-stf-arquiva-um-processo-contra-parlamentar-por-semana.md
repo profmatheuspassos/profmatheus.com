@@ -12,10 +12,10 @@ tags:
   - "denuncias"
   - "imoralidade"
   - "jogo-politico"
-  - "oab"
+  - "ordem-dos-advogados-do-brasil"
   - "parlamentar"
   - "senado-federal"
-  - "stf"
+  - "supremo-tribunal-federal"
 ---
 
 _Thomaz Pires_

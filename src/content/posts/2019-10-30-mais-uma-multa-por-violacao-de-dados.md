@@ -9,15 +9,12 @@ tags:
   - "austria"
   - "data-privacy"
   - "data-protection"
-  - "data-protection-officer"
   - "dpo"
   - "gdpr"
   - "lgpd"
   - "multas"
   - "privacidade"
   - "protecao-de-dados"
-  - "regulamento-geral-de-protecao-de-dados"
-  - "rgpd"
 ---
 
 Saiu a notícia de mais uma multa por violação de dados. A Autoridade de Proteção de Dados (DPA) da Áustria aplicou uma multa administrativa de 18 milhões de euros à Österreichische Post AG (ÖPAG – os “Correios” da Áustria) após a execução de um processo administrativo de multa.

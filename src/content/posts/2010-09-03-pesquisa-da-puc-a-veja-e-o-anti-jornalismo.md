@@ -9,7 +9,6 @@ categories:
   - "politica"
 tags:
   - "fernando-henrique-cardoso"
-  - "fhc"
   - "lula"
   - "midia"
   - "o-estado-de-s-paulo"

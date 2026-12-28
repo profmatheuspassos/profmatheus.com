@@ -9,7 +9,6 @@ tags:
   - "eleicao-presidencial"
   - "eleicoes"
   - "eleicoes-2010"
-  - "marina"
   - "marina-silva"
 ---
 

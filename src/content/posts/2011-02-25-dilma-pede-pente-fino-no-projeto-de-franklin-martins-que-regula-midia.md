@@ -6,7 +6,6 @@ slug: "dilma-pede-pente-fino-no-projeto-de-franklin-martins-que-regula-midia"
 categories:
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "midia"
 ---

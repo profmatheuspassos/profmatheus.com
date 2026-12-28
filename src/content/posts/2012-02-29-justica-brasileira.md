@@ -7,7 +7,6 @@ categories:
   - "cidadania"
   - "imoralidade"
 tags:
-  - "stj"
   - "superior-tribunal-de-justica"
 ---
 

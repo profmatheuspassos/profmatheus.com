@@ -15,7 +15,7 @@ tags:
   - "dinamarca"
   - "mudanca-climatica"
   - "ongs"
-  - "onu"
+  - "organizacao-das-nacoes-unidas"
 ---
 
 _**Poucas reuniões movimentaram tantas pessoas quanto a 15ª Conferência das Partes sobre o Clima (COP-15), organizada pelas Nações Unidas em Copenhague.**_

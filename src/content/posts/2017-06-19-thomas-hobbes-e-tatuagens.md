@@ -14,7 +14,7 @@ categories:
   - "teoria-politica"
 tags:
   - "absolutismo"
-  - "contrato"
+  - "contratos"
   - "contrato-social"
   - "ditadura"
   - "estado"

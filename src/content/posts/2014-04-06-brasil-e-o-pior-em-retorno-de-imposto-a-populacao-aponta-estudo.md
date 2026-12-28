@@ -17,7 +17,6 @@ tags:
   - "indice-de-desenvolvimento-humano"
   - "instituto-brasileiro-de-planejamento"
   - "ocde"
-  - "onu"
   - "organizacao-das-nacoes-unidas"
   - "organizacao-para-a-cooperacao-e-o-desenvolvimento-economico"
   - "populacao"

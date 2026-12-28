@@ -11,7 +11,6 @@ categories:
 tags:
   - "comissao-parlamentar-de-inquerito"
   - "cpi"
-  - "dilma"
   - "dilma-rousseff"
   - "executivo"
   - "judiciario"
@@ -20,7 +19,6 @@ tags:
   - "poder-executivo"
   - "poder-judiciario"
   - "poder-legislativo"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

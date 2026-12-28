@@ -16,7 +16,6 @@ tags:
   - "internet"
   - "justica-eleitoral"
   - "processo-penal-eleitoral"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

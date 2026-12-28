@@ -8,7 +8,6 @@ categories:
   - "politica"
 tags:
   - "judiciario"
-  - "oab"
   - "ordem-dos-advogados-do-brasil"
   - "poder-judiciario"
 ---

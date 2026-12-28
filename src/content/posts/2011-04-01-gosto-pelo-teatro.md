@@ -15,7 +15,6 @@ tags:
   - "banco-mundial"
   - "europa"
   - "fernando-henrique-cardoso"
-  - "fhc"
   - "fmi"
   - "fundo-monetario-internacional"
   - "governo"

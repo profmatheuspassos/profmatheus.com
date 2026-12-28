@@ -10,7 +10,6 @@ categories:
   - "politica"
 tags:
   - "alckmin"
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"
@@ -18,15 +17,12 @@ tags:
   - "geraldo-alckmin"
   - "jose-serra"
   - "lula"
-  - "marina"
   - "marina-silva"
   - "mensalao"
   - "pmdb"
   - "psdb"
   - "pt"
   - "pv"
-  - "serra"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

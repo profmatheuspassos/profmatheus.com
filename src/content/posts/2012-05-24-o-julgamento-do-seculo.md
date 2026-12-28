@@ -13,7 +13,6 @@ categories:
 tags:
   - "mensalao"
   - "midia"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

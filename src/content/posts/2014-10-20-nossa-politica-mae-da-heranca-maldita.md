@@ -26,7 +26,6 @@ tags:
   - "coligacoes"
   - "eleicoes"
   - "fernando-henrique-cardoso"
-  - "fhc"
   - "governo"
   - "heranca-maldita"
   - "lula"

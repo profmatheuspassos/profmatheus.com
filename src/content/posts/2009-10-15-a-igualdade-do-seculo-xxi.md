@@ -14,7 +14,6 @@ tags:
   - "desigualdades-sociais"
   - "eric-hobsbawm"
   - "estados-unidos"
-  - "eua"
   - "europa"
   - "liberalismo"
   - "mikhail-gorbachev"

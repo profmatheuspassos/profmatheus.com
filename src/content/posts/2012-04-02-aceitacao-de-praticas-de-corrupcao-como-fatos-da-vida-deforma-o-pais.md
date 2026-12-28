@@ -8,7 +8,7 @@ categories:
   - "cultura"
   - "politica"
 tags:
-  - "clentelismo"
+  - "clientelismo"
   - "patrimonialismo"
 ---
 

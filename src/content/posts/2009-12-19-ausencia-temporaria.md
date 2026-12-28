@@ -10,7 +10,7 @@ tags:
   - "egito"
   - "turquia"
   - "ucrania"
-  - "viagens"
+  - "viagem"
 ---
 
 Meus caros leitores: como alguns sabem, amanhã de manhã viajo para o Egito, depois para a Turquia, depois para a Ucrânia. Nos dois primeiros países é só turismo, e no último é pelo meu doutorado.

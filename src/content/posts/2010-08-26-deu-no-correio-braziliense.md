@@ -7,20 +7,17 @@ categories:
   - "politica"
 tags:
   - "datafolha"
-  - "dilma"
   - "dilma-rousseff"
   - "eleicoes"
   - "eleicoes-2010"
   - "eleitorado"
   - "folha"
   - "folha-de-s-paulo"
-  - "folha-de-sao-paulo"
   - "jose-serra"
   - "marketing-eleitoral"
   - "midia"
   - "pesquisas-eleitorais"
   - "propaganda-eleitoral"
-  - "serra"
 ---
 
 **Pesquisas Polêmicas (Ou o vexame do Datafolha)** _De Marcos Coimbra, sociólogo e presidente do Instituto Vox Populi_

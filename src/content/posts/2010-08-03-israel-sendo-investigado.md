@@ -10,7 +10,6 @@ categories:
 tags:
   - "faixa-de-gaza"
   - "israel"
-  - "onu"
   - "organizacao-das-nacoes-unidas"
   - "turquia"
 ---

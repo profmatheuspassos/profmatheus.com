@@ -10,7 +10,6 @@ categories:
   - "relacoes-internacionais"
 tags:
   - "estados-unidos"
-  - "eua"
 ---
 
 _Tomando por base a taxa anual de convergência com os Estados Unidos nas votações realizadas na Assembleia Geral da ONU, em mais de seis décadas e 18 mandatos presidenciais, o cientista político Octavio Amorim Neto, da Fundação Getulio Vargas do Rio, apresenta um interessante panorama do processo histórico que moldou nossa política externa, levando-a a um progressivo distanciamento em relação aos Estados Unidos._

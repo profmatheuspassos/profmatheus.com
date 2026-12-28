@@ -12,27 +12,20 @@ categories:
   - "politica"
   - "representacao-politica"
 tags:
-  - "aecio"
   - "aecio-neves"
   - "alckmin"
   - "dem"
-  - "dilma"
   - "dilma-rousseff"
-  - "estadao"
+  - "o-estado-de-s-paulo"
   - "fernando-henrique-cardoso"
-  - "fhc"
   - "folha"
   - "folha-de-s-paulo"
-  - "folha-de-sao-paulo"
   - "geraldo-alckmin"
   - "jose-serra"
   - "lula"
-  - "o-estado-de-s-paulo"
-  - "o-estado-de-sao-paulo"
   - "oposicao"
   - "psdb"
   - "pt"
-  - "serra"
 ---
 
 _Luciano Martins Costa_

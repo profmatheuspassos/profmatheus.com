@@ -10,7 +10,6 @@ categories:
 tags:
   - "anj"
   - "associacao-nacional-dos-jornais"
-  - "dilma"
   - "dilma-rousseff"
   - "estado-democratico"
   - "imprensa"
@@ -18,9 +17,8 @@ tags:
   - "jornalismo"
   - "lula"
   - "midia"
-  - "oab"
-  - "opiniao-publica"
   - "ordem-dos-advogados-do-brasil"
+  - "opiniao-publica"
 ---
 
 _Entidades consideram ‘lamentável’ presidente manifestar desconhecimento sobre papel das mídias em democracias_

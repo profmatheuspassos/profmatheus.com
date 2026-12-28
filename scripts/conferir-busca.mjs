@@ -101,9 +101,21 @@ try {
 
   const page = await newPage();
   const theme = page.getByRole('button', { name: 'Tema escuro' });
-  const samples = [177273, 177261, 2942, 183315, 177581, 178063, 4247, 163621, 183319, 177269];
-  const paths = ['/', '/blog/', '/buscar/', '/404.html', ...samples.map(id => archive.get(id).path)];
-  const fullWidths = new Set(['/', '/blog/', '/buscar/', archive.get(177273).path, archive.get(183315).path]);
+  const samples = [177273, 177261, 3319, 2942, 183315, 177581, 178063, 4247, 163621, 183319, 177269];
+  const taxonomyPaths = [
+    '/blog/',
+    '/blog/page/2/',
+    '/2010/',
+    '/categorias/',
+    '/category/direito-constitucional-2/',
+    '/tags/',
+    '/tag/gdpr/',
+  ];
+  const paths = ['/', ...taxonomyPaths, '/buscar/', '/404.html', ...samples.map(id => archive.get(id).path)];
+  const fullWidths = new Set([
+    '/', '/blog/', '/blog/page/2/', '/2010/', '/categorias/', '/category/direito-constitucional-2/',
+    '/tags/', '/tag/gdpr/', '/buscar/', archive.get(3319).path, archive.get(183315).path,
+  ]);
   const colors = { light: 'rgb(255, 255, 255)', dark: 'rgb(15, 17, 20)' };
   const captures = process.argv.includes('--capturas') ?
     await mkdtemp(resolve(tmpdir(), 'acervo-telas-')) : null;
@@ -173,6 +185,49 @@ try {
   await visit('/', 'light');
   await page.evaluate(() => localStorage.removeItem('tema'));
 
+  // Verificações funcionais da Sessão 5: taxonomias, paginação, arquivo anual, breadcrumb e prev/next.
+  await visit('/category/direito-constitucional-2/', 'light');
+  assert.equal(await page.locator('h1').innerText(), 'Direito constitucional');
+  assert.equal(await page.locator('.lista-posts > li').count(), 73);
+
+  await visit('/tag/gdpr/', 'light');
+  assert.equal(await page.locator('h1').innerText(), 'GDPR');
+  assert.equal(await page.locator('.lista-posts > li').count(), 38);
+
+  await visit('/tags/', 'light');
+  assert.ok(await page.locator('.alfa-barra a[href="#grupo-g"]').isVisible());
+  assert.ok(await page.locator('#grupo-g a[href="/tag/gdpr/"]').count() === 1);
+
+  await visit('/blog/page/2/', 'light');
+  assert.equal(await page.locator('.lista-posts > li').count(), 25);
+  assert.equal(await page.locator('a[rel="prev"]').getAttribute('href'), '/blog/');
+  assert.equal(await page.locator('a[rel="next"]').getAttribute('href'), '/blog/page/3/');
+
+  await visit('/2010/', 'light');
+  assert.equal(await page.locator('h1').innerText(), 'Arquivo de 2010');
+  assert.equal(await page.locator('.lista-posts > li').count(), 151);
+
+  await visit('/sobre-o-autor/livros/', 'light');
+  assert.equal(await page.locator('nav.trilha a[href="/sobre-o-autor/"]').count(), 1);
+  assert.equal(await page.locator('nav.nav-autor a[aria-current="page"]').getAttribute('href'), '/sobre-o-autor/livros/');
+
+  await visit(archive.get(180665).path, 'light');
+  assert.ok(await page.locator('.post-categorias a').count() >= 1);
+  assert.ok(await page.locator('.post-tags a').count() >= 1);
+  assert.equal(await page.locator('.nav-posts a[rel="prev"]').count(), 1);
+  assert.equal(await page.locator('.nav-posts a[rel="next"]').count(), 1);
+
+  // Menu mobile <details> sem rolagem horizontal em 390 px.
+  await page.setViewportSize({ width: 390, height: 850 });
+  await visit('/', 'light');
+  const details = page.locator('header details.menu');
+  assert.ok(await details.isVisible());
+  await details.locator('summary').click();
+  assert.ok(await details.locator('nav a[href="/categorias/"]').isVisible());
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    'Rolagem horizontal com menu móvel aberto a 390 px');
+  await details.locator('summary').click();
+
   await visit(archive.get(177581).path, 'light');
   assert.equal(await page.locator('.prose iframe, .prose form, .prose script').count(), 0);
   assert.equal(await page.locator('.prose a[href*="docs.google.com/forms/"]').count(), 1);
@@ -240,22 +295,28 @@ try {
   await blocked.context().close();
 
   const noJs = await newPage({ javaScriptEnabled: false, colorScheme: 'dark' });
+  await noJs.setViewportSize({ width: 390, height: 850 });
   await noJs.goto(origin + '/buscar/');
   assert.equal(await noJs.locator('#tema').isVisible(), false);
   assert.equal(await noJs.locator('form').isVisible(), false);
+  await noJs.locator('header details.menu summary').click();
+  assert.ok(await noJs.locator('header details.menu nav a[href="/blog/"]').isVisible());
   const notice = noJs.locator('noscript');
   assert.ok(await notice.isVisible());
   assert.equal(await notice.innerText(), 'Ative o JavaScript para pesquisar.');
   assert.equal(await noJs.locator('html').evaluate(el => getComputedStyle(el).backgroundColor), colors.dark);
   await noJs.context().close();
 
+  await page.setViewportSize({ width: 1440, height: 850 });
   async function search(term, message, colorScheme) {
     await page.emulateMedia({ colorScheme });
     await visit('/buscar/', colorScheme);
     await tabTo(page.locator('.pular'));
-    await tabTo(page.getByRole('link', { name: 'Início', exact: true }));
-    await tabTo(page.getByRole('navigation').getByRole('link', { name: 'Blog' }));
-    await tabTo(page.getByRole('navigation').getByRole('link', { name: 'Buscar' }));
+    await tabTo(page.locator('header a.marca'));
+    const nav = page.locator('header nav.nav-desktop');
+    for (const label of ['Início', 'Blog', 'Categorias', 'Sobre o autor', 'Sobre o site', 'Buscar']) {
+      await tabTo(nav.getByRole('link', { name: label, exact: true }));
+    }
     await tabTo(theme);
     await tabTo(page.getByRole('searchbox'));
     await page.keyboard.type(term);
@@ -289,7 +350,7 @@ try {
   assert.equal(await result.count(), 0);
   await page.waitForLoadState('networkidle');
   assert.deepEqual(failures, []);
-  console.log(paths.length, 'páginas da amostra em dois temas, impressão, larguras responsivas e HTTP 404 conferidos.');
+  console.log(paths.length, 'páginas da amostra em dois temas, menu móvel sem JS, taxonomias, paginação, impressão, larguras responsivas e HTTP 404 conferidos.');
   console.log('Armazenamento indisponível, preferência inválida, sem JS e 2 fontes sem duplicação verificados.');
   console.log('Chromium %s com JS e WASM, busca vazia, múltiplos resultados, post e página filha verificados.', browser.version());
   console.log('0 violações de CSP, 0 workers, 0 requisições externas e 0 termos transmitidos.');

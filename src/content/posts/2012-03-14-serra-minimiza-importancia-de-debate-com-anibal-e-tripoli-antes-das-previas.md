@@ -10,11 +10,9 @@ categories:
 tags:
   - "eleicoes-2012"
   - "estados-unidos"
-  - "eua"
   - "jose-serra"
   - "previas-electoras"
   - "psdb"
-  - "serra"
 ---
 
 _O ex-governador José Serra minimizou a importância de um debate com seus adversários na disputa interna do PSDB, José Aníbal e Ricardo Tripoli. Tucanos engajados nas campanhas de Aníbal e Tripoli fizeram na noite desta terça-feira, 13, um ato para pedir a realização de um encontro com Serra._

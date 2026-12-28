@@ -23,9 +23,7 @@ tags:
   - "presidencia"
   - "presidencia-da-republica"
   - "sabatina"
-  - "senado"
   - "senado-federal"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

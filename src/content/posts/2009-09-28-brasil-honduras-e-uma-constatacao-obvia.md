@@ -14,7 +14,7 @@ tags:
   - "eleicoes"
   - "honduras"
   - "lula"
-  - "onu"
+  - "organizacao-das-nacoes-unidas"
   - "representacao"
 ---
 

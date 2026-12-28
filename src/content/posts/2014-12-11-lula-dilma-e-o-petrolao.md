@@ -19,7 +19,6 @@ categories:
   - "patrimonialismo"
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "lula"
   - "pac"

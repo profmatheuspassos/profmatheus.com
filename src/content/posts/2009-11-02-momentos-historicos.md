@@ -16,7 +16,6 @@ tags:
   - "bush"
   - "comunismo"
   - "estados-unidos"
-  - "eua"
   - "europa"
   - "george-bush"
   - "gorbachev"

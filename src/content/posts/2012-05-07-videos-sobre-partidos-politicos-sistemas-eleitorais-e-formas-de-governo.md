@@ -12,7 +12,7 @@ categories:
   - "participacao-politica"
   - "politica"
 tags:
-  - "forma-de-governo"
+  - "formas-de-governo"
   - "parlamentarismo"
   - "partidos-politicos"
   - "presidencialismo"

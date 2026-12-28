@@ -12,7 +12,6 @@ tags:
   - "egito"
   - "eleicoes"
   - "estados-unidos"
-  - "eua"
   - "israel"
   - "marrocos"
   - "tunisia"

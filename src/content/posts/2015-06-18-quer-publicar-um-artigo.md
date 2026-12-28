@@ -14,9 +14,8 @@ tags:
   - "academia"
   - "artigo"
   - "artigo-cientifico"
-  - "livro"
-  - "livro-digital"
   - "livros"
+  - "livro-digital"
   - "publicacao"
   - "publicacao-academica"
 ---

@@ -6,7 +6,6 @@ slug: "do-limao-e-da-limonada"
 categories:
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "lula"
 ---

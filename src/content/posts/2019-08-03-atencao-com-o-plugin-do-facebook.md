@@ -8,12 +8,10 @@ categories:
 tags:
   - "cjeu"
   - "data-protection"
-  - "data-protection-officer"
   - "dpo"
   - "gdpr"
   - "lgpd"
   - "protecao-de-dados"
-  - "rgpd"
   - "tjue"
 ---
 

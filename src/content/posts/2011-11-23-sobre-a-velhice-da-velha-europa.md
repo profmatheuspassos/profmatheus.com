@@ -11,7 +11,6 @@ tags:
   - "crise"
   - "crise-economica"
   - "estados-unidos"
-  - "eua"
   - "europa"
 ---
 

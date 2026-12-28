@@ -12,7 +12,6 @@ tags:
   - "censura"
   - "empresas-de-internet"
   - "estados-unidos"
-  - "eua"
   - "political-insight"
 ---
 

@@ -12,7 +12,6 @@ tags:
   - "ficha-limpa"
   - "joaquim-roriz"
   - "roriz"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

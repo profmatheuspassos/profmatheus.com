@@ -16,7 +16,6 @@ tags:
   - "comunismo"
   - "economia"
   - "estados-unidos"
-  - "eua"
   - "europa"
   - "fim-da-historia"
   - "franca"

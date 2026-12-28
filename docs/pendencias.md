@@ -1,6 +1,6 @@
 # Pendências
 
-## Decisões fechadas até a Sessão 4
+## Decisões fechadas até a Sessão 5
 
 As escolhas abaixo substituem as alternativas ainda apresentadas como abertas nos documentos de descoberta. A data e as evidências constam no [histórico](historico.md).
 
@@ -35,14 +35,11 @@ As escolhas abaixo substituem as alternativas ainda apresentadas como abertas no
 | S4-7/1 | A | Excluir o post `2710` (charge de terceiro sem texto autoral) e sua imagem; acervo passa a 796 publicações (773 posts + 23 páginas). |
 | S4-8 | A | Fallback para `.gif` reprocessado sem metadados no GIF animado de `179901` (`mjbcJBhonsRS4sjyhckjjry7qr62-zsj432i2.gif`), cujo WebP animado (q=60, effort=6) superou o original. |
 | S4-9 | A | Reescrever os 122 links `<a href>` envolventes de imagens recuperadas para `/midia/...`, preservando intactos os 28 links com destino editorial distinto. |
+| D3 | C | Escopo intermediário: consolidados 57 aliases em 54 tags canônicas (`1.537` → `1.481` tags), com `gdpr` (`GDPR`) como canônico de `rgpd` e `regulamento-geral-de-protecao-de-dados`. Mapa legível por máquina em `src/data/taxonomias.json` (`tagAliases`) para gerar 301 na Sessão 6. |
 
 ## Decisões em aberto
 
-As [opções completas](plano-migracao.md#decisões-de-matheus) orientam a revisão. As recomendações abaixo ainda dependem da decisão de Matheus.
-
-| ID | Questão | Recomendação | Resolver antes de |
-| --- | --- | --- | --- |
-| D3 | Tags repetidas e grafias | C · consolidar duplicidades inequívocas com aliases | Sessão 5 |
+Nenhuma decisão editorial em aberto. O handoff da Sessão 5 para a Sessão 6 inclui os 57 aliases de tags em `src/data/taxonomias.json` (`tagAliases`) e o padrão de paginação `/blog/page/N/` (`N` de `2` a `31`) para mapeamento de redirecionamentos `301`.
 
 ## Segurança e operação
 
@@ -99,8 +96,9 @@ O acervo reúne 773 posts e 23 páginas (796 publicações) com 176 imagens otim
 | Integrada | Sessão 2 | Merge confirmado em `0667494`. |
 | Integrada | Sessão 3A | Piloto de 14 publicações integrado em `d6ff49d`. |
 | Integrada | Sessão 3B | Importação integral integrada em `87aa10e`. |
-| Em revisão | Sessão 4 | Conferir mídias otimizadas (0 EXIF, ≤ 1600 px), 25 documentos, exclusão de `2710`, CI do PR e auditoria na revisão independente. |
-| Aberta | Executor das sessões 5 e 6 | Conferir menus, termos, regras antigas, paginação, arquivos, feeds e rotas reais. Demonstrar equivalência após 301. |
+| Integrada | Sessão 4 | Merge confirmado em `3519150` (176 mídias com 0 EXIF e ≤ 1600 px, 25 documentos próprios e exclusão de `2710`). |
+| Em revisão | Sessão 5 | Taxonomias (`46` categorias, `1.481` tags canônicas, `57` aliases D3 com `gdpr` canônico), paginação `/blog/page/2/`…`/31/`, arquivos anuais `/2009/`…`/2020/`, cabeçalho/rodapé e navegação interna (`2.370` HTMLs, `796` docs Pagefind). Conferir CI do PR e revisão independente. |
+| Aberta | Executor da Sessão 6 | Implementar redirecionamentos `301` (incluindo os `57` aliases de `tagAliases` em `src/data/taxonomias.json` e paginação `/page/N/` → `/blog/page/N/`), regras antigas, feeds, sitemap e equivalência após `301`. |
 | Aberta | Executor e revisor das sessões 7 e 8 | Validar homologação, backup, reversão, segurança e publicação. Registrar testes em produção. |
 | Aguardar aceite | Matheus | Autorizar separadamente a limpeza de `wp-export-tmp` após verificação da recuperação e da retenção privada. |
 

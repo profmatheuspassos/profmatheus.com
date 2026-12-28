@@ -20,13 +20,11 @@ tags:
   - "comercio"
   - "cooperacao"
   - "dem"
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"
   - "eleicoes-2010"
   - "estados-unidos"
-  - "eua"
   - "europa"
   - "floresta-amazonica"
   - "fundacao-konrad-adenauer"
@@ -35,7 +33,6 @@ tags:
   - "lula"
   - "parlamento"
   - "pt"
-  - "serra"
   - "uniao-europeia"
 ---
 

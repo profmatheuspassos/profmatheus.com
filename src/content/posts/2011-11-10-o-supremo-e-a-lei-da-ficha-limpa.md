@@ -16,7 +16,6 @@ tags:
   - "eleicoes"
   - "ficha-limpa"
   - "moralidade"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

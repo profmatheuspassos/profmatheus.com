@@ -16,7 +16,6 @@ tags:
   - "dignidade"
   - "dignidade-humana"
   - "editora-vestnik"
-  - "livro"
   - "livros"
   - "vestnik"
 ---

@@ -12,7 +12,6 @@ tags:
   - "exame-da-ordem"
   - "mec"
   - "ministerio-da-educacao"
-  - "oab"
   - "ordem-dos-advogados-do-brasil"
 ---
 

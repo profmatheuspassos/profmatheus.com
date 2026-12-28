@@ -21,7 +21,7 @@ tags:
   - "bipartidarismo"
   - "camara-dos-deputados"
   - "estado-democratico"
-  - "ideologias"
+  - "ideologia"
   - "partidos-politicos"
   - "portugal"
   - "sistema-de-coalizao"

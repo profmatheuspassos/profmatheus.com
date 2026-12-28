@@ -7,7 +7,7 @@ categories:
   - "educacao"
 tags:
   - "abnt"
-  - "cursos"
+  - "curso"
 ---
 
 Esta é uma daquelas “postagens relâmpago” em que trago para você uma novidade: são os meus novos cursos **gratuitos** sobre as normas da ABNT.

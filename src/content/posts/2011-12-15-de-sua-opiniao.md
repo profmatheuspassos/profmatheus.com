@@ -8,7 +8,6 @@ categories:
 tags:
   - "ficha-limpa"
   - "jader-barbalho"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

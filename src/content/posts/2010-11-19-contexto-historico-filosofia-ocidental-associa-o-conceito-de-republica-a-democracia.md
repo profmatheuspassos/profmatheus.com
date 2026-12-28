@@ -9,7 +9,6 @@ categories:
   - "politica"
 tags:
   - "estados-unidos"
-  - "eua"
   - "filosofia"
   - "republica"
 ---

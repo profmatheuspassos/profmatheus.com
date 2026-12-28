@@ -21,11 +21,8 @@ tags:
   - "justica-eleitoral"
   - "mensalao"
   - "partidos-politicos"
-  - "stf"
-  - "stj"
-  - "superior-tribunal-de-justica"
   - "supremo-tribunal-federal"
-  - "tjdf"
+  - "superior-tribunal-de-justica"
   - "tjdft"
   - "tribunal-de-justica-do-distrito-federal"
 ---

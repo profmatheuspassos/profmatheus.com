@@ -10,17 +10,14 @@ categories:
   - "politica"
 tags:
   - "debate"
-  - "dilma"
   - "dilma-rousseff"
   - "jose-serra"
-  - "marina"
   - "marina-silva"
   - "plinio"
   - "psdb"
   - "psol"
   - "pt"
   - "pv"
-  - "serra"
 ---
 
 **Análise: Quem procurava uma bala de prata não achou**

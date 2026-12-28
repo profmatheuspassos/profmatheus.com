@@ -9,13 +9,10 @@ categories:
 tags:
   - "direitos-humanos"
   - "estados-unidos"
-  - "eua"
   - "libia"
   - "liga-arabe"
-  - "onu"
   - "organizacao-das-nacoes-unidas"
   - "siria"
-  - "ue"
   - "uniao-europeia"
 ---
 

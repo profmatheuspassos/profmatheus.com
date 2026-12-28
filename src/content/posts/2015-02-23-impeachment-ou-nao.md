@@ -23,7 +23,6 @@ tags:
   - "campanha-eleitoral"
   - "codigo-eleitoral"
   - "dalmo-de-abreu-dallari"
-  - "dilma"
   - "dilma-rousseff"
   - "direito-eleitoral"
   - "eleicao-federal"

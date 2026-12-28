@@ -35,7 +35,6 @@ tags:
   - "inconstitucionalidade"
   - "justica-eleitoral"
   - "legislacao-eleitoral"
-  - "partido-politico"
   - "partidos-politicos"
   - "processo-eleitoral"
   - "quociente-eleitoral"

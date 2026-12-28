@@ -16,7 +16,6 @@ tags:
   - "executivo"
   - "judiciario"
   - "legislativo"
-  - "oab"
   - "ordem-dos-advogados-do-brasil"
   - "palacio-do-planalto"
   - "poder-executivo"

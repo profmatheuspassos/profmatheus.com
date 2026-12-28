@@ -24,7 +24,6 @@ tags:
   - "maioria"
   - "meios-de-comunicacao"
   - "midia"
-  - "minoria"
   - "minorias"
   - "paixao-de-cristo"
   - "pilatos"

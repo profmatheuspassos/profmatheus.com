@@ -8,7 +8,7 @@ categories:
   - "educacao"
 tags:
   - "metodologia"
-  - "metodologia-cienitfica"
+  - "metodologia-cientifica"
 ---
 
 [Assistir ao vídeo](https://youtu.be/6n-fOvm1LKw)

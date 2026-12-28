@@ -12,7 +12,7 @@ tags:
   - "brasil"
   - "consumo"
   - "consumo-interno"
-  - "eua"
+  - "estados-unidos"
   - "europa"
   - "governo-brasileiro"
   - "lula"

@@ -18,7 +18,7 @@ categories:
   - "teoria-juridica"
   - "teoria-politica"
 tags:
-  - "12-5272011"
+  - "lei-de-acesso-a-informacao"
   - "bobbio"
   - "cidadao-brasileiro"
   - "codigo-eleitoral"
@@ -30,8 +30,6 @@ tags:
   - "eleicoes"
   - "eleitor"
   - "legislacao-eleitoral"
-  - "lei-de-acesso-a-informacao"
-  - "lei-no-12-5272011"
   - "norberto-bobbio"
   - "processo-eleitoral"
   - "sistema-eleitoral"

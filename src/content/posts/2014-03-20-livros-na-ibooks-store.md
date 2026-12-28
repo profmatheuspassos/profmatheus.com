@@ -13,7 +13,6 @@ categories:
 tags:
   - "brasil"
   - "federacao-da-russia"
-  - "livro"
   - "livros"
   - "reforma-do-estado"
   - "russia"

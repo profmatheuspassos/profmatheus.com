@@ -16,7 +16,6 @@ tags:
   - "psdb"
   - "pt"
   - "sao-paulo"
-  - "serra"
 ---
 
 _A confirmação da candidatura do ex-governador José Serra à Prefeitura de São Paulo refaz a disputa paulistana, dando ao PSDB uma perspectiva de vitória que antes não tinha. O apoio do PSD à candidatura de Fernando Haddad poderia levar à vitória do candidato petista no primeiro turno._

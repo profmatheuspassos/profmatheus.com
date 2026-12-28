@@ -20,7 +20,6 @@ categories:
   - "teoria-politica"
 tags:
   - "ebook"
-  - "ebooks"
   - "quociente-eleitoral"
   - "quociente-partidario"
   - "sistema-eleitoral"

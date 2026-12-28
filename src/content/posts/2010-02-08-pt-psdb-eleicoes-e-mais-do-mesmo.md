@@ -10,7 +10,6 @@ tags:
   - "bolsa-familia"
   - "brasil"
   - "dem"
-  - "dilma"
   - "dilma-rousseff"
   - "educacao"
   - "eleicoes"
@@ -29,7 +28,6 @@ tags:
   - "pt"
   - "sao-paulo"
   - "saude"
-  - "serra"
   - "terrorismo-eleitoral"
 ---
 

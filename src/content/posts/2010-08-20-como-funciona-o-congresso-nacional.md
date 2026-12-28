@@ -14,7 +14,6 @@ tags:
   - "legislativo"
   - "poder-legislativo"
   - "senado-federal"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

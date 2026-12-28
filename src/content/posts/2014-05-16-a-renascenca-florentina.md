@@ -17,7 +17,6 @@ tags:
   - "italia"
   - "maquiavel"
   - "o-principe"
-  - "principe"
   - "renascenca"
   - "renascimento"
   - "veneza"

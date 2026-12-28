@@ -11,7 +11,6 @@ tags:
   - "eleicoes"
   - "eleicoes-2010"
   - "ficha-limpa"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

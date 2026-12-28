@@ -7,7 +7,6 @@ categories:
   - "democracia"
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"
@@ -16,7 +15,6 @@ tags:
   - "lula"
   - "psdb"
   - "pt"
-  - "serra"
 ---
 
 _São os dias mais delicados para a democracia, devido aos danos causados por perturbações eleitoreiras_

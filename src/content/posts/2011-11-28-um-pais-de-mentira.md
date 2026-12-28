@@ -11,7 +11,6 @@ categories:
   - "imoralidade"
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "lula"
 ---

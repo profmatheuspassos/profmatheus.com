@@ -8,7 +8,6 @@ categories:
 tags:
   - "banco-central"
   - "campanha-eleitoral"
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"
@@ -21,7 +20,6 @@ tags:
   - "presidencia"
   - "psdb"
   - "pt"
-  - "serra"
   - "tcu"
   - "tribunal-de-contas-da-uniao"
 ---

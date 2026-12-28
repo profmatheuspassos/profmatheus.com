@@ -18,7 +18,6 @@ tags:
   - "ministro-ayres-britto"
   - "participacao-politica"
   - "redemocratizacao"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

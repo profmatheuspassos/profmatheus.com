@@ -9,9 +9,7 @@ categories:
   - "participacao-politica"
   - "politica"
 tags:
-  - "aecio"
   - "aecio-neves"
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"
@@ -22,14 +20,12 @@ tags:
   - "juscelino"
   - "juscelino-kubitschek"
   - "lula"
-  - "marina"
   - "marina-silva"
   - "minas-gerais"
   - "partidos-politicos"
   - "psdb"
   - "pt"
   - "sao-paulo"
-  - "serra"
   - "vargas"
 ---
 

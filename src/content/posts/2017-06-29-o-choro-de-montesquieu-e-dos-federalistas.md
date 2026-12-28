@@ -19,7 +19,6 @@ tags:
   - "presidencia-da-republica"
   - "presidente"
   - "separacao-de-poderes"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

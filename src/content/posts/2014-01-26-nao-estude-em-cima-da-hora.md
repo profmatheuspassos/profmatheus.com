@@ -8,7 +8,7 @@ categories:
   - "educacao"
 tags:
   - "dicas-de-estudo"
-  - "estudos"
+  - "estudo"
 ---
 
 Muitas vezes vejo alunos meus estudando no dia anterior à avaliação. Alguns chegam a "virar a noite" antes da prova estudando por acreditarem que assim o conteúdo estará mais "fresco" na memória.

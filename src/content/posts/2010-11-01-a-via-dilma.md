@@ -8,7 +8,6 @@ categories:
   - "politica"
   - "representacao-politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "getulio-vargas"
   - "vargas"

@@ -13,7 +13,6 @@ tags:
   - "cia"
   - "cuba"
   - "estados-unidos"
-  - "eua"
   - "fidel-castro"
   - "guerra-fria"
   - "kgb"

@@ -1,0 +1,58 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/site/Breadcrumb.astro';
+import BarraAnos from '../../../components/editorial/BarraAnos.astro';
+import ListaPosts from '../../../components/editorial/ListaPosts.astro';
+import Paginacao from '../../../components/editorial/Paginacao.astro';
+import { blogPageCount, POSTS_PER_PAGE, published } from '../../../lib/editorial.mjs';
+import { collectYears } from '../../../lib/taxonomias.mjs';
+
+export async function getStaticPaths() {
+  const allPosts = published(await getCollection('posts'));
+  const totalPages = blogPageCount(allPosts.length);
+  const years = collectYears(allPosts);
+  const paths = [];
+  for (let pagina = 2; pagina <= totalPages; pagina++) {
+    const start = (pagina - 1) * POSTS_PER_PAGE;
+    paths.push({
+      params: { pagina: String(pagina) },
+      props: {
+        currentPage: pagina,
+        totalPages,
+        totalPosts: allPosts.length,
+        posts: allPosts.slice(start, start + POSTS_PER_PAGE),
+        years,
+      },
+    });
+  }
+  return paths;
+}
+
+interface Props {
+  currentPage: number;
+  totalPages: number;
+  totalPosts: number;
+  posts: CollectionEntry<'posts'>[];
+  years: { year: string; href: string; count: number }[];
+}
+
+const { currentPage, totalPages, totalPosts, posts, years } = Astro.props;
+const breadcrumb = [
+  { label: 'Início', href: '/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: `Página ${currentPage}` },
+];
+---
+<BaseLayout title={`Blog — Página ${currentPage}`} noindex={true}>
+  <section class="margem interna">
+    <Breadcrumb items={breadcrumb} />
+    <h1>Blog — Página {currentPage}</h1>
+    <p class="resumo-listagem">
+      {totalPosts} publicações no acervo · Página {currentPage} de {totalPages}
+    </p>
+    <BarraAnos {years} />
+    <ListaPosts {posts} />
+    <Paginacao {currentPage} {totalPages} />
+  </section>
+</BaseLayout>

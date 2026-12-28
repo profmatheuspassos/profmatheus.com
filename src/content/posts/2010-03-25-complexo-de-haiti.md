@@ -22,7 +22,6 @@ tags:
   - "rio-de-janeiro"
   - "rj"
   - "sao-paulo"
-  - "serra"
   - "sp"
   - "terremoto"
 ---

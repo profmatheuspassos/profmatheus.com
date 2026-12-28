@@ -10,7 +10,6 @@ categories:
 tags:
   - "alemanha"
   - "estados-unidos"
-  - "eua"
   - "europa"
   - "franca"
   - "inglaterra"

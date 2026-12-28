@@ -14,7 +14,6 @@ tags:
   - "disciplina-partidaria"
   - "executivo"
   - "fernando-henrique-cardoso"
-  - "fhc"
   - "governo"
   - "lula"
   - "poder-executivo"

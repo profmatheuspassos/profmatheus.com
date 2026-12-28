@@ -7,15 +7,13 @@ categories:
   - "protecao-de-dados"
 tags:
   - "data-protection"
-  - "data-protection-officer"
-  - "dpa"
   - "dpo"
+  - "dpa"
   - "gdpr"
   - "grecia"
   - "greece"
   - "lgpd"
   - "protecao-de-dados"
-  - "rgpd"
 ---
 
 ***

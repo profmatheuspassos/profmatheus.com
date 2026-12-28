@@ -15,9 +15,8 @@ tags:
   - "fidelidade-partidaria"
   - "partidos-politicos"
   - "sistema-partidario"
-  - "stf"
-  - "suplentes"
   - "supremo-tribunal-federal"
+  - "suplentes"
 ---
 
 _Tribunal decide que vaga aberta por licença de parlamentar deve ser ocupada pelo suplente da coligação_

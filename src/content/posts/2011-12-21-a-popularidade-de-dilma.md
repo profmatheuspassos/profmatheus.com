@@ -6,7 +6,6 @@ slug: "a-popularidade-de-dilma"
 categories:
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "ibope"
   - "pesquisas-eleitorais"

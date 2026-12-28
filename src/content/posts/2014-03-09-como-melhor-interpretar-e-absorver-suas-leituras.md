@@ -9,7 +9,6 @@ categories:
 tags:
   - "dicas-de-estudo"
   - "estudo"
-  - "estudos"
   - "habitos-de-estudo"
   - "leitura"
 ---

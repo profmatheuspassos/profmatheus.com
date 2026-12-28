@@ -28,7 +28,6 @@ tags:
   - "liberdade"
   - "liberdade-de-expressao"
   - "manifestacoes"
-  - "partido-politico"
   - "partidos-politicos"
   - "poder-politico"
   - "povo"

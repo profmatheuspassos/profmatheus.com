@@ -10,7 +10,6 @@ tags:
   - "congresso-nacional"
   - "constituicao"
   - "medida-provisoria"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

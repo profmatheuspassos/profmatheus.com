@@ -10,7 +10,6 @@ categories:
   - "eleicoes-2014"
 tags:
   - "cpi"
-  - "dilma"
   - "dilma-rousseff"
   - "petrobras"
 ---

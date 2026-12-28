@@ -7,21 +7,17 @@ categories:
   - "economia"
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"
   - "eleicoes-2010"
   - "jose-serra"
   - "justica-eleitoral"
-  - "marina"
   - "marina-silva"
   - "psdb"
   - "pt"
   - "pv"
-  - "serra"
   - "tribunal-superior-eleitoral"
-  - "tse"
 ---
 
 A campanha da candidata petista à Presidência, Dilma Rousseff, arrecadou quase 70% a mais do que a do candidato do PSDB, José Serra.

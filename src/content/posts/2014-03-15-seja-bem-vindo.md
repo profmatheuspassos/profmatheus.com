@@ -21,7 +21,6 @@ tags:
   - "direitos-politicos"
   - "educacao"
   - "estudo"
-  - "estudos"
   - "filosofia"
   - "habitos-de-estudo"
   - "partidos-politicos"

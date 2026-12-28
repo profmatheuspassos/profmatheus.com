@@ -10,19 +10,16 @@ tags:
   - "agnelo-queiroz"
   - "cristovam-buarque"
   - "df"
-  - "dilma"
   - "dilma-rousseff"
   - "distrito-federal"
   - "governo-do-distrito-federal"
   - "joaquim-roriz"
   - "jose-serra"
-  - "marina"
   - "marina-silva"
   - "psdb"
   - "pt"
   - "pv"
   - "roriz"
-  - "serra"
 ---
 
 **Agnelo lidera corrida pelo GDF; para o Senado, Cristovam está na frente**

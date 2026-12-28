@@ -20,7 +20,6 @@ tags:
   - "liberdade"
   - "liberdade-individual"
   - "poder-judiciario"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

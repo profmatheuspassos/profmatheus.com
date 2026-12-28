@@ -7,12 +7,9 @@ categories:
   - "democracia"
   - "politica"
 tags:
-  - "aecio"
   - "aecio-neves"
-  - "dilma"
   - "dilma-rousseff"
   - "fernando-henrique-cardoso"
-  - "fhc"
   - "oposicao"
   - "psdb"
   - "pt"

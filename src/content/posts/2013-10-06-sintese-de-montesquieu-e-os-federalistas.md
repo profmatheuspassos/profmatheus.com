@@ -10,7 +10,7 @@ categories:
 tags:
   - "ciencia-politica"
   - "federacao"
-  - "federalistas"
+  - "os-federalistas"
   - "montesquieu"
   - "os-artigos-federalistas"
   - "prof-matheus"

@@ -14,7 +14,6 @@ tags:
   - "direitos-sociais"
   - "distrito-federal"
   - "formato-digital"
-  - "livro"
   - "livros"
   - "nao-retrocesso"
   - "pesquisa-de-campo"

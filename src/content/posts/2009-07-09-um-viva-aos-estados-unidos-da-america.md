@@ -10,7 +10,7 @@ categories:
   - "politica"
 tags:
   - "americanos"
-  - "eua"
+  - "estados-unidos"
   - "europa"
   - "montesquieu"
   - "participacao-politica"

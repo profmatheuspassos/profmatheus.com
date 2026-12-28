@@ -9,16 +9,13 @@ categories:
   - "representacao-politica"
 tags:
   - "debate"
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"
   - "eleicoes-2010"
   - "jose-serra"
-  - "marina"
   - "marina-silva"
   - "plinio"
-  - "serra"
 ---
 
 _Marina melhora desempenho em debate da Record; Dilma e Serra não; Plínio fala de futuro_

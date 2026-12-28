@@ -9,7 +9,6 @@ categories:
   - "politica"
 tags:
   - "cotas"
-  - "dilma"
   - "dilma-rousseff"
 ---
 

@@ -11,7 +11,6 @@ categories:
 tags:
   - "alemanha"
   - "estados-unidos"
-  - "eua"
   - "exercito-vermelho"
   - "lenin"
   - "mexico"

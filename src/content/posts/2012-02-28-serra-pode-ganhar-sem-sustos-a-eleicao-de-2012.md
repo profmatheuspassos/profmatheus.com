@@ -7,7 +7,6 @@ categories:
   - "eleicoes-2012"
 tags:
   - "jose-serra"
-  - "serra"
 ---
 
 _É só fazer o contrário do que fez na campanha presidencial de 2010_

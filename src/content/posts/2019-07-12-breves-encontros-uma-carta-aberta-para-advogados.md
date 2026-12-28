@@ -7,10 +7,10 @@ categories:
   - "protecao-de-dados"
 tags:
   - "data-protection"
-  - "data-protection-officer"
+  - "dpo"
   - "general-data-protection-regulation"
   - "protecao-de-dados"
-  - "regulamento-geral-de-protecao-de-dados"
+  - "gdpr"
 ---
 
 ***

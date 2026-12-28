@@ -24,7 +24,6 @@ tags:
   - "constituicao-brasileira"
   - "constituicao-federal"
   - "inconstitucionalidade"
-  - "partido-politico"
   - "partidos-politicos"
   - "representacao"
   - "representatividade"

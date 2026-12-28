@@ -13,7 +13,6 @@ categories:
 tags:
   - "clausula-de-barreira"
   - "congresso-nacional"
-  - "dilma"
   - "dilma-rousseff"
   - "fidelidade-partidaria"
   - "governabilidade"
@@ -26,7 +25,6 @@ tags:
   - "sistema-partidario"
   - "sistema-politico"
   - "sistema-proporcional"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

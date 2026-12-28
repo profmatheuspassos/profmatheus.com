@@ -1,9 +1,25 @@
 ---
-import { ARCHIVE_NOTICE, SITE_NAME } from '../../lib/site.mjs';
+import { ARCHIVE_NOTICE, FOOTER_COLUMNS, SITE_NAME } from '../../lib/site.mjs';
 ---
 <footer class="rodape">
   <div class="margem estrutura">
-    <strong>{SITE_NAME}</strong>
-    {ARCHIVE_NOTICE && <p data-aviso>{ARCHIVE_NOTICE}</p>}
+    <div class="rodape-grade">
+      <div class="rodape-marca">
+        <strong><a href="/">{SITE_NAME}</a></strong>
+        {ARCHIVE_NOTICE && <p data-aviso>{ARCHIVE_NOTICE}</p>}
+      </div>
+      <nav class="rodape-colunas" aria-label="Rodapé">
+        {FOOTER_COLUMNS.map(column => (
+          <div class="rodape-coluna">
+            <h2>{column.title}</h2>
+            <ul>
+              {column.links.map(({ href, label }) => (
+                <li><a href={href}>{label}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </div>
   </div>
 </footer>

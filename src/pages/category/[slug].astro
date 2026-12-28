@@ -1,0 +1,37 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/site/Breadcrumb.astro';
+import ListaPosts from '../../components/editorial/ListaPosts.astro';
+import { collectCategories } from '../../lib/taxonomias.mjs';
+
+export async function getStaticPaths() {
+  const categories = collectCategories(await getCollection('posts'));
+  return categories.map(({ slug, label, posts }) => ({
+    params: { slug },
+    props: { label, posts },
+  }));
+}
+
+interface Props {
+  label: string;
+  posts: CollectionEntry<'posts'>[];
+}
+
+const { label, posts } = Astro.props;
+const breadcrumb = [
+  { label: 'Início', href: '/' },
+  { label: 'Categorias', href: '/categorias/' },
+  { label },
+];
+---
+<BaseLayout title={`Categoria: ${label}`} description={`Publicações na categoria ${label} em profmatheus.com.`}>
+  <section class="margem interna">
+    <Breadcrumb items={breadcrumb} />
+    <h1>{label}</h1>
+    <p class="resumo-listagem">
+      {posts.length === 1 ? '1 publicação' : `${posts.length} publicações`} nesta categoria.
+    </p>
+    <ListaPosts {posts} />
+  </section>
+</BaseLayout>

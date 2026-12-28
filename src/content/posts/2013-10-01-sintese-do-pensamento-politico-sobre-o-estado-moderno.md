@@ -8,7 +8,7 @@ categories:
 tags:
   - "estado"
   - "estado-moderno"
-  - "federalistas"
+  - "os-federalistas"
   - "hobbes"
   - "locke"
   - "montesquieu"

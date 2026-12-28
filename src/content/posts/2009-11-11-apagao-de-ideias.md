@@ -14,7 +14,7 @@ tags:
   - "direita"
   - "eleicoes"
   - "esquerda"
-  - "fhc"
+  - "fernando-henrique-cardoso"
   - "intolerancia"
   - "itaipu"
   - "jogo-politico"

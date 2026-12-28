@@ -35,7 +35,6 @@ tags:
   - "temer"
   - "tribunal-de-contas-da-uniao"
   - "tribunal-superior-eleitoral"
-  - "tse"
   - "usp"
 ---
 

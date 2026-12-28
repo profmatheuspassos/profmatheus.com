@@ -15,17 +15,15 @@ tags:
   - "controllers"
   - "data-privacy"
   - "data-protection"
-  - "data-protection-officer"
+  - "dpo"
   - "direito-digital"
   - "dpia"
-  - "dpo"
   - "gdpr"
   - "lgpd"
   - "privacidade"
   - "privacy"
   - "processador"
   - "processors"
-  - "rgpd"
 ---
 
 Dois dos meus principais interesses profissionais no momento são a área da proteção de dados e a área de novas tecnologias, com ênfase especial em blockchain. Tanto é que a tese do meu segundo doutorado em Direito tem como objetivo estudar a relação entre a proteção de dados e blockchain.

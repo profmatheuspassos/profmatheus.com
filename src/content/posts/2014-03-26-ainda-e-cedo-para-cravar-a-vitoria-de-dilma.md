@@ -11,7 +11,6 @@ categories:
 tags:
   - "autoritarismo"
   - "corrupcao"
-  - "dilma"
   - "dilma-rousseff"
   - "ditadura"
   - "ditadura-militar"
@@ -22,7 +21,6 @@ tags:
   - "golpe-militar-de-1964"
   - "judiciario"
   - "oposicao"
-  - "partido-politico"
   - "partidos-politicos"
   - "pmdb"
   - "poder-judiciario"

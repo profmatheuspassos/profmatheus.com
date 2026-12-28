@@ -8,15 +8,11 @@ categories:
   - "protecao-de-dados"
   - "tecnologia"
 tags:
-  - "data-protection-officer"
   - "dpo"
   - "edp"
   - "gdpr"
   - "general-data-protection-regulation"
-  - "lei-geral-de-protecao-de-dados"
   - "lgpd"
-  - "regulamento-geral-de-protecao-de-dados"
-  - "rgpd"
 ---
 
 Um aspecto bastante relevante do Regulamento Geral de Proteção de Dados (RGPD) diz respeito ao DPO. A sigla significa _Data Protection Officer_ e é traduzida para português como _Encarregado da Proteção de Dados_. Para aqueles que querem mudar de carreira, fica a dúvida: como atuar como um DPO?

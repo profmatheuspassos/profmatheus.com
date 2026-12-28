@@ -15,12 +15,10 @@ tags:
   - "joaquim-roriz"
   - "psc"
   - "roriz"
-  - "stf"
   - "supremo-tribunal-federal"
   - "tre-df"
   - "tribunal-regional-eleitoral"
   - "tribunal-superior-eleitoral"
-  - "tse"
 ---
 
 _PGR enviou ao STF documento que defende inelegibilidade do candidato. Supremo analisa recurso sobre candidatura de Roriz nesta quarta (22)._

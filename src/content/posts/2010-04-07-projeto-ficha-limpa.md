@@ -24,7 +24,6 @@ tags:
   - "psol"
   - "pt"
   - "pv"
-  - "stj"
   - "superior-tribunal-de-justica"
   - "temer"
 ---

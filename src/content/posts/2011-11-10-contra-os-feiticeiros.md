@@ -12,7 +12,6 @@ categories:
 tags:
   - "africa"
   - "estados-unidos"
-  - "eua"
   - "europa"
   - "redes-sociais"
   - "revolucao"

@@ -8,7 +8,6 @@ categories:
   - "democracia"
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"
@@ -20,7 +19,6 @@ tags:
   - "psdb"
   - "pt"
   - "receita-federal"
-  - "serra"
 ---
 
 _De Marcos Coimbra, sociólogo e presidente do Instituto Vox Populi_

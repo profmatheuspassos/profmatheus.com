@@ -6,8 +6,7 @@ slug: "luzes-sobre-o-judiciario"
 categories:
   - "politica"
 tags:
-  - "cnj"
-  - "stf"
+  - "conselho-nacional-de-justica"
   - "supremo-tribunal-federal"
 ---
 

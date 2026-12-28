@@ -12,7 +12,6 @@ categories:
 tags:
   - "brasil"
   - "estados-unidos"
-  - "eua"
   - "politica-brasileira"
   - "voto-facultativo"
   - "voto-obrigatorio"

@@ -9,7 +9,6 @@ categories:
 tags:
   - "jose-serra"
   - "propaganda-eleitoral"
-  - "serra"
 ---
 
 Tudo culpa de um cacófato... E de alguém bem "sacana".

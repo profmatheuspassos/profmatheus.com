@@ -17,7 +17,6 @@ tags:
   - "controle-da-informacao"
   - "dmitrii-medvedev"
   - "estados-unidos"
-  - "eua"
   - "fsb"
   - "governo"
   - "imperio-russo"

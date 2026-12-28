@@ -11,7 +11,6 @@ categories:
 tags:
   - "bolsa-familia"
   - "campanha-eleitoral"
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"
@@ -25,7 +24,6 @@ tags:
   - "psdb"
   - "pt"
   - "renda-cidada"
-  - "serra"
 ---
 
 **Serra dobra valor do teto de seu 'Bolsa Família'** _Renda Cidadã vai atender famílias com renda per capita de até R$ 200. Governo de SP deve beneficiar agora cerca de 45 mil famílias._

@@ -14,7 +14,7 @@ tags:
   - "cidadania"
   - "concursos"
   - "economia"
-  - "eua"
+  - "estados-unidos"
   - "impostos"
   - "pobres"
   - "povo"

@@ -21,7 +21,6 @@ categories:
   - "religiao"
 tags:
   - "capitalismo"
-  - "dilma"
   - "dilma-rousseff"
   - "hobbes"
   - "kant"
