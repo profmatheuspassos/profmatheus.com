@@ -9,8 +9,8 @@
 *.tar
 *.tar.gz
 *.tgz
-wp-content/
-uploads/
+/wp-content/
+/uploads/
 wp-export-tmp/
 dpo-na-pratica-site/
 tese_doutorado/
