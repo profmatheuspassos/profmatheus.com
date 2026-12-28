@@ -37,7 +37,7 @@ test('parâmetros preservam o dia e a hierarquia, sem duplicar a raiz', () => {
 test('recusa colisões entre posts, páginas e rotas reservadas', () => {
   assert.throws(() => editorialPaths([post, post], []), /Colisão/);
   assert.throws(() => editorialPaths([], [page('/'), page('/')]), /Colisão/);
-  for (const path of ['/buscar/', '/404/', '/2019/12/31/texto/']) {
+  for (const path of ['/buscar/', '/blog/', '/404/', '/2019/12/31/texto/']) {
     assert.throws(() => editorialPaths([post], [page(path)]), /Colisão/);
   }
 });

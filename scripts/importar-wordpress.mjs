@@ -1,4 +1,4 @@
-import { existsSync, lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -9,7 +9,7 @@ import { stringify } from 'yaml';
 import { isSlug, isLocalDate, postRoute } from '../src/lib/post-route.mjs';
 import { pageRoute } from '../src/lib/page-route.mjs';
 import { SITE_URL } from '../src/lib/site.mjs';
-import { pilot } from './piloto.mjs';
+import { archive, catalog, sourceFile } from './piloto.mjs';
 
 const list = value => value === undefined ? [] : [].concat(value);
 class ImportError extends Error {}
@@ -28,8 +28,8 @@ export function options(args, env = process.env) {
   requireValid(xml && modes.length <= 1, 'Informe o XML e no máximo um modo.');
   const mode = modes[0] ?? 'dry-run';
   const ids = values.ids?.split(',') ?? [];
-  requireValid((ids.length || mode === 'dry-run') && ids.every(s => /^[1-9]\d*$/.test(s)) &&
-    new Set(ids).size === ids.length && ids.every(s => pilot.has(Number(s))), 'Seleção fora do piloto.');
+  requireValid(ids.every(s => /^[1-9]\d*$/.test(s)) &&
+    new Set(ids).size === ids.length && ids.every(s => archive.has(Number(s))), 'Seleção fora do acervo.');
   return { xml, ids: ids.map(Number), mode };
 }
 
@@ -51,12 +51,32 @@ function safeUrl(value) {
   return url && ['http:', 'https:'].includes(url.protocol) && !url.username && !url.password;
 }
 
+// Blocos autocontidos e aninhados precisam perder também a configuração e os filhos.
+function stripFormBlocks(text) {
+  const block = /<!--\s*(\/?)wp:(jetpack\/contact-form|wpforms\/form-selector)\b([\s\S]*?)-->/gi;
+  const stack = [];
+  let start = 0;
+  let result = '';
+  for (const match of text.matchAll(block)) {
+    if (!stack.length) result += text.slice(start, match.index);
+    if (match[1]) {
+      requireValid(stack.pop() === match[2].toLowerCase(), 'Bloco de formulário inválido.');
+    } else if (!/\/\s*$/.test(match[3])) {
+      stack.push(match[2].toLowerCase());
+    }
+    start = match.index + match[0].length;
+  }
+  requireValid(!stack.length, 'Bloco de formulário incompleto.');
+  return result + text.slice(start);
+}
+
 // Somente comandos identificados no acervo. Colchetes de citações são texto.
-function shortcodes(text) {
-  return text
-    .replace(/<!--\s*wp:jetpack\/contact-form\b[\s\S]*?<!--\s*\/wp:jetpack\/contact-form\s*-->/gi, '')
-    .replace(/\[contact-form\b[^\]]*\][\s\S]*?\[\/contact-form\]/gi, '')
-    .replace(/\[(?:contact-field|contact-form|metaslider)\b[^\]]*\]/gi, '')
+function shortcodes(text, id) {
+  // Neste item, usar apenas a mídia embutida. Descartar a chave antes de tratar a legenda.
+  if (id === 163621) text = text.replace(/(\[caption\b[^\]]*?)\s+id=["']attachment_\d+["']/gi, '$1');
+  return stripFormBlocks(text)
+    .replace(/\[(contact-form|wpforms)\b[^\]]*\]([\s\S]*?)\[\/\1\]/gi, '')
+    .replace(/\[(?:contact-field|contact-form|wpforms|metaslider)\b[^\]]*\]/gi, '')
     .replace(/\[caption\b([^\]]*)\]([\s\S]*?)\[\/caption\]/gi, (_, attrs, body) => {
       const caption = attrs.match(/\bcaption="([^"]*)"/)?.[1];
       const media = body.match(/^(.*?<img\b[^>]*>\s*(?:<\/a>)?)([\s\S]*)$/is);
@@ -139,10 +159,64 @@ function paragraphs(root, doc) {
   }
 }
 
-export function convert(body) {
-  const doc = domino.createDocument(shortcodes(body));
+const creditIds = new Set([2145, 2254, 2264, 2305, 2312, 2422, 2432]);
+const contactIds = new Set([177269, 182044, 182067, 182814, 183319]);
+const email = /[\w.+%-]+@[\w.-]+\.[a-z]{2,}/gi;
+const exampleDocument = /(?<![a-z])por exemplo,\s*se seu CPF for \d{3}\.\d{3}\.\d{3}-\d{2}\b/i;
+
+function editText(node, transform) {
+  if (node.nodeType === 3) node.data = transform(node.data);
+  else for (const child of node.childNodes) editText(child, transform);
+}
+
+function editorialChanges(root, id, doc) {
+  if (creditIds.has(id) || contactIds.has(id)) {
+    editText(root, text => text.replace(email, creditIds.has(id) ? '' : '[e-mail removido no acervo]'));
+  }
+  if (id === 2305) {
+    let count = 0;
+    editText(root, text => text.replace(/:\s*[^:]*?\b\d{5}-\d{3}\b/gi, () => {
+      count++;
+      return ': [endereço removido no acervo]';
+    }));
+    requireValid(count === 1, 'Trecho editorial divergente (2305).');
+  }
+  if (id === 183319) {
+    let count = 0;
+    const examples = [...root.querySelectorAll('li em')].filter(el => exampleDocument.test(el.textContent));
+    requireValid(examples.length === 1, 'Exemplo editorial divergente (183319).');
+    for (const li of Array.from(root.querySelectorAll('li'))) {
+      if (!li.querySelector('strong') || li.contains(examples[0])) continue;
+      editText(li, text => text.replace(/\b\d{5}\b/g, () => {
+        count++;
+        return '[código removido no acervo]';
+      }));
+    }
+    requireValid(count === 6, 'Lista editorial divergente (183319).');
+  }
+  if (id === 177273) {
+    const headings = [...root.querySelectorAll('h2,h3,h4,h5,h6')]
+      .filter(el => el.textContent.trim().toLowerCase() === 'formulário para contato');
+    requireValid(headings.length === 1, 'Seção editorial divergente (177273).');
+    const notice = doc.createElement('p');
+    notice.textContent = 'Este site funciona como acervo estático e não possui formulário ativo.';
+    headings[0].parentNode.replaceChild(notice, headings[0]);
+  }
+  if (id === 177174) {
+    const seen = new Set();
+    for (const link of root.querySelectorAll('a[id]')) {
+      if (seen.has(link.id)) link.removeAttribute('id');
+      else seen.add(link.id);
+    }
+  }
+}
+
+export function convert(body, id, protectedValues = []) {
+  const doc = domino.createDocument(shortcodes(body, id));
   const root = doc.createElement('div');
   for (const child of doc.body.childNodes) clean(child, root, doc);
+  editorialChanges(root, id, doc);
+  privacy(root.textContent, id, protectedValues);
   paragraphs(root, doc);
   const md = new TurndownService({ headingStyle: 'atx', bulletListMarker: '-', hr: '***' });
   const escape = md.escape.bind(md);
@@ -159,6 +233,7 @@ export function convert(body) {
 function pagePath(record, records, seen = new Set()) {
   requireValid(record?.type === 'page' && !seen.has(record.id), 'Pai ausente ou ciclo.');
   seen.add(record.id);
+  if (record.id === 177212 && record.parent === 0) return '/';
   const prefix = record.parent === 0 ? '/' : pagePath(records.get(record.parent), records, seen);
   return pageRoute({ path: prefix + record.slug + '/' });
 }
@@ -169,13 +244,30 @@ function terms(item, domain) {
   return [...new Set(values)].sort();
 }
 
-function privacy(text, protectedValues) {
-  const normalized = text.toLowerCase();
-  requireValid(!/[\w.+%-]+@[\w.-]+\.[a-z]{2,}|mailto:|\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/i.test(text) &&
-    !protectedValues.some(v => normalized.includes(v.toLowerCase())), 'Revisão privada necessária.');
+export function privacy(text, id, protectedValues = []) {
+  // Interpretar também caracteres codificados em URLs. Uma mensagem nunca contém o valor encontrado.
+  let decoded = text.replace(/(?:%[\da-f]{2})+/gi, value => {
+    try { return decodeURIComponent(value); } catch { return value; }
+  });
+  if (id === 183319) decoded = decoded.replace(exampleDocument, '');
+  // O formato numérico no slug histórico pode aparecer em qualquer listagem de links.
+  decoded = decoded.replaceAll(archive.get(178123).slug, '');
+  const patterns = [
+    ['contato', /[\w.+%-]+@[\w.-]+\.[a-z]{2,}|mailto:/i],
+    ['documento', /\b(?:\d{3}\.?\d{3}\.?\d{3}-?\d{2}|\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2})\b/],
+    ['postal', /\b\d{5}-\d{3}\b/],
+    ['logradouro', /\b(?:rua|avenida|alameda|travessa|praça|rodovia|quadra)\s+[^<.!?;]{1,60}?(?:,\s*(?:n[oº°.]*\s*)?|\s+n[º°]\s*)\d{1,5}\b/i],
+  ];
+  if (id !== 1893) patterns.push(['telefone', /(?:\(\s*(?:\+?55\s*)?\d{2}\s*\)|(?<!\d)\+55\s*\d{2})\s*\d{4,5}[.\s-]?\d{4}\b|\b(?:telefone|fone|fax|celular|whatsapp)\D{0,14}\d{4,5}[-. ]\d{4}\b/i]);
+  if (id !== 177051) patterns.push(['IPv4', /(?<!\d)(?:\d{1,3}\.){3}\d{1,3}(?!\d)/]);
+  for (const [category, pattern] of patterns) {
+    requireValid(!pattern.test(decoded), 'Revisão privada necessária (' + id + ', ' + category + ').');
+  }
+  const normalized = decoded.toLowerCase();
+  requireValid(!protectedValues.some(v => normalized.includes(v.toLowerCase())), 'Revisão privada necessária.');
 }
 
-export function plan(xml, ids) {
+export function plan(xml, ids = []) {
   const channel = readChannel(xml);
   const protectedValues = list(channel['wp:author']).flatMap(author =>
     [author['wp:author_login'], author['wp:author_email']]).filter(Boolean);
@@ -187,12 +279,17 @@ export function plan(xml, ids) {
     requireValid(Number.isSafeInteger(id) && id > 0 && !records.has(id), 'ID inválido ou repetido.');
     records.set(id, { id, type, item, slug: item['wp:post_name'], parent: Number(item['wp:post_parent']) });
   }
-  const paths = new Set(['/', '/buscar/', '/404/', '/404.html']);
+  if (!ids.length) {
+    requireValid(records.size === catalog.size && [...catalog.keys()].every(id => records.has(id)),
+      'Lote integral divergente do inventário.');
+    ids = [...archive.keys()];
+  }
+  const paths = new Set(['/blog/', '/buscar/', '/404/', '/404.html']);
   const files = [];
   for (const id of ids) {
-    const expected = pilot.get(id);
+    const expected = archive.get(id);
     const record = records.get(id);
-    requireValid(record && expected, 'Item ausente, restrito ou fora do piloto.');
+    requireValid(record && expected, 'Item ausente, restrito ou fora do acervo.');
     const { type, item, slug } = record;
     const title = item.title;
     const pubDate = item['wp:post_date']?.slice(0, 10);
@@ -206,21 +303,38 @@ export function plan(xml, ids) {
     const meta = { title, pubDate, wordpressId: id };
     if (post) Object.assign(meta, { slug, categories: terms(item, 'category'), tags: terms(item, 'post_tag') });
     else meta.path = path;
-    privacy(item['content:encoded'] ?? '', protectedValues);
-    const body = convert(item['content:encoded'] ?? '');
+    const body = convert(item['content:encoded'] ?? '', id, protectedValues);
     requireValid(body, 'Corpo vazio.');
     const text = '---\n' + stringify(meta, { lineWidth: 0, defaultStringType: 'QUOTE_DOUBLE',
       defaultKeyType: 'PLAIN' }) + '---\n\n' + body + '\n';
-    privacy(text, protectedValues);
-    const file = (post ? 'posts/' + pubDate + '-' + slug : 'pages' + path.slice(0, -1)) + '.md';
-    files.push({ file, text });
+    privacy(text, id, protectedValues);
+    files.push({ file: sourceFile(expected), text, id, body });
   }
   return { eligible: records.size, files };
 }
 
-export function apply(files, mode, root = 'src/content') {
+async function checkRendered(files) {
+  const { validateConfig } = await import('astro/config');
+  const { default: settings } = await import('../astro.config.mjs');
+  const config = await validateConfig(settings, '.', 'build');
+  await config.integrations.find(i => i.name === 'acervo-markdown').hooks['astro:config:setup']({ config });
+  const renderer = await config.markdown.processor.createRenderer(config.markdown);
+  for (const { id, body } of files) {
+    const doc = domino.createDocument((await renderer.render(body)).code);
+    privacy(doc.body.innerHTML, id);
+    privacy(doc.body.textContent, id);
+  }
+}
+
+export function apply(files, mode, root = 'src/content', full = false) {
   if (mode === 'dry-run') return;
   requireValid(['write', 'check'].includes(mode), 'Modo inválido.');
+  requireValid(!lstatSync(root, { throwIfNoEntry: false })?.isSymbolicLink(), 'Link simbólico proibido.');
+  if (full && existsSync(root)) {
+    const expected = new Set(files.map(entry => entry.file));
+    const existing = readdirSync(root, { recursive: true }).filter(name => name.endsWith('.md'));
+    requireValid(existing.every(name => expected.has(name)), 'Arquivo editorial excedente.');
+  }
   const pending = [];
   for (const { file, text } of files) {
     const dest = join(root, file);
@@ -248,10 +362,11 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
     if (help) {
       console.log('npm run importar:wordpress -- [--xml caminho | WP_EXPORT_XML no ambiente] ' +
         '[--ids 8,177261,...] [--dry-run (padrão) | --write | --check]\n' +
-        'Sem IDs, somente contagem. Escrita e conferência restritas ao piloto da Sessão 3A.');
+        'Sem IDs, processa o lote integral. Cada modo valida o conteúdo antes da escrita.');
     } else {
       const { eligible, files } = plan(readFileSync(xml, 'utf8'), ids);
-      apply(files, mode);
+      await checkRendered(files);
+      apply(files, mode, 'src/content', ids.length === 0);
       const posts = files.filter(({ file }) => file.startsWith('posts/')).length;
       console.log(mode, '· elegíveis', eligible, '· selecionados', files.length,
         '· posts', posts, '· páginas', files.length - posts);

@@ -82,15 +82,15 @@ for (const [layout, tag, path, extra] of [
   });
 }
 
-test('cabeçalho marca a página atual e oferece apenas os dois destinos disponíveis', async t => {
+test('cabeçalho marca a página atual e oferece apenas os três destinos disponíveis', async t => {
   const render = await renderer(t);
   const doc = await render('components/site/Cabecalho', {}, '/buscar/');
   const links = [...doc.querySelectorAll('nav a')];
   assert.deepEqual(links.map(a => [a.textContent, a.getAttribute('href')]), [
-    ['Início', '/'], ['Buscar', '/buscar/'],
+    ['Início', '/'], ['Blog', '/blog/'], ['Buscar', '/buscar/'],
   ]);
   assert.equal(doc.querySelectorAll('[aria-current=page]').length, 1);
-  assert.equal(doc.querySelector('[aria-current=page]'), links[1]);
+  assert.equal(doc.querySelector('[aria-current=page]'), links[2]);
   assert.ok(doc.querySelector('button[hidden][aria-pressed=false]'));
 });
 

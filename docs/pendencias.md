@@ -1,6 +1,6 @@
 # Pendências
 
-## Decisões fechadas nas Sessões 1, 1.5, 2 e 3A
+## Decisões fechadas até a Sessão 3B
 
 As escolhas abaixo substituem as alternativas ainda apresentadas como abertas nos documentos de descoberta. A data e as evidências constam no [histórico](historico.md).
 
@@ -27,6 +27,8 @@ As escolhas abaixo substituem as alternativas ainda apresentadas como abertas no
 | S3-D | A | Preservar referências originais de imagem no Markdown. |
 | S3A-1 | A | Fixar fast-xml-parser 5.12.2 e turndown 7.2.5 em desenvolvimento, sem novos alertas. |
 | S3A-2 | A | Neutralizar também uploads legados da própria origem no visitante HAST até a Sessão 4. |
+| S3-C | A | Página inicial importada em `/` e listagem de posts em `/blog/`. |
+| D5/D6 | Concluídas | Seleção e revisão editorial aplicadas às 797 publicações do acervo. |
 
 ## Decisões em aberto
 
@@ -36,9 +38,6 @@ As [opções completas](plano-migracao.md#decisões-de-matheus) orientam a revis
 | --- | --- | --- | --- |
 | D3 | Tags repetidas e grafias | C · consolidar duplicidades inequívocas com aliases | Sessão 5 |
 | D4 | Recuperação de mídias | C · backup privado e recuperação seletiva | Sessão 4 |
-| D5 | 1 título vazio e 5 corpos vazios | B · conferir elementos públicos na fonte | Sessão 3B |
-| D6 | Possíveis dados pessoais em textos publicados | B · revisão individual privada | Sessão 3B |
-| S3-C | Raiz e listagem de posts | Confirmar a função histórica de `/blog/` e escolher uma única URL canônica para a listagem | Sessão 3B |
 
 ## Segurança e operação
 
@@ -87,15 +86,14 @@ A inspeção do Playwright confirmou que, com `CHROMIUM_PATH` ausente ou vazio, 
 
 ## Fila de trabalho
 
-A raiz provisória permanece intacta. A página 177212 tem corpo próprio e a 177216 está vazia no WXR. A escolha entre `/blog/` e `/artigos/` depende de S3-C.
+O acervo reúne 774 posts e 23 páginas. A revisão de mídias segue na Sessão 4.
 
 | Estado | Responsável | Próxima ação e evidência de conclusão |
 | --- | --- | --- |
 | Integrada | Sessão 1.5 | Merge confirmado em `de0d037`. |
 | Integrada | Sessão 2 | Merge confirmado em `0667494`. |
-| Validada localmente | Executor da Sessão 3A | Piloto com 11 posts e 3 páginas, 17 HTMLs e 15 documentos indexados. Aguardar revisão independente e CI do PR. |
-| Aberta | Matheus e executor da Sessão 3B | Resolver D5, D6 e S3-C em privado, decidir o destino da página técnica de plugin e conferir os 810 registros, incluindo os 85 posts e duas páginas com mudança de dia GMT. |
-| Aberta | Executor da Sessão 3B | Rever a seleção em `scripts/piloto.mjs`, as exceções de links por origem e destino e as contagens dos verificadores. Avaliar a substituição da API de validação XML obsoleta antes de atualizar o parser. |
+| Integrada | Sessão 3A | Piloto de 14 publicações integrado em `d6ff49d`. |
+| Em revisão | Sessão 3B | Conferir o lote integral, a CI do PR e a auditoria na revisão independente. |
 | Aberta | Matheus e executor da sessão 4 | Confirmar backup, tamanho, licenças e privacidade. Revisar 38 IDs de destaque ausentes, colisões com privados, caminho repetido, ícone e host legado. |
 | Aberta | Executor das sessões 5 e 6 | Conferir menus, termos, regras antigas, paginação, arquivos, feeds e rotas reais. Demonstrar equivalência após 301. |
 | Aberta | Executor e revisor das sessões 7 e 8 | Validar homologação, backup, reversão, segurança e publicação. Registrar testes em produção. |

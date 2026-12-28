@@ -8,11 +8,11 @@ import domino from '@mixmark-io/domino';
 import { validateConfig } from 'astro/config';
 import settings from '../astro.config.mjs';
 import { options, apply, convert, plan } from './importar-wordpress.mjs';
-import { pilot } from './piloto.mjs';
+import { archive, excluded, pilot } from './piloto.mjs';
 
 // Somente as chaves públicas do inventário identificam o destino. Todo o resto é artificial.
 function item(id = 1651, body = '<p>Água &amp; sol</p>', fields = {}) {
-  const ref = pilot.get(id);
+  const ref = archive.get(id);
   const values = {
     post_id: id, post_type: ref.type, post_parent: id === 177261 ? 8 : 0,
     post_date: ref.pubDate + ' 23:59:59', post_date_gmt: '2099-01-01 02:59:59',
@@ -33,14 +33,16 @@ function xml(...items) {
     items.join('') + '</channel></rss>';
 }
 
-test('CLI só grava com escolha explícita e IDs únicos do piloto', () => {
+test('CLI só grava com escolha explícita e IDs únicos do acervo', () => {
   const env = { WP_EXPORT_XML: 'fonte' };
   assert.deepEqual(options([], env), { xml: 'fonte', ids: [], mode: 'dry-run' });
   assert.equal(options(['--xml', 'outra'], env).xml, 'outra');
   assert.equal(options(['--help'], {}).help, true);
   assert.throws(() => options([], {}));
-  for (const args of [['--ids', '8,8'], ['--ids', 'x'], ['--ids', '9999'], ['--write'],
-    ['--check'], ['--ids', '8', '--check', '--write'], ['--all']]) assert.throws(() => options(args, env));
+  for (const mode of ['check', 'write']) assert.equal(options(['--' + mode], env).mode, mode);
+  for (const id of excluded) assert.throws(() => options(['--ids', String(id)], env));
+  for (const args of [['--ids', '8,8'], ['--ids', 'x'], ['--ids', '9999'],
+     ['--ids', '8', '--check', '--write'], ['--all']]) assert.throws(() => options(args, env));
 });
 
 test('erros da CLI omitem opções e caminhos privados', () => {
@@ -156,4 +158,57 @@ test('Sätteri real neutraliza imagens e conserva links sem executar HTML disfar
 
 test('editor clássico mantém parágrafos implícitos ao redor de marcação inline', () => {
   assert.equal(convert('Um <em>texto</em>.\n\nOutro.\n\n<strong>Fim.</strong>'), 'Um _texto_.\n\nOutro.\n\n**Fim.**');
+});
+
+test('o lote integral exige inventário completo e preserva a página inicial literal', () => {
+  assert.throws(() => plan(xml(item()), []), /integral/);
+  const home = plan(xml(item(177212, 'Início [metaslider id="42"]')), [177212]).files[0];
+  assert.equal(home.file, 'pages/bem-vindo.md');
+  assert.match(home.text, /path: "\/"/);
+  assert.doesNotMatch(home.body, /metaslider/);
+  assert.ok(archive.get(146055).title.startsWith('['));
+  assert.equal(archive.size, 797);
+});
+
+test('campos descartados não deixam avisos órfãos; texto editorial pode conter marca neutra', () => {
+  const block = '<form><p>Remetente: pessoa@example.invalid</p></form>';
+  assert.equal(convert('Antes.' + block + 'Depois.', 177269).includes('removido'), false);
+  assert.ok(convert(block + 'Texto: pessoa@example.invalid', 177269).includes('removido'));
+  const html = '<h3><em>Formulário para contato</em></h3><!-- wp:jetpack/contact-form -->' +
+    '<!-- wp:wpforms/form-selector --><p>DESCARTAR</p><!-- /wp:wpforms/form-selector -->' +
+    '<!-- /wp:jetpack/contact-form -->Texto [wpforms id="123"] restante.';
+  const body = convert(html, 177273);
+  assert.doesNotMatch(body, /DESCARTAR|wpforms|Formulário para contato/);
+  assert.equal(body.match(/sem formulário ativo|não possui formulário ativo/g).length, 1);
+});
+
+test('créditos preservam atribuição e frase anterior; códigos dependem da lista', () => {
+  const credit = convert('<p>Autoria: Pessoa.</p><p>Frase anterior. Local: endereço sintético, CEP 00000-000.</p>' +
+    '<a href="mailto:pessoa@example.invalid">pessoa@example.invalid</a>', 2305);
+  assert.match(credit, /Pessoa/);
+  assert.match(credit, /Frase anterior/);
+  assert.doesNotMatch(credit, /example|00000|sintético/);
+  const entry = '<li>Resultado: <strong>00000</strong></li>';
+  const rule = '<li><em>Por exemplo, se seu CPF for 000.000.000-00, use 00000.</em></li>';
+  const body = convert('<ul>' + entry.repeat(6) + rule + '</ul>', 183319);
+  assert.equal(body.match(/código removido/g).length, 6);
+  assert.match(body, /000\.000\.000-00/);
+  assert.throws(() => convert('<ul>' + entry + rule + '</ul>', 183319));
+});
+
+test('referência numérica de legenda não recupera anexos e âncoras duplicadas conservam o texto', () => {
+  const body = convert('[caption id="attachment_123"]<img src="/wp-content/uploads/item.png">Legenda[/caption]', 163621);
+  assert.match(body, /uploads\/item\.png/);
+  assert.doesNotMatch(body, /attachment_/);
+  const anchors = convert('<a href="#local" id="local">Um</a><a href="#local" name="local">Dois</a>', 177174);
+  assert.equal((anchors.match(/id="local"/g) ?? []).length, 1);
+  assert.match(anchors, /Dois/);
+  assert.match(convert('@referencia', 2473), /@referencia/);
+});
+
+test('conferência integral recusa arquivo excedente', t => {
+  const root = mkdtempSync(join(tmpdir(), 'acervo-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  writeFileSync(join(root, 'extra.md'), 'Texto.');
+  assert.throws(() => apply([], 'check', root, true), /excedente/);
 });

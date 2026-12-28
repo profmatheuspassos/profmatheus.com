@@ -1,6 +1,6 @@
 # Mapa de URLs
 
-O [inventário](inventario-wordpress.md) registra 810 endereços editoriais únicos. A proposta mantém todos os caminhos, inclusive a barra final. O WXR confirma as URLs de origem. Resultados HTTP e regras do WordPress em produção ainda precisam ser medidos.
+O [inventário](inventario-wordpress.md) registra 810 endereços editoriais únicos. A Sessão 3B preserva os caminhos das 797 publicações selecionadas e usa a rota histórica do blog para a listagem. O WXR confirma as URLs de origem. Resultados HTTP e regras do WordPress em produção ainda precisam ser medidos.
 
 ## Domínio e início
 
@@ -11,14 +11,12 @@ O [inventário](inventario-wordpress.md) registra 810 endereços editoriais úni
 
 **Recomendação A.** Preserva a origem do WXR. Conferir DNS, certificado para ambos os hosts e redirecionamentos atuais antes da decisão. Em qualquer opção, consolidar HTTP e host secundário em um único 301 para HTTPS canônico, preservando caminho e consulta válida. Alinhar canonical, links internos, sitemap e feeds.
 
-A página publicada em `/` é **ID 177212 · Bem-Vindo!** Tem corpo próprio e usa o template padrão (`default`), sem indicação de template personalizado. Reservar `/` para essa página e `/artigos/` para a listagem de posts.
-
-A página 177216 em `/blog/` tem corpo vazio no WXR. Conferir se o WordPress servia ali uma listagem dinâmica. Se confirmado, preservar essa função em `/blog/` e usar o mesmo conjunto de posts em `/artigos/`, com uma única URL canônica para a listagem.
+A página inicial “Bem-Vindo!” ocupa a raiz. A listagem estática em `/blog/` reúne os 774 posts por data local decrescente. A navegação por taxonomias será tratada na Sessão 5.
 
 ## Regras para a migração
 
-- **Posts.** Preservar `/AAAA/MM/DD/slug/` nos 779 casos, usando a data local original. Em 85 posts a data UTC muda o dia e em 4 desses muda também o mês. O caminho exportado confere com a data local nos 779 casos. Adaptar a rota mensal do DPO e os testes correspondentes.
-- **Páginas.** Manter as 27 rotas simples, as 3 hierárquicas e a raiz. Gerar caminhos de vários segmentos, conferir os pais e evitar que o índice substitua a página inicial.
+- **Posts.** Preservar `/AAAA/MM/DD/slug/` nos 774 posts selecionados, usando a data local original. Em 85 posts a data UTC muda o dia e em 4 desses muda também o mês. O caminho exportado confere com a data local nos 779 casos. Adaptar a rota mensal do DPO e os testes correspondentes.
+- **Páginas.** Manter as 23 páginas selecionadas, com a raiz e a hierarquia originais. Gerar caminhos de vários segmentos, conferir os pais e evitar que o índice substitua a página inicial.
 - **Aliases.** Conferir os metadados antigos antes de gerar regras. Há 1.675 entradas de slug antigo em 63 publicações, 1.674 vazias e uma preenchida, além de uma entrada de data antiga. Reconstruir e testar o caminho antes de cadastrá-lo.
 - **Destino.** A coluna final de caminhos é relativa ao host decidido em D1. No host escolhido, servir o destino em 200. No secundário, aplicar 301 direto ao mesmo caminho no canônico. Evitar encadear troca de domínio, protocolo e alias.
 
@@ -30,7 +28,7 @@ As famílias abaixo são hipóteses de compatibilidade sujeitas a conferência. 
 | --- | --- |
 | `/category/slug/` e `/tag/slug/` | 301 para `/categorias/slug/` e `/tags/slug/` se os índices existirem. Mapear variantes e fusões aprovadas individualmente. |
 | `/AAAA/`, `/AAAA/MM/` e `/AAAA/MM/DD/` | Gerar arquivos estáticos para as datas existentes, no mesmo caminho, com a lista do período. |
-| `/page/N/` | Conferir ordem, tamanho e conteúdo da página original. Preservar páginas válidas em `/artigos/page/N/` com 301, usando `/artigos/` para a primeira. Não substituir a raiz. |
+| `/page/N/` | Conferir ordem, tamanho e conteúdo da página original. Avaliar a paginação na Sessão 5. A listagem integral ocupa `/blog/`. |
 | Paginação de termo ou data com `/page/N/` | Usar a página correspondente no novo índice ou a lista integral equivalente se couber em uma página. Conferir os itens de cada faixa e retornar 404 para números inexistentes. |
 | `/feed/` e `/feed/rss2/` | 301 para `/rss.xml` com posts publicados, datas originais e URLs absolutas. |
 | `/category/slug/feed/` e `/tag/slug/feed/` | O DPO envia os dois ao RSS geral. Para preservar a seleção de assinantes, propor feeds estáticos filtrados em `/categorias/slug/rss.xml` e `/tags/slug/rss.xml` e 301 por termo confirmado. |
@@ -44,9 +42,9 @@ No gerador de `.htaccess`, testar primeiro os aliases específicos, depois as fa
 
 ## Mapeamento editorial completo
 
-A chave de conferência é a combinação de ID, tipo e URL do [inventário](inventario-wordpress.md#publicações). A tabela descreve destinos planejados, sem afirmar disponibilidade atual.
+A chave de conferência é a combinação de ID, tipo e URL do [inventário](inventario-wordpress.md#publicações). A tabela preserva o levantamento histórico da Sessão 0. No build da Sessão 3B, 797 destinos servem conteúdo editorial, um serve a listagem e os outros 12 recebem a página 404. A homologação HTTP em produção continua pendente.
 
-| ID | Tipo | URL original | Destino no host canônico | Resposta canônica |
+| ID | Tipo | URL original | Destino no host canônico | Resposta prevista na Sessão 0 |
 | --- | --- | --- | --- | --- |
 | 8 | page | <https://profmatheus.com/sobre-o-autor/> | `/sobre-o-autor/` | 200 |
 | 2666 | page | <https://profmatheus.com/sobre-o-site/> | `/sobre-o-site/` | 200 |
