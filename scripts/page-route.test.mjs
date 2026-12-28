@@ -45,7 +45,7 @@ test('os contratos reproduzem os 810 destinos documentados, sem colisões', asyn
 
 test('a seleção editorial ocupa apenas a raiz e as rotas publicáveis', () => {
   const routes = new Set([...archive.values()].map(item => item.path));
-  assert.equal(routes.size, 796);
+  assert.equal(routes.size, 795);
   assert.equal(archive.get(177212).path, '/');
   for (const reserved of ['/blog/', '/bem-vindo/', '/artigos/', '/buscar/', '/404.html']) {
     assert.ok(!routes.has(reserved));

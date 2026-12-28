@@ -1,6 +1,7 @@
 export const SITE_URL = 'https://profmatheus.com';
 export const LANGUAGE = 'pt-BR';
-export const ARCHIVE_NOTICE = '';
+export const ARCHIVE_NOTICE = 'Acervo de textos e publicações — mantido para consulta';
+export const PUBLIC_CONTACT_EMAIL = 'contato@dponapratica.com.br';
 
 /** @param {string} path */
 export function siteUrl(path) {
@@ -39,7 +40,7 @@ export const FOOTER_COLUMNS = [
       { href: '/contato/', label: 'Contato' },
       { href: '/redes-sociais/', label: 'Redes sociais' },
       { href: '/termos-de-uso-do-site/', label: 'Termos de Uso do Site' },
-      { href: '/termos-de-uso-dos-comentarios/', label: 'Termos de Uso dos Comentários' },
+      { href: '/aviso-de-privacidade-geral/', label: 'Privacidade' },
       { href: '/disclaimer/', label: 'Disclaimer' },
     ],
   },

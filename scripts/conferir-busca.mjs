@@ -8,6 +8,7 @@ import { extname, resolve, sep } from 'node:path';
 import { chromium } from 'playwright';
 import { readCsp } from './htaccess.mjs';
 import { archive, catalog } from './piloto.mjs';
+import { ARCHIVE_NOTICE } from '../src/lib/site.mjs';
 
 const root = resolve('dist');
 const csp = readCsp(await readFile('dist/.htaccess', 'utf8'));
@@ -111,10 +112,13 @@ try {
     '/tags/',
     '/tag/gdpr/',
   ];
-  const paths = ['/', ...taxonomyPaths, '/buscar/', '/404.html', ...samples.map(id => archive.get(id).path)];
+  const paths = [
+    '/', ...taxonomyPaths, '/aviso-de-privacidade-geral/', '/buscar/', '/404.html',
+    ...samples.map(id => archive.get(id).path),
+  ];
   const fullWidths = new Set([
     '/', '/blog/', '/blog/page/2/', '/2010/', '/categorias/', '/category/direito-constitucional-2/',
-    '/tags/', '/tag/gdpr/', '/buscar/', archive.get(3319).path, archive.get(183315).path,
+    '/tags/', '/tag/gdpr/', '/aviso-de-privacidade-geral/', '/buscar/', archive.get(3319).path, archive.get(183315).path,
   ]);
   const colors = { light: 'rgb(255, 255, 255)', dark: 'rgb(15, 17, 20)' };
   const captures = process.argv.includes('--capturas') ?
@@ -206,6 +210,12 @@ try {
   await visit('/2010/', 'light');
   assert.equal(await page.locator('h1').innerText(), 'Arquivo de 2010');
   assert.equal(await page.locator('.lista-posts > li').count(), 151);
+
+  await visit('/aviso-de-privacidade-geral/', 'light');
+  assert.equal(await page.locator('h1').innerText(), 'Aviso de Privacidade');
+  assert.ok(await page.locator('footer [data-aviso]').isVisible());
+  assert.equal(await page.locator('footer [data-aviso]').innerText(), ARCHIVE_NOTICE);
+  assert.equal(await page.locator('footer nav a[href="/aviso-de-privacidade-geral/"]').innerText(), 'Privacidade');
 
   await visit('/sobre-o-autor/livros/', 'light');
   assert.equal(await page.locator('nav.trilha a[href="/sobre-o-autor/"]').count(), 1);

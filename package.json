@@ -14,6 +14,7 @@
     "build:search": "pagefind --site dist",
     "build:htaccess": "node scripts/gerar-htaccess.mjs",
     "check:build": "node scripts/conferir-build.mjs",
+    "check:server": "node scripts/conferir-servidor.mjs",
     "test:browser": "node scripts/conferir-busca.mjs",
     "preview": "astro preview",
     "importar:wordpress": "node scripts/importar-wordpress.mjs"

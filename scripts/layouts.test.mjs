@@ -10,17 +10,17 @@ import { ARCHIVE_NOTICE, siteUrl } from '../src/lib/site.mjs';
 const aviso = 'Acervo <em>aberto</em> & disponível';
 
 // Cada servidor tem seu próprio grafo de módulos. A transformação só afeta este teste.
-async function renderer(t, comAviso = false) {
+async function renderer(t, overrideNotice = undefined) {
   const config = await getViteConfig({
     server: { middlewareMode: true, hmr: false, ws: false, watch: null },
     optimizeDeps: { noDiscovery: true },
-    plugins: comAviso ? [{
+    plugins: overrideNotice !== undefined ? [{
       name: 'aviso-no-teste',
       enforce: 'pre',
       transform(code, id) {
         if (id === resolve('src/lib/site.mjs')) {
           return code.replace(/export const ARCHIVE_NOTICE = .*?;/,
-            'export const ARCHIVE_NOTICE = ' + JSON.stringify(aviso) + ';');
+            'export const ARCHIVE_NOTICE = ' + JSON.stringify(overrideNotice) + ';');
         }
       },
     }] : [],
@@ -39,24 +39,29 @@ async function renderer(t, comAviso = false) {
   };
 }
 
-test('rodapé exibe duas colunas de links e omite a linha quando o aviso está vazio', async t => {
-  assert.equal(ARCHIVE_NOTICE, '');
-  const render = await renderer(t);
-  const doc = await render('components/site/Rodape');
-  assert.equal(doc.querySelectorAll('footer').length, 1);
-  assert.equal(doc.querySelectorAll('footer .rodape-coluna').length, 2);
-  assert.equal(doc.querySelectorAll('footer nav a').length, 9);
-  assert.equal(doc.querySelectorAll('footer p').length, 0);
+test('rodapé exibe duas colunas de links, o aviso padrão e omite a linha quando o aviso está vazio', async t => {
+  assert.equal(ARCHIVE_NOTICE, 'Acervo de textos e publicações — mantido para consulta');
+  const renderPadrao = await renderer(t);
+  const docPadrao = await renderPadrao('components/site/Rodape');
+  assert.equal(docPadrao.querySelectorAll('footer').length, 1);
+  assert.equal(docPadrao.querySelectorAll('footer .rodape-coluna').length, 2);
+  assert.equal(docPadrao.querySelectorAll('footer nav a').length, 9);
+  assert.equal(docPadrao.querySelectorAll('footer [data-aviso]').length, 1);
+  assert.equal(docPadrao.querySelector('footer [data-aviso]').textContent, ARCHIVE_NOTICE);
+
+  const renderVazio = await renderer(t, '');
+  const docVazio = await renderVazio('components/site/Rodape');
+  assert.equal(docVazio.querySelectorAll('footer [data-aviso]').length, 0);
+  assert.equal(docVazio.querySelectorAll('footer p').length, 0);
 });
 
-test('rodapé exibe o aviso uma única vez como texto', async t => {
-  const render = await renderer(t, true);
+test('rodapé exibe o aviso uma única vez como texto escapado', async t => {
+  const render = await renderer(t, aviso);
   const doc = await render('layouts/BaseLayout', { props: { title: 'Acervo' } });
   assert.equal(doc.body.textContent.split(aviso).length, 2);
   assert.equal(doc.querySelectorAll('[data-aviso]').length, 1);
   assert.equal(doc.querySelector('footer [data-aviso]').textContent, aviso);
   assert.equal(doc.querySelectorAll('em').length, 0);
-  assert.equal(ARCHIVE_NOTICE, '');
 });
 
 const data = { title: 'Título integral & acentuação', pubDate: '2012-02-29', draft: false };

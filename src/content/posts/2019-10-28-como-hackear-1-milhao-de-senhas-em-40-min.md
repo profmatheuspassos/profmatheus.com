@@ -34,7 +34,7 @@ Em resumo, o experimento foi feito utilizando-se o método de ataque de dicioná
 
 Por exemplo, suponha que minha senha seja _Senha_ (nunca faça isso!). O hash desta palavra é igual a _ff64a1c43498d955147518733ac88c7c_ (usando o algoritmo MD5) ou a _d482c10b3d4d2a198042e6c042e7a6d292dd4d4abd4bf7820813fcc316135063_ (com o algoritmo SHA256). O cracker tem acesso a um arquivo em que um destes hashes está presente. Por óbvio que a simples leitura do número _ff64a1c43498d955147518733ac88c7c_ não significa nada. O cracker, em um ataque de dicionário, irá executar uma função para fazer o hash de todas as palavras que estão em um dicionário – e por óbvio que a palavra _Senha_ estará lá. Ao fazer o hash da palavra _Senha_ no dicionário e obter o número _ff64a1c43498d955147518733ac88c7c_, o cracker poderá comparar este número com o que obteve anteriormente – e, por óbvio, descobrirá que minha senha é a palavra _Senha_. Se estiver um pouco confuso, veja o exemplo abaixo (em inglês, mas plenamente compreensível):
 
-<figure><img src="/midia/profmatheus/2019/10/mjbcJBhonsRS4sjyhckjjry7qr62-zsj432i2.gif" alt=""><figcaption><a href="https://hackernoon.com/photos/mjbcJBhonsRS4sjyhckjjry7qr62-zsj432i2">Fonte</a></figcaption></figure>
+<figure><img src="/midia/profmatheus/2019/10/mjbcJBhonsRS4sjyhckjjry7qr62-zsj432i2.gif" alt="Animação demonstrando um ataque de dicionário comparando hashes de senhas"><figcaption><a href="https://hackernoon.com/photos/mjbcJBhonsRS4sjyhckjjry7qr62-zsj432i2">Fonte</a></figcaption></figure>
 
 ## _Como fazer?_
 

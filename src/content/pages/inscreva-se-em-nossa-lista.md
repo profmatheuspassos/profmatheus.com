@@ -13,7 +13,7 @@ O **_Prof. Matheus Passos_** criou esta lista para facilitar a divulgação de
 
 Para além destas notificações, serão também enviados por esta lista o **conteúdo da apresentação em formato PDF** dos webinares já realizados e o **link em que o webinar foi transmitido** (_quando for possível_). Com base nessas finalidades, nossa expectativa é que você receba entre **2-4 e-mails por mês**.
 
-Não perca tempo e inscreva-se em nossa lista pelo formulário abaixo!
+_Nota do acervo: esta página é mantida como registro histórico e não possui formulário de inscrição ativo._
 
 ***
 

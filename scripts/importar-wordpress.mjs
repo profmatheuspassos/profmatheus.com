@@ -8,7 +8,7 @@ import TurndownService from 'turndown';
 import { stringify } from 'yaml';
 import { isSlug, isLocalDate, postRoute } from '../src/lib/post-route.mjs';
 import { pageRoute } from '../src/lib/page-route.mjs';
-import { SITE_URL } from '../src/lib/site.mjs';
+import { PUBLIC_CONTACT_EMAIL, SITE_URL } from '../src/lib/site.mjs';
 import { archive, catalog, sourceFile } from './piloto.mjs';
 
 const list = value => value === undefined ? [] : [].concat(value);
@@ -250,6 +250,10 @@ export function privacy(text, id, protectedValues = []) {
     try { return decodeURIComponent(value); } catch { return value; }
   });
   if (id === 183319) decoded = decoded.replace(exampleDocument, '');
+  if (id === 177273 || id === 0) {
+    const escaped = PUBLIC_CONTACT_EMAIL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    decoded = decoded.replace(new RegExp(`(?:mailto:)?${escaped}`, 'gi'), '');
+  }
   // O formato numérico no slug histórico pode aparecer em qualquer listagem de links.
   decoded = decoded.replaceAll(archive.get(178123).slug, '');
   const patterns = [

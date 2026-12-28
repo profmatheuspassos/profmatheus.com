@@ -21,14 +21,10 @@ Vídeos de autoria do Site poderão ser utilizados na íntegra em outros website
 
 Este é um website com conteúdo acadêmico e não simplesmente um portal de notícias. Portanto, os editores deste Site se permitem expressar sua opinião sobre os assuntos tratados. Porém, eles se comprometem a nunca distorcer qualquer informação que a transforme em uma inverdade. Também nunca haverá qualquer alteração de notícia eventualmente publicada por terceiros.
 
-Sua participação com comentários em artigos, textos, vídeos, áudios ou imagens publicados no Site pressupõe a aceitação dos [Termos de Uso dos Comentários](https://profmatheus.com/termos-de-uso-dos-comentarios/).
-
 Ao ler e utilizar este Site, você concorda com todos os termos acima e sabe que toda a reprodução integral ou parcial do conteúdo deste Site sem a autorização prévia dos editores desrespeita a atual legislação brasileira de direitos autorais e por isso é passível de punição legal.
 
 ### _Leia também:_
 
-[Aviso de _Cookies_](https://profmatheus.com/aviso-de-cookies-definicoes-gerais-o-que-sao-tipos/)
+[Aviso de Privacidade](/aviso-de-privacidade-geral/)
 
-[Política de Privacidade Geral](https://profmatheus.com/politica-de-privacidade/)
-
-_Última alteração deste documento: 5 de maio de 2021._
+_Última alteração deste documento: 28 de dezembro de 2026._
