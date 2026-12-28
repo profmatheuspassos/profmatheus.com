@@ -65,6 +65,8 @@ npm run check:server -- \
   --www https://www.profmatheus.com
 ```
 
+> **Alternativa via GitHub Actions:** caso o ambiente local ou em nuvem não tenha acesso externo de rede/DNS a `profmatheus.com`, a mesma bateria pode ser disparada manualmente pelo workflow [`.github/workflows/conferir-servidor.yml`](../.github/workflows/conferir-servidor.yml) (`workflow_dispatch`, somente leitura).
+
 O script valida automaticamente `26` verificações (ou `24` sem `--http`/`--www`):
 - `200 OK` + cabeçalhos de segurança (`HSTS` só em HTTPS sem `includeSubDomains`/`preload`, `CSP` sem `'unsafe-inline'`/`'unsafe-eval'`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`) em `/`, `/buscar/` e `/aviso-de-privacidade-geral/`.
 - `301` em salto único para `/livros/`, `/cursos/`, `/inscreva-se/`, `/termos-de-uso-dos-comentarios/`, `/politica-de-privacidade/`, `/tag/rgpd/`, `/feed/`, `/author/exemplo/`, `/?s=lgpd`, HTTP e `www`.
