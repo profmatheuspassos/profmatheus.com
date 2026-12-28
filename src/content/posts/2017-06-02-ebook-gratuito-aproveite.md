@@ -41,7 +41,7 @@ A ideia, logicamente, não é criar aqueles _manuais esquematizados_ que vemos 
 
 A primeira série será sobre o _**sistema eleitoral brasileiro**_. Nela, o primeiro eBook intitula-se _**Sistema eleitoral brasileiro: votos nulos**_. Como o próprio título diz, meu objetivo será o de explicar todas aquelas _lendas_ que rondam os votos nulos. A principal é esta: "se houver mais de 50% de votos nulos a eleição é anulada". Isto é verdade ou mentira? Confira no texto!
 
-![Sistema eleitoral brasileiro: votos nulos. eBook gratuito - aproveite!](http://profmatheus.com/wp-content/uploads/2017/05/Captura-de-Tela-2017-05-31-às-10.39.26-150x150.png) Você pode baixar o eBook _**Sistema eleitoral brasileiro: votos nulos**_ clicando [neste link](http://eepurl.com/cQIxnP).
+![Sistema eleitoral brasileiro: votos nulos. eBook gratuito - aproveite!](/midia/profmatheus/2017/05/Captura-de-Tela-2017-05-31-as-10.39.26.webp) Você pode baixar o eBook _**Sistema eleitoral brasileiro: votos nulos**_ clicando [neste link](http://eepurl.com/cQIxnP).
 
 Fique também de olho na [listagem completa](http://profmatheus.com/ebooks-gratuitos/) de eBooks gratuitos. A listagem será atualizada conforme novos eBooks forem sendo disponibilizados.
 

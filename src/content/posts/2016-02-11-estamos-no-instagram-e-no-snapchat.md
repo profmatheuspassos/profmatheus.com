@@ -22,6 +22,6 @@ Para nos seguir no Instagram, basta clicar no link abaixo ou procurar diretament
 
 Por sua vez, para nos seguir no Snapchat basta baixar o _snapcode_ abaixo ou procurar diretamente pelo nome de usuário **profmatheus8.**
 
-![snapcode](https://pensarpoliticamente.files.wordpress.com/2016/02/snapcode.png?w=150)
+![snapcode](/midia/pensarpoliticamente/2016/02/snapcode.webp)
 
 Não se esqueça de nos seguir também no **[YouTube](http://www.youtube.com/profmatheuspassos)**, no **[Facebook](http://www.facebook.com/profmatheus)** e no **[Twitter](http://www.twitter.com/profmatheus)**!

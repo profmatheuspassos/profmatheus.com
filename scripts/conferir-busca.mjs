@@ -19,11 +19,16 @@ const types = {
   '.woff2': 'font/woff2',
   '.json': 'application/json',
   '.wasm': 'application/wasm',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+  '.pdf': 'application/pdf',
+  '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
 };
 const terms = ['publicações', '"zzzinexistentexyz"', 'indigestão', 'criptomoedas', 'metodologia'];
 const missingPath = catalog.get(182131).path;
 const manifest = JSON.parse(await readFile(resolve(root, 'pagefind/pagefind-entry.json'), 'utf8'));
-assert.equal(manifest.languages['pt-br'].page_count, 797);
+assert.equal(manifest.languages['pt-br'].page_count, 796);
 const failures = [];
 const loaded = new Set();
 
@@ -96,7 +101,7 @@ try {
 
   const page = await newPage();
   const theme = page.getByRole('button', { name: 'Tema escuro' });
-  const samples = [177273, 177261, 2942, 183315, 177581, 2710, 4247, 163621, 183319, 177269];
+  const samples = [177273, 177261, 2942, 183315, 177581, 178063, 4247, 163621, 183319, 177269];
   const paths = ['/', '/blog/', '/buscar/', '/404.html', ...samples.map(id => archive.get(id).path)];
   const fullWidths = new Set(['/', '/blog/', '/buscar/', archive.get(177273).path, archive.get(183315).path]);
   const colors = { light: 'rgb(255, 255, 255)', dark: 'rgb(15, 17, 20)' };
@@ -168,12 +173,30 @@ try {
   await visit('/', 'light');
   await page.evaluate(() => localStorage.removeItem('tema'));
 
-  for (const [id, host] of [[177581, 'docs.google.com/forms/'], [2644, 'pensarpoliticamente.files.wordpress.com/'],
-    [183315, 'profmatheus.com/wp-content/uploads/']]) {
+  await visit(archive.get(177581).path, 'light');
+  assert.equal(await page.locator('.prose iframe, .prose form, .prose script').count(), 0);
+  assert.equal(await page.locator('.prose a[href*="docs.google.com/forms/"]').count(), 1);
+
+  await visit(archive.get(1707).path, 'light');
+  assert.equal(await page.locator('.prose img, .prose iframe, .prose form, .prose script').count(), 0);
+  assert.equal(await page.locator('.prose a[href*="mpassosbr.wordpress.com/"]').count(), 1);
+  assert.ok(await page.locator('figure figcaption').isVisible());
+
+  for (const [id, expectedCount] of [[178063, 2], [4247, 1], [163621, 59]]) {
     await visit(archive.get(id).path, 'light');
-    assert.equal(await page.locator('.prose img, .prose iframe, .prose form, .prose script').count(), 0);
-    assert.equal(await page.locator('.prose a[href*="' + host + '"]').count(), 1);
-    assert.ok(await page.locator('figure figcaption').isVisible());
+    const imgs = page.locator('.prose img');
+    assert.equal(await imgs.count(), expectedCount, 'Contagem de imagens em ' + id);
+    const total = await imgs.count();
+    for (let i = 0; i < total; i++) {
+      const img = imgs.nth(i);
+      await img.scrollIntoViewIfNeeded();
+      await img.evaluate(el => el.complete ? undefined : new Promise((ok, err) => {
+        el.addEventListener('load', () => ok(), { once: true });
+        el.addEventListener('error', () => err(new Error('Falha ao carregar ' + el.src)), { once: true });
+      }));
+      const ok = await img.evaluate(el => el.complete && el.naturalWidth > 0 && el.getAttribute('src').startsWith('/midia/'));
+      assert.ok(ok, 'Imagem não carregada em ' + id + ' índice ' + i);
+    }
   }
 
   await visit(archive.get(177269).path, 'light');

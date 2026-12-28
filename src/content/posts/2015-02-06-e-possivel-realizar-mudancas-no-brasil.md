@@ -76,4 +76,4 @@ Ora, se não há possibilidade efetiva do exercício do poder por parte do povo,
 
 Termino este texto por aqui, deixando para outra oportunidade a resposta ao segundo elemento que considero fundamental para que efetivamente ocorra algum tipo de mudança no Brasil - a mudança da mentalidade do cidadão. E a imagem abaixo (infelizmente) demonstra o que penso a respeito desse assunto.
 
-<figure><a href="https://pensarpoliticamente.files.wordpress.com/2015/02/mudancas-mudar.jpg"><img src="https://pensarpoliticamente.files.wordpress.com/2015/02/mudancas-mudar.jpg" alt="Será que o povo realmente quer mudanças?"></a><figcaption>Será que o povo realmente quer mudanças?</figcaption></figure>
+<figure><a href="/midia/pensarpoliticamente/2015/02/mudancas-mudar.webp"><img src="/midia/pensarpoliticamente/2015/02/mudancas-mudar.webp" alt="Será que o povo realmente quer mudanças?"></a><figcaption>Será que o povo realmente quer mudanças?</figcaption></figure>

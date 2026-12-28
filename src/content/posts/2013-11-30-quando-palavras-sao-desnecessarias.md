@@ -13,6 +13,6 @@ tags:
   - "representatividade"
 ---
 
-<figure><img src="http://pensarpoliticamente.files.wordpress.com/2013/11/povoxgoverno.jpg" alt="Quando palavras são desnecessárias"><figcaption>Quando palavras são desnecessárias</figcaption></figure>
+<figure><img src="/midia/pensarpoliticamente/2013/11/povoxgoverno.webp" alt="Quando palavras são desnecessárias"><figcaption>Quando palavras são desnecessárias</figcaption></figure>
 
 É imperioso fazer com que o estado não mais se aproprie do que é criado pelo cidadão, e acho que isso só pode ser feito quando o cidadão se importar com o público, não apenas com o privado.

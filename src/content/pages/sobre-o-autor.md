@@ -7,7 +7,7 @@ path: "/sobre-o-autor/"
 
 ***
 
-![Prof. Matheus Passos - sobre o autor](http://profmatheus.com/wp-content/uploads/2007/05/eu_perfil-150x150.jpg) Olá! Bem vindo ao site do _**Prof. Matheus Passos**_. Vamos aqui falar um pouco sobre o autor do site. _Em que posso ajudar?_
+![Prof. Matheus Passos - sobre o autor](/midia/profmatheus/2007/05/eu_perfil.webp) Olá! Bem vindo ao site do _**Prof. Matheus Passos**_. Vamos aqui falar um pouco sobre o autor do site. _Em que posso ajudar?_
 
 Se você tem dúvidas sobre como responder a esta pergunta, permita-me te contar como já ajudei MILHARES de pessoas em minha vida profissional.
 

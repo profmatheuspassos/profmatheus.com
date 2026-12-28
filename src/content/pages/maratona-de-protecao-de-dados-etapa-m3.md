@@ -64,7 +64,7 @@ Considerando-se a metodologia de ensino a ser utilizada na M3, **as vagas serão
 
 ***
 
-_Caso você queira baixar esta página e ter este material para sua referência [clique aqui](https://profmatheus.com/wp-content/uploads/2021/02/INFO-M3.pdf)._
+_Caso você queira baixar esta página e ter este material para sua referência [clique aqui](/wp-content/uploads/2021/02/INFO-M3.pdf)._
 
 Em caso de dúvidas [entre em contato conosco](https://profmatheus.com/contato/). Estamos à disposição.
 

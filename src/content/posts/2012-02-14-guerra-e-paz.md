@@ -10,4 +10,4 @@ tags:
   - "paz"
 ---
 
-<figure><a href="http://pensarpoliticamente.files.wordpress.com/2012/02/422685_315491245165586_261705443877500_844267_1988894070_n.jpg"><img src="http://pensarpoliticamente.files.wordpress.com/2012/02/422685_315491245165586_261705443877500_844267_1988894070_n.jpg" alt="Guerra e Paz"></a><figcaption>Guerra e Paz</figcaption></figure>
+<figure><a href="/midia/pensarpoliticamente/2012/02/422685_315491245165586_261705443877500_844267_1988894070_n.webp"><img src="/midia/pensarpoliticamente/2012/02/422685_315491245165586_261705443877500_844267_1988894070_n.webp" alt="Guerra e Paz"></a><figcaption>Guerra e Paz</figcaption></figure>

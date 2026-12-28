@@ -27,7 +27,7 @@ Que fique claro: eu gosto do 9gag.com. Não gosto muito do Facebook ter se trans
 
 Fato é que uma dessas "piadinhas" me chamou a atenção na semana passada, e não por ter sido engraçada, mas sim pelo extremo mau gosto. Para poder falar sobre ela, disponibilizo a mesma logo abaixo, com tamanho um pouco reduzido:
 
-<figure><a href="http://profmatheus.com/wp-content/uploads/2012/05/545899_382713678436627_205015579539772_978720_2111087555_n.jpg"><img src="http://profmatheus.com/wp-content/uploads/2012/05/545899_382713678436627_205015579539772_978720_2111087555_n.jpg?w=229" alt="Meme sobre Hitler"></a><figcaption>Meme sobre Hitler</figcaption></figure>
+<figure><a href="/midia/profmatheus/2012/05/545899_382713678436627_205015579539772_978720_2111087555_n.webp"><img src="/midia/profmatheus/2012/05/545899_382713678436627_205015579539772_978720_2111087555_n.webp" alt="Meme sobre Hitler"></a><figcaption>Meme sobre Hitler</figcaption></figure>
 
 Talvez quem montou a "brincadeira" possa ser uma pessoa até bem-intencionada, que buscou "brincar" com Hitler. E independentemente de gosto, em princípio todos têm o direito de expor suas opiniões, vedado o anonimato.
 

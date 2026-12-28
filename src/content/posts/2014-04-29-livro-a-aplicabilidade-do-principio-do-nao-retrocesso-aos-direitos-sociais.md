@@ -37,4 +37,4 @@ O trabalho aqui disponibilizado foi apresentado perante Banca Examinadora, tend
 
 **_Boa leitura!_**
 
-<figure><a href="http://profmatheus.com/wp-content/uploads/2014/04/foto1.jpg"><img src="http://profmatheus.com/wp-content/uploads/2014/04/foto1.jpg" alt="A aplicabilidade do princípio do não-retrocesso aos direitos sociais"></a><figcaption>A aplicabilidade do princípio do não-retrocesso aos direitos sociais</figcaption></figure>
+<figure><a href="/midia/profmatheus/2014/04/foto1.webp"><img src="/midia/profmatheus/2014/04/foto1.webp" alt="A aplicabilidade do princípio do não-retrocesso aos direitos sociais"></a><figcaption>A aplicabilidade do princípio do não-retrocesso aos direitos sociais</figcaption></figure>

@@ -38,7 +38,7 @@ _Prof. Matheus Passos_.
 
 ***
 
-![o surgimento do Estado para Thomas Hobbes](http://profmatheus.com/wp-content/uploads/2017/07/Ttitelblatt_1750_Leviathan_Thomas_Hobbs-191x300.jpg) O inglês [Thomas Hobbes](https://pt.wikipedia.org/wiki/Thomas_Hobbes) tem lugar de destaque na história da teoria política que pretende explicar o surgimento do Estado moderno. Suas ideias são importantes porque deram início ao entendimento do Estado como um “homem artificial” (BRANCO, 2009, p. 50) cuja função, acima de todas as outras, é a de garantir a segurança – não apenas dos seus súditos mas também de si mesmo, sob pena de sua própria extinção.
+![o surgimento do Estado para Thomas Hobbes](/midia/profmatheus/2017/07/Ttitelblatt_1750_Leviathan_Thomas_Hobbs.webp) O inglês [Thomas Hobbes](https://pt.wikipedia.org/wiki/Thomas_Hobbes) tem lugar de destaque na história da teoria política que pretende explicar o surgimento do Estado moderno. Suas ideias são importantes porque deram início ao entendimento do Estado como um “homem artificial” (BRANCO, 2009, p. 50) cuja função, acima de todas as outras, é a de garantir a segurança – não apenas dos seus súditos mas também de si mesmo, sob pena de sua própria extinção.
 
 De maneira geral, o que Hobbes apresenta na primeira parte de seu principal livro – intitulado _O Leviatã_ – corresponde a verdadeira “antropologia política”, já que apresenta aquelas que seriam as principais características do homem: “a miséria cognitiva, o hedonismo e a concupiscência” (BRANCO, 2009, p. 51).
 

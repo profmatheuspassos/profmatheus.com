@@ -37,7 +37,7 @@ Olá, pessoal! Seguindo minhas indicações na semana passada, informo a vocês 
 
 Já havia indicado [no início da semana passada](http://profmatheus.com/2017/05/30/em-breve-ebooks-gratuitos/) a distribuição de eBooks gratuitos. E esse passo inicial se concretizou já na semana passada, quando [lancei o primeiro eBook](http://profmatheus.com/2017/06/02/ebook-gratuito-aproveite/). O tema do eBook lançado é _**Sistema eleitoral brasileiro: voto nulo**_.
 
-![Mais um eBook disponível gratuitamente](http://profmatheus.com/wp-content/uploads/2017/06/Captura-de-Tela-2017-06-04-às-18.08.25-150x150.png) Nesta semana disponibilizo para vocês o segundo fascículo da série. Desta vez você pode baixar o livro intitulado _**Sistema eleitoral brasileiro: votos em branco**_. Para baixar o livro basta clicar [aqui](http://eepurl.com/cQI6Y9).
+![Mais um eBook disponível gratuitamente](/midia/profmatheus/2017/06/Captura-de-Tela-2017-06-04-as-18.08.25.webp) Nesta semana disponibilizo para vocês o segundo fascículo da série. Desta vez você pode baixar o livro intitulado _**Sistema eleitoral brasileiro: votos em branco**_. Para baixar o livro basta clicar [aqui](http://eepurl.com/cQI6Y9).
 
 No livro falo novamente sobre algumas _lendas_ existentes sobre as eleições brasileiras, desta vez com foco no voto em branco. Explico um pouco da história do voto em branco e falo ainda sobre transferência de votos. Isso realmente ocorre no nosso sistema eleitoral?
 

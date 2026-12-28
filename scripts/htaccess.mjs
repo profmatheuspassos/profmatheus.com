@@ -43,6 +43,9 @@ AddType font/woff2 .woff2
 AddType application/wasm .wasm
 AddType image/avif .avif
 AddType image/webp .webp
+AddType image/gif .gif
+AddType application/vnd.openxmlformats-officedocument.wordprocessingml.document .docx
+AddType application/vnd.openxmlformats-officedocument.presentationml.presentation .pptx
 
 RewriteEngine On
 RewriteRule "(^|/)\.(?!well-known(/|$))" - [R=404,L]
@@ -68,7 +71,7 @@ Header always set Content-Security-Policy "${csp}"
 <FilesMatch "^(?:pagefind(?:-[a-z-]+)?\.(?:js|css)|pagefind-entry\.json|wasm\.[a-z-]+\.pagefind)$">
   Header set Cache-Control "no-cache"
 </FilesMatch>
-<FilesMatch "\.(?:avif|gif|ico|jpe?g|png|svg|webp|pdf)$">
+<FilesMatch "\.(?:avif|gif|ico|jpe?g|png|svg|webp|pdf|docx|pptx)$">
   Header set Cache-Control "public, max-age=86400"
 </FilesMatch>
 

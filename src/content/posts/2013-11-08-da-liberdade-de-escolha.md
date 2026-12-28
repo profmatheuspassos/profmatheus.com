@@ -20,4 +20,4 @@ No capitalismo o indivíduo é livre para escolher o que quiser. E essa liberdad
 
 Deparei-me com esta imagem e fiquei pensando: temos mesmo escolha? Somos mesmo livres? Basta ver quem pertence a quem, e veremos que na verdade o que temos é uma ilusão de escolha.
 
-<figure><a href="http://pensarpoliticamente.files.wordpress.com/2013/11/k0pv0.jpg"><img src="http://pensarpoliticamente.files.wordpress.com/2013/11/k0pv0.jpg" alt="Temos opção de escolha?"></a><figcaption>Marcas controladas por empresas. Somos livres para escolher o que queremos?</figcaption></figure>
+<figure><a href="/midia/pensarpoliticamente/2013/11/k0pv0.webp"><img src="/midia/pensarpoliticamente/2013/11/k0pv0.webp" alt="Temos opção de escolha?"></a><figcaption>Marcas controladas por empresas. Somos livres para escolher o que queremos?</figcaption></figure>

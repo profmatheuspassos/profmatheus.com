@@ -9,8 +9,8 @@ import { SITE_URL } from './site.mjs';
  */
 export function substituirImagem(src, alt, inLink) {
   const url = typeof src === 'string' && src ? URL.parse(src, SITE_URL) : null;
-  // Até a recuperação das mídias, uploads do WordPress também são referências históricas.
-  if (url?.origin === SITE_URL && url.protocol === 'https:' && !url.pathname.startsWith('/wp-content/uploads/')) return;
+  // Permite apenas mídias otimizadas localmente sob /midia/ da própria origem.
+  if (url?.origin === SITE_URL && url.protocol === 'https:' && url.pathname.startsWith('/midia/')) return;
 
   /** @type {import('hast').Text} */
   const label = { type: 'text', value: typeof alt === 'string' && alt ? alt : 'Imagem externa' };
@@ -33,7 +33,16 @@ const imagens = {
       }
       const { src, alt } = node.properties;
       const replacement = substituirImagem(src, alt, Boolean(parent));
-      if (replacement) ctx.replaceNode(node, replacement);
+      if (replacement) {
+        ctx.replaceNode(node, replacement);
+      } else {
+        ctx.replaceNode(node, {
+          type: 'element',
+          tagName: 'img',
+          properties: { ...node.properties, loading: 'lazy', decoding: 'async' },
+          children: [],
+        });
+      }
     },
   },
 };

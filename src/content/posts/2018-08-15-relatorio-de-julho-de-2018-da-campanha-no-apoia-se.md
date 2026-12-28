@@ -79,7 +79,7 @@ Não sei se você já viu, mas eu relancei a minha campanha no APOIA.se agora em
 
 E para incentivar você a também se transformar em meu apoiador é que divulgo aqui, _excepcionalmente_, o material de julho de 2018. Este material está completo, ou seja, contém todas as informações referentes a todas as “recompensas” da minha campanha.
 
-Dá uma olhadinha no material e veja se ele te interessa. Você pode obter a versão de julho de 2018 [clicando aqui](https://profmatheus.com/wp-content/uploads/2018/08/relatorio-2018-07-VF.pdf).
+Dá uma olhadinha no material e veja se ele te interessa. Você pode obter a versão de julho de 2018 [clicando aqui](/wp-content/uploads/2018/08/relatorio-2018-07-VF.pdf).
 
 _Depois que você ler com atenção, o que acha de ser meu apoiador?_
 

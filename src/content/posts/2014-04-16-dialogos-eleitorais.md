@@ -12,4 +12,4 @@ tags:
   - "direito-eleitoral"
 ---
 
-<figure><a href="http://profmatheus.com/wp-content/uploads/2014/04/banner-615x870-dialogos-eleitorais-oab.jpg"><img src="http://profmatheus.com/wp-content/uploads/2014/04/banner-615x870-dialogos-eleitorais-oab.jpg" alt="Diálogos eleitorais (OAB/DF)"></a><figcaption>Diálogos eleitorais (OAB/DF)</figcaption></figure>
+<figure><a href="/midia/profmatheus/2014/04/banner-615x870-dialogos-eleitorais-oab.webp"><img src="/midia/profmatheus/2014/04/banner-615x870-dialogos-eleitorais-oab.webp" alt="Diálogos eleitorais (OAB/DF)"></a><figcaption>Diálogos eleitorais (OAB/DF)</figcaption></figure>

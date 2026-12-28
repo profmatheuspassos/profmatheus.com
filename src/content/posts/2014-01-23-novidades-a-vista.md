@@ -29,4 +29,4 @@ Prezados leitores,
 
 Daqui a alguns dias você terá contato com uma novidade que espero que te agrade. Essa novidade faz parte de alguns planos que tenho para 2014, os quais também acredito que irão agradá-lo. Aguarde!
 
-<figure><a href="http://pensarpoliticamente.files.wordpress.com/2014/01/aprendendo.jpg"><img src="http://pensarpoliticamente.files.wordpress.com/2014/01/aprendendo.jpg" alt="Aprendendo..."></a><figcaption>Novidades à vista!</figcaption></figure>
+<figure><a href="/midia/pensarpoliticamente/2014/01/aprendendo.webp"><img src="/midia/pensarpoliticamente/2014/01/aprendendo.webp" alt="Aprendendo..."></a><figcaption>Novidades à vista!</figcaption></figure>

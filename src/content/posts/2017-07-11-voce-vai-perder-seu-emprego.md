@@ -31,7 +31,7 @@ A questão que levanto é a seguinte: você está preparado para tal mudança? E
 
 O assunto é sério especialmente para os brasileiros porque, segundo o relatório, o país está quase "no topo" daqueles países que mais "sofrerão" com a automação. Cerca de 49% a 51% dos empregos **_atuais_** podem ser substituídos com as tecnologias já demonstradas _**atualmente**_. Ou seja, há 50% de chance de que você vai perder seu emprego. Vejam a imagem abaixo:
 
-<figure><img src="http://profmatheus.com/wp-content/uploads/2017/07/SrvVum1N-po-AQG87KWbzQptaM4Lvh1UChbbNtGV-g-700x442.png" alt="você vai perder seu emprego?"><figcaption><em><a href="https://www.weforum.org/agenda/2017/02/nearly-half-of-jobs-could-be-automated-in-the-future-heres-what-the-researchers-are-saying">Fonte</a></em></figcaption></figure>
+<figure><img src="/midia/profmatheus/2017/07/SrvVum1N-po-AQG87KWbzQptaM4Lvh1UChbbNtGV-g.webp" alt="você vai perder seu emprego?"><figcaption><em><a href="https://www.weforum.org/agenda/2017/02/nearly-half-of-jobs-could-be-automated-in-the-future-heres-what-the-researchers-are-saying">Fonte</a></em></figcaption></figure>
 
 É fundamental, portanto, que tenhamos a consciência de que a automação chegou e que _não há nada que possa ser feito contra seu avanço_. Não adianta fazer greves ou protestos contra o uso de máquinas para trabalhos repetitivos. Não adianta dizer que "pais de família perderão seus empregos". Isso é um fato concreto (pra não dizer _concretizado_). Sejamos realistas.
 

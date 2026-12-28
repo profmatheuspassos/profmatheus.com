@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { readFile, readdir, stat } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { extname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import domino from '@mixmark-io/domino';
+import sharp from 'sharp';
 import { parse } from 'yaml';
 import { ARCHIVE_NOTICE, SITE_URL, LANGUAGE, siteUrl } from '../src/lib/site.mjs';
 import { readCsp, renderHtaccess } from './htaccess.mjs';
@@ -21,12 +22,12 @@ for (const [id, entry] of archive) {
   editorial.set(entry.path, { ...entry, id });
   routes.set(entry.path, entry.path.slice(1) + 'index.html');
 }
-assert.equal(routes.size, 800);
+assert.equal(routes.size, 799);
 
 const removed = new Map([...excluded].filter(id => id !== 177216).map(id => [catalog.get(id).path, id]));
 const historical404 = new Map([[177465, 182131], [182814, 182795]]);
-// Assinatura dos pares de ID editorial e URL legada, medidos no WXR sanitizado.
-const legacyDigest = '6ece15a2dc20dfb87c43e502bc9481d17a561315c6569b9bd18c4a76d5fe9fea';
+// Assinatura dos pares de ID editorial e URL legada, medidos após a recuperação de mídias da Sessão 4.
+const legacyDigest = '4bd297f5e4a9b0b8c35b745ebdb4baf7cc3371334a6d0e13e7f66eaa92e7fd1b';
 const checked = new Set();
 
 async function checkFile(file) {
@@ -132,7 +133,7 @@ async function checkHtml(policy) {
       const expected = [...archive.values()].filter(entry => entry.type === 'post').sort((a, b) =>
         b.pubDate.localeCompare(a.pubDate) || a.slug.localeCompare(b.slug));
       const rows = doc.querySelectorAll('.indice-posts li');
-      assert.equal(rows.length, 774);
+      assert.equal(rows.length, 773);
       for (const [i, row] of Array.from(rows).entries()) {
         const link = row.querySelector('a');
         assert.equal(link.getAttribute('href'), expected[i].path);
@@ -146,9 +147,15 @@ async function checkHtml(policy) {
       assert.equal(time.getAttribute('datetime'), item.pubDate);
       assert.equal(time.textContent, formatDate(item.pubDate));
       const body = doc.querySelector('.prose');
-      assert.ok(body.textContent.trim());
-      assert.equal(doc.querySelectorAll('iframe,form,object,embed,img,[srcset],style').length, 0);
-      assert.equal(body.querySelectorAll('script,link,meta,base,a a,[src]').length, 0);
+      assert.ok(body.textContent.trim() || body.querySelector('img'));
+      assert.equal(doc.querySelectorAll('iframe,form,object,embed,[srcset],style').length, 0);
+      assert.equal(body.querySelectorAll('script,link,meta,base,a a,:not(img)[src]').length, 0);
+      for (const img of Array.from(doc.querySelectorAll('img'))) {
+        const src = img.getAttribute('src') ?? '';
+        assert.ok(src.startsWith('/midia/'), 'Imagem fora de /midia/ em ' + item.id + ': ' + src);
+        assert.equal(img.getAttribute('loading'), 'lazy');
+        assert.equal(img.getAttribute('decoding'), 'async');
+      }
       assert.ok(!/<!--|\[(?:caption|embed|youtube|polldaddy|wpvideo|contact-form|wpforms|metaslider)\b/i.test(body.innerHTML),
         'Comando editorial no HTML.');
       if (item.id === 183319) assert.equal((body.textContent.match(/\[código removido no acervo\]/g) ?? []).length, 6);
@@ -168,6 +175,11 @@ async function checkHtml(policy) {
           assert.ok(archivedLink, 'Link de navegação externo.');
           continue;
         }
+        if (archivedLink && (url.pathname.startsWith('/midia/') || url.pathname.startsWith('/wp-content/uploads/'))) {
+          assert.equal(url.origin, SITE_URL);
+          await checkFile(decodeURIComponent(url.pathname).slice(1));
+          continue;
+        }
         if (archivedLink && removed.has(url.pathname)) {
           assert.equal(historical404.get(item.id), removed.get(url.pathname));
           assert.equal(url.href, siteUrl(url.pathname));
@@ -182,7 +194,7 @@ async function checkHtml(policy) {
       } else {
         assert.equal(url.origin, SITE_URL, 'Recurso fora da origem permitida.');
       }
-      await checkFile(routes.get(url.pathname) ?? url.pathname);
+      await checkFile(routes.get(url.pathname) ?? decodeURIComponent(url.pathname).slice(1));
       if (url.hash) fragments.push([url.pathname, decodeURIComponent(url.hash.slice(1))]);
     }
   }
@@ -192,13 +204,44 @@ async function checkHtml(policy) {
   for (const [path, fragment] of fragments) assert.ok(anchors.get(path)?.has(fragment), 'Fragmento ausente.');
 }
 
+async function checkMedia() {
+  const mediaRoot = join('dist', 'midia');
+  const entries = await readdir(mediaRoot, { recursive: true });
+  const images = [];
+  for (const rel of entries) {
+    const full = join(mediaRoot, rel);
+    const info = await stat(full);
+    if (!info.isFile()) continue;
+    assert.ok(info.size > 0, 'Imagem vazia: ' + rel);
+    const ext = extname(rel).toLowerCase();
+    assert.ok(ext === '.webp' || ext === '.gif', 'Extensão inesperada em dist/midia: ' + rel);
+    const meta = await sharp(full, { animated: true }).metadata();
+    assert.ok(!meta.exif && !meta.iptc && !meta.xmp, 'Metadados residuais em dist/midia/' + rel);
+    const frameHeight = meta.pageHeight ?? meta.height;
+    assert.ok(meta.width <= 1600 && frameHeight <= 1600, 'Dimensão acima de 1600 px em dist/midia/' + rel);
+    images.push(rel);
+  }
+  assert.equal(images.length, 176, 'Esperadas exatamente 176 imagens em dist/midia/.');
+  const docRoot = join('dist', 'wp-content', 'uploads');
+  const docEntries = await readdir(docRoot, { recursive: true });
+  let docs = 0;
+  for (const rel of docEntries) {
+    const info = await stat(join(docRoot, rel));
+    if (info.isFile()) {
+      assert.ok(info.size > 0, 'Documento vazio: ' + rel);
+      docs++;
+    }
+  }
+  assert.equal(docs, 25, 'Esperados exatamente 25 documentos em dist/wp-content/uploads/.');
+}
+
 async function checkSearch() {
   const base = pathToFileURL(resolve('dist/pagefind') + '/');
   const manifest = JSON.parse(await readFile(new URL('pagefind-entry.json', base), 'utf8'));
   assert.equal(manifest.version, '1.6.0');
   assert.deepEqual(Object.keys(manifest.languages), ['pt-br']);
   const language = manifest.languages['pt-br'];
-  assert.equal(language.page_count, 797);
+  assert.equal(language.page_count, 796);
   assert.ok(language.hash && language.wasm);
   await checkFile('pagefind/wasm.' + language.wasm + '.pagefind');
   await checkFile('pagefind/pagefind.js');
@@ -220,7 +263,7 @@ async function checkSearch() {
       const batch = await Promise.all(all.results.slice(i, i + 24).map(result => result.data()));
       for (const entry of batch) titles.set(entry.url, entry.meta.title);
     }
-    assert.equal(all.results.length, 797);
+    assert.equal(all.results.length, 796);
     assert.equal(titles.size, editorial.size);
     for (const [path, { title }] of editorial) assert.equal(titles.get(path), title);
     for (const [term, id] of [['indigestão', 180665], ['criptomoedas', 177261]]) {
@@ -247,5 +290,6 @@ assert.match(htaccess, /Strict-Transport-Security "max-age=31536000" "expr=%\{HT
 assert.doesNotMatch(htaccess, /includeSubDomains|preload/i);
 await checkSources();
 await checkHtml(policy);
+await checkMedia();
 await checkSearch();
-console.log('800 HTMLs, links, canonical, tema, 2 WOFF2, CSP, HSTS e 797 documentos Pagefind em pt-br conferidos.');
+console.log('799 HTMLs, 176 mídias (0 EXIF), 25 documentos, links, canonical, tema, 2 WOFF2, CSP, HSTS e 796 documentos Pagefind em pt-br conferidos.');

@@ -35,7 +35,7 @@ tags:
 
 Já falei um pouco sobre este tema em outros dois textos (ver [aqui](http://profmatheus.com/2009/10/15/a-igualdade-do-seculo-xxi/) e [aqui](http://profmatheus.com/2011/04/25/a-falacia-do-fim-das-ideologias/)). Mas sempre é bom relembrar a “disputa” entre estas duas visões de mundo.
 
-![O (velho) debate sobre direita e esquerda](http://profmatheus.com/wp-content/uploads/2017/07/download.jpeg) Como é de conhecimento geral, a distinção entre “direita” e “esquerda” surgiu durante a Revolução Francesa. Os partidários do rei sentavam-se à sua direita e os adeptos de revoluções sentavam-se à esquerda. A distinção continuou posteriormente, com os adeptos da monarquia sentando-se à direita na Assembleia Nacional e os defensores da república sentando-se à esquerda.
+![O (velho) debate sobre direita e esquerda](/midia/profmatheus/2017/07/download.webp) Como é de conhecimento geral, a distinção entre “direita” e “esquerda” surgiu durante a Revolução Francesa. Os partidários do rei sentavam-se à sua direita e os adeptos de revoluções sentavam-se à esquerda. A distinção continuou posteriormente, com os adeptos da monarquia sentando-se à direita na Assembleia Nacional e os defensores da república sentando-se à esquerda.
 
 A evolução do uso destas expressões continuou durante todo o século XIX, com diferentes aplicações em países distintos. A “regra geral”, contudo, permaneceu: à direita estavam aqueles mais conservadores e à esquerda os mais progressistas.
 

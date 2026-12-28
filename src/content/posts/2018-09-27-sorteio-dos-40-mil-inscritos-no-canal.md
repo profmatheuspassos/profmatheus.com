@@ -62,7 +62,7 @@ Para participar você precisará seguir algumas regrinhas. São simples e talvez
 2.  Seguir meu perfil no Instagram, que é o [@profmatheuspassos](https://www.instagram.com/profmatheuspassos).
 3.  Marcar na foto abaixo, que está no Instagram, 3 pessoas diferentes.
 
-![sorteio dos 40 mil inscritos no Canal](https://profmatheus.com/wp-content/uploads/2018/09/YT-40k-inscritos-insta-300x300.png)
+![sorteio dos 40 mil inscritos no Canal](/midia/profmatheus/2018/09/YT-40k-inscritos-insta.webp)
 
 Basta que você visite meu perfil no Instagram e marque 3 pessoas diferentes na foto acima que você já estará concorrendo!
 

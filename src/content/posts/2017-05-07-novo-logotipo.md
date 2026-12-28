@@ -18,7 +18,7 @@ tags:
 
 Olá pessoal! Venho aqui nessa postagem apresentar para vocês o novo logotipo que irei utilizar em todos os espaços virtuais.
 
-![Novo logotipo](http://profmatheus.com/wp-content/uploads/2017/05/logo-canal-prof-matheus-passos-3000-3000-sem-espaco-branco-150x150.png) Desde o ano de 2005 tenho marcado presença nas redes sociais no que diz respeito às atividades acadêmicas. Sistematizei essa presença com meu primeiro blog no _Blogspot_, que curiosamente ainda recebe muitas visitas. Só a título de curiosidade, esse blog antigo recebeu quase 4 mil visualizações em abril de 2017. Nada mal para um espaço que não é atualizado desde janeiro de 2010!
+![Novo logotipo](/midia/profmatheus/2017/05/logo-canal-prof-matheus-passos-3000-3000-sem-espaco-branco.webp) Desde o ano de 2005 tenho marcado presença nas redes sociais no que diz respeito às atividades acadêmicas. Sistematizei essa presença com meu primeiro blog no _Blogspot_, que curiosamente ainda recebe muitas visitas. Só a título de curiosidade, esse blog antigo recebeu quase 4 mil visualizações em abril de 2017. Nada mal para um espaço que não é atualizado desde janeiro de 2010!
 
 Ainda antes do "fim" desse primeiro espaço, em outubro de 2009 mudei o _Blog do Prof. Matheus_ para a plataforma gratuita do _Wordpress_. De lá para cá a audiência aumentou e profissionalizou um pouco, chamando de "site" e não mais de "blog". Por causa disso, para "reforçar" minha presença registrei o domínio _profmatheus.com_, onde agora tenho o site.
 
