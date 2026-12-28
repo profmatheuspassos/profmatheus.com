@@ -26,7 +26,7 @@ Hoje ocorreu, no Auditório da Unidade Taguatinga da [Faculdade Projeção](http
 
 O ministro Ayres Britto, que foi escolhido como "Grande Jurista Projeção" ainda no ano de 2011, falou por aproximadamente uma hora a respeito da importância da Constituição brasileira. Contudo, para além de suas palavras a respeito deste tema, chamaram-me a atenção duas ideias importantes, as quais "luto" para incutir na cabeça de meus alunos.
 
-<figure><a href="http://pensarpoliticamente.files.wordpress.com/2013/10/wp_20131030_20_37_40_pro.png"><img src="http://pensarpoliticamente.files.wordpress.com/2013/10/wp_20131030_20_37_40_pro.png?w=168" alt="Ministro Ayres Britto"></a><figcaption>Ministro Ayres Britto</figcaption></figure>
+<figure><a href="/midia/pensarpoliticamente/2013/10/wp_20131030_20_37_40_pro.webp"><img src="/midia/pensarpoliticamente/2013/10/wp_20131030_20_37_40_pro.webp" alt="Ministro Ayres Britto"></a><figcaption>Ministro Ayres Britto</figcaption></figure>
 
 A primeira ideia me é muito simples: a de que política e direito têm muito mais em comum do que os alunos percebem. Tenho a impressão de que poucos são aqueles que enxergam claramente o vínculo existente entre Direito e Política, ou seja, poucos veem o fato de que o Direito sem Política é ineficaz, e a Política em Direito é autoritária. Ou, se não veem tal relação, pelo menos parecem não querer enxergá-la, talvez por estarem decepcionados com a atual política brasileira e por acreditarem que política se relaciona exclusivamente a "coisas negativas" - quando na verdade tudo que se faz na vida em sociedade é político por definição.
 

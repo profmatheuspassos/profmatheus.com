@@ -11,7 +11,7 @@ Entre os dias **24 de maio** a **4 de junho** de 2021, de **segunda a sexta-
 
 Como consideramos ser necessário levar a proteção de dados ao grande público, entre **45 e 60 min** de cada aula da **primeira semana** da Etapa M1 será também transmitida ao vivo para o meu [Canal no YouTube](https://www.youtube.com/profmatheuspassos) – no que chamamos de **opção Gratuita da M1**.
 
-<figure><img src="https://profmatheus.com/wp-content/uploads/2021/05/CAPA-SYMPLA-GRATUITO-700x367.jpg" alt="Opção Gratuita da M1"><figcaption><strong><em>Opção Gratuita da M1</em></strong></figcaption></figure>
+<figure><img src="/midia/profmatheus/2021/05/CAPA-SYMPLA-GRATUITO.webp" alt="Opção Gratuita da M1"><figcaption><strong><em>Opção Gratuita da M1</em></strong></figcaption></figure>
 
 ***
 

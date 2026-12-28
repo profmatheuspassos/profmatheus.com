@@ -23,7 +23,7 @@ tags:
 
 ***
 
-![O mínimo social e a reserva do possível](http://profmatheus.com/wp-content/uploads/2017/06/Captura-de-Tela-2017-06-14-às-09.30.30-150x150.png) O Estado deve cumprir _sempre_ os direitos fundamentais dos cidadãos? E se não houver recursos suficientes para tal? Este é o tema da entrevista da semana com [Thiago Rocha](http://lattes.cnpq.br/9007230521520152). Falamos sobre o tema _o mínimo social e a reserva do possível_. Você pode assistir à entrevista clicando [neste link](https://youtu.be/BvyiwBWAybM).
+![O mínimo social e a reserva do possível](/midia/profmatheus/2017/06/Captura-de-Tela-2017-06-14-as-09.30.30.webp) O Estado deve cumprir _sempre_ os direitos fundamentais dos cidadãos? E se não houver recursos suficientes para tal? Este é o tema da entrevista da semana com [Thiago Rocha](http://lattes.cnpq.br/9007230521520152). Falamos sobre o tema _o mínimo social e a reserva do possível_. Você pode assistir à entrevista clicando [neste link](https://youtu.be/BvyiwBWAybM).
 
 Rocha é mestrando em Direitos Fundamentais pela Faculdade de Direito da Universidade de Lisboa. Na entrevista ele fala sobre o conceito de “mínimo social” e sua relação com a “cláusula da reserva do possível”. Ele fala ainda sobre sua experiência acadêmica na cidade de Lisboa.
 

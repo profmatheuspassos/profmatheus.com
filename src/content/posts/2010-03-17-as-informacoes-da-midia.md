@@ -25,7 +25,7 @@ tags:
 
 É incrível a capacidade que a mídia, de forma geral, tem de manipular a informação e apresentá-la ao povo "do jeitinho que ela quer". Para tanto, vejam a imagem abaixo:
 
-<dl><dt><a href="http://pensarpoliticamente.files.wordpress.com/2010/03/imagem.jpg"><img src="http://pensarpoliticamente.files.wordpress.com/2010/03/imagem.jpg?w=300" alt="Manipulação da mídia"></a></dt><dd>Site de política do G1 às 17:25 h do dia 17/03/2010</dd></dl>
+<dl><dt><a href="/midia/pensarpoliticamente/2010/03/imagem.webp"><img src="/midia/pensarpoliticamente/2010/03/imagem.webp" alt="Manipulação da mídia"></a></dt><dd>Site de política do G1 às 17:25 h do dia 17/03/2010</dd></dl>
 
 Ao lermos a manchete sobre eleição indireta no DF, qual pensamento vem à mente? Imagino que a maioria dos leitores considere que a Câmara Legislativa pretende acabar com a eleição direta no DF e implantar a eleição indireta, como a chamada deixa claro.
 

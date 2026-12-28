@@ -48,7 +48,7 @@ tags:
 
 Os desdobramentos políticos dessa semana que se passou levaram ao surgimento de um movimento por eleições diretas. Fica então a pergunta: devemos ter um “novo” _Diretas já?_. Digo “novo” porque utiliza-se da mesma nomenclatura de 30 anos atrás, ainda que em circunstâncias bem distintas. Vale então fazer a pergunta: devemos ter eleições diretas neste momento? Se o atual presidente da República perder seu mandato, o povo deve voltar a escolher?
 
-<figure><img src="http://profmatheus.com/wp-content/uploads/2017/05/temer-faz-positivo-na-posse-150x150.jpg" alt="Diretas já?"><figcaption>(Foto: Marcelo Casal Jr./Agência Brasil)</figcaption></figure>
+<figure><img src="/midia/profmatheus/2017/05/temer-faz-positivo-na-posse.webp" alt="Diretas já?"><figcaption>(Foto: Marcelo Casal Jr./Agência Brasil)</figcaption></figure>
 
 A resposta inicial seria “sim”, já que “todo o poder emana do povo”, como diz o parágrafo único do art. 1º da Constituição. Sim, compete ao povo escolher seu novo presidente, especialmente considerando-se a verdadeira “zona” em que se encontra a política atual. Além disso, quem quer ver o atual Congresso Nacional eleger um novo presidente? Isto é entregar o galinheiro para a raposa, sem dúvida.
 

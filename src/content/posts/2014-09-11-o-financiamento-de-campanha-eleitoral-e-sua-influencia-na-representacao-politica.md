@@ -43,4 +43,4 @@ O livro está disponível de maneira gratuita e pode ser obtido nos links abaixo
 
 **Boa leitura!**
 
-<figure><a href="https://pensarpoliticamente.files.wordpress.com/2014/09/capa-livro-allan.jpg"><img src="http://pensarpoliticamente.files.wordpress.com/2014/09/capa-livro-allan.jpg" alt="O financiamento de campanha eleitoral e sua influência na representação política"></a><figcaption>O financiamento de campanha eleitoral e sua influência na representação política</figcaption></figure>
+<figure><a href="/midia/pensarpoliticamente/2014/09/capa-livro-allan.webp"><img src="/midia/pensarpoliticamente/2014/09/capa-livro-allan.webp" alt="O financiamento de campanha eleitoral e sua influência na representação política"></a><figcaption>O financiamento de campanha eleitoral e sua influência na representação política</figcaption></figure>

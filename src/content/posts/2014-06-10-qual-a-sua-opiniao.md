@@ -11,4 +11,4 @@ tags:
   - "renda"
 ---
 
-[![20140610-095653-35813241.jpg](http://profmatheus.com/wp-content/uploads/2014/06/20140610-095653-35813241.jpg)](http://profmatheus.com/wp-content/uploads/2014/06/20140610-095653-35813241.jpg)
+[![20140610-095653-35813241.jpg](/midia/profmatheus/2014/06/20140610-095653-35813241.webp)](/midia/profmatheus/2014/06/20140610-095653-35813241.webp)

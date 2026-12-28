@@ -27,7 +27,7 @@ tags:
   - "urss"
 ---
 
-<figure><a href="http://pensarpoliticamente.files.wordpress.com/2014/02/contrastes-ucrania.jpg"><img src="http://pensarpoliticamente.files.wordpress.com/2014/02/contrastes-ucrania.jpg" alt="Ucrânia, ontem e hoje"></a><figcaption>Ucrânia, ontem e hoje</figcaption></figure>
+<figure><a href="/midia/pensarpoliticamente/2014/02/contrastes-ucrania.webp"><img src="/midia/pensarpoliticamente/2014/02/contrastes-ucrania.webp" alt="Ucrânia, ontem e hoje"></a><figcaption>Ucrânia, ontem e hoje</figcaption></figure>
 
 _Foto superior: tirada por mim em janeiro de 2010._
 

@@ -25,7 +25,7 @@ tags:
 
 ***
 
-<figure><img src="http://profmatheus.com/wp-content/uploads/2017/07/Fotos_produzidas_pelo_Senado_31183925651-150x150.jpg" alt="votações democráticas pelo celular"><figcaption>Imagem de aparrelho celular.<br>Foto: Marcos Oliveira/Agência Senado</figcaption></figure>
+<figure><img src="/midia/profmatheus/2017/07/Fotos_produzidas_pelo_Senado_31183925651.webp" alt="votações democráticas pelo celular"><figcaption>Imagem de aparrelho celular.<br>Foto: Marcos Oliveira/Agência Senado</figcaption></figure>
 
 Na última terça li um [texto interessante](https://www.weforum.org/agenda/2017/06/digital-voting-could-boost-participation-but-there-is-a-dark-side) sobre votações democráticas pelo celular.
 

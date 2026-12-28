@@ -77,7 +77,7 @@ A resposta é simples. É a **Metodologia Científica**.
 
 ***
 
-[![Curso de Metodologia Científica do Prof. Matheus Passos](http://profmatheus.com/wp-content/uploads/2017/12/curso-metodologia-cientifica-todos-slides-2017-HOTMART-300x300.png)](https://pay.hotmart.com/T6820942O?off=u4nzxv3c)
+[![Curso de Metodologia Científica do Prof. Matheus Passos](/midia/profmatheus/2017/12/curso-metodologia-cientifica-todos-slides-2017-HOTMART.webp)](https://pay.hotmart.com/T6820942O?off=u4nzxv3c)
 
 ***
 
@@ -149,7 +149,7 @@ Significa dizer que em inúmeras aulas do **Curso de Metodologia Científica do 
 
 Ao realizar o  **Curso de Metodologia Científica do _Prof. Matheus Passos_** você irá unir a teoria à prática e, ainda por cima, receberá um certificado de conclusão do Curso que lhe permitirá obter horas complementares em sua Instituição de Educação Superior _(confira com sua IES!)._
 
-Quer saber mais sobre o **Curso de Metodologia Científica do _Prof. Matheus Passos_**? Confira o vídeo a seguir e não deixe de conferir os [Termos e Condições](http://profmatheus.com/wp-content/uploads/2017/12/termos-condicoes-CMC-V-1.pdf) do Curso.
+Quer saber mais sobre o **Curso de Metodologia Científica do _Prof. Matheus Passos_**? Confira o vídeo a seguir e não deixe de conferir os [Termos e Condições](/wp-content/uploads/2017/12/termos-condicoes-CMC-V-1.pdf) do Curso.
 
 ***
 
@@ -183,4 +183,4 @@ _\* Apenas nos Pacotes Intermediário e Completo_
 
 _\*\* Apenas no Pacote Completo_
 
-Confira os [Termos e Condicoes](http://profmatheus.com/wp-content/uploads/2017/12/termos-condicoes-CMC-V-1.pdf) do Curso de Metodologia Científica do Prof. Matheus Passos.
+Confira os [Termos e Condicoes](/wp-content/uploads/2017/12/termos-condicoes-CMC-V-1.pdf) do Curso de Metodologia Científica do Prof. Matheus Passos.

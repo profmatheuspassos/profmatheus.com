@@ -23,7 +23,7 @@ Caso queira saber o que foi o **Privacy Bounty** para o **[Curso Prático de DPO
 
 ### **O que é o Privacy Bounty?**
 
-<figure><img src="https://profmatheus.com/wp-content/uploads/2021/08/PRIVACY-BOUNTY-300x300.jpeg" alt=""></figure>
+<figure><img src="/midia/profmatheus/2021/08/PRIVACY-BOUNTY.webp" alt=""></figure>
 
 O **Privacy Bounty** é uma iniciativa do **_Prof. Matheus Passos_** e da **_DataUX_** cujo objetivo é projetar um ambiente de teste para treinar as habilidades do profissional de privacidade e proteção de dados. O **Privacy Bounty** segue a lógica dos famosos _bug bounties_, mas é direcionado à descoberta de riscos à privacidade para o titular de dados pessoais.
 

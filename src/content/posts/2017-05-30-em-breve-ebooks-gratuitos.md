@@ -47,7 +47,7 @@ A minha proposta é simples: contribuir para o crescimento - acadêmico e cívic
 
 ***
 
-![Em breve ebooks gratuitos](http://profmatheus.com/wp-content/uploads/2017/05/IMG_2284-169x300.jpg) Os eBooks irão tratar de quatro temas distintos, ainda que interconectados. No primeiro deles vou falar sobre o _**voto nulo**_. O que é um voto nulo? E voto anulável? Qual a diferença? Falarei também sobre as _lendas_ que rondam o tema. A maior delas diz respeito à questão da anulação de eleição. Se houver mais de 50% dos votos nulos é feita nova eleição?
+![Em breve ebooks gratuitos](/midia/profmatheus/2017/05/IMG_2284.webp) Os eBooks irão tratar de quatro temas distintos, ainda que interconectados. No primeiro deles vou falar sobre o _**voto nulo**_. O que é um voto nulo? E voto anulável? Qual a diferença? Falarei também sobre as _lendas_ que rondam o tema. A maior delas diz respeito à questão da anulação de eleição. Se houver mais de 50% dos votos nulos é feita nova eleição?
 
 No segundo eBook vou falar sobre o _**voto em branco**_. Assim como no voto nulo, o voto em branco também é cercado de _lendas_. Como aquela que diz que os votos em branco são transferidos para outros candidatos. Isso é verdade?
 

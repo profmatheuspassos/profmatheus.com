@@ -30,7 +30,7 @@ Atendendo a alguns pedidos, republico logo abaixo um pequeno resumo do livro _A
 
 Maximillian Karl Emil Weber (Erfurt, 21 de Abril de 1864; Munique, 14 de Junho de 1920) foi um intelectual alemão, jurista, economista e considerado um dos fundadores da Sociologia. De importância extrema, Max Weber escreveu o livro “A ética protestante e o espírito do capitalismo”, um um ensaio fundamental sobre as religiões e a afluência dos seus seguidores.
 
-![A política como vocação](http://profmatheus.com/wp-content/uploads/2017/06/images-150x150.jpg)
+![A política como vocação](/midia/profmatheus/2017/06/images.webp)
 
 Significante, também, é o ensaio de Weber sobre “a política como vocação”. Weber defende em tal texto a definição de estado que se tornou essencial no pensamento da sociedade ocidental. Para ele estado é a entidade que possui o monopólio do uso legítimo da ação coercitiva. A política deverá ser entendida como qualquer atividade em que o estado tome parte. Especialmente aquelas que resultem na distribuição relativa da força.
 

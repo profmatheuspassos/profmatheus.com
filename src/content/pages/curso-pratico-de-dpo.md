@@ -26,7 +26,7 @@ Por outro lado, é inegável a **importância fundamental** que esse profissiona
 
 É por isso que eu decidi desmitificar todas essas crenças, sanar todas as dúvidas e, principalmente, compartilhar o conhecimento técnico e prático que **somente quem está no dia a dia dessa carreira possui**. Isto tudo está no **[Curso Prático de DPO](https://www.sympla.com.br/curso-pratico-de-dpo---2-turma__1352487)**.
 
-<figure><img src="https://profmatheus.com/wp-content/uploads/2021/09/BANNER-SYMPLA-700x367.jpg" alt="Curso Prático de DPO"><figcaption><em>2ª Turma do Curso Prático de DPO – Inscreva-se agora!</em></figcaption></figure>
+<figure><img src="/midia/profmatheus/2021/09/BANNER-SYMPLA.webp" alt="Curso Prático de DPO"><figcaption><em>2ª Turma do Curso Prático de DPO – Inscreva-se agora!</em></figcaption></figure>
 
 ### **Qual o conteúdo do [Curso Prático de DPO](https://www.sympla.com.br/curso-pratico-de-dpo---2-turma__1352487)?**
 

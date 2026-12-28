@@ -27,15 +27,15 @@ Procure os materiais conforme as seguintes entradas:
 
 **Atualizado em 20 jan 2020:**
 
--   \[PROT-DADOS\] [Jurisprudência do Tribunal de Justiça da União Europeia sobre Proteção de Dados](https://profmatheus.com/wp-content/uploads/2020/01/jurisprudencia-TJUE-prot-dados.pdf)
--   \[AI\] \[PROT-DADOS\] [Data protection in the era of artificial intelligence](https://profmatheus.com/wp-content/uploads/2020/01/Data-protection-in-the-era-of-big-data-for-artificial-intelligence_BDVA_FINAL.pdf)
--   \[AI\] [Declaration on ethics and data protection in artificial intelligence](https://profmatheus.com/wp-content/uploads/2020/01/icdppc-40th_ai-declaration_adopted_en_0.pdf)
+-   \[PROT-DADOS\] [Jurisprudência do Tribunal de Justiça da União Europeia sobre Proteção de Dados](/wp-content/uploads/2020/01/jurisprudencia-TJUE-prot-dados.pdf)
+-   \[AI\] \[PROT-DADOS\] [Data protection in the era of artificial intelligence](/wp-content/uploads/2020/01/Data-protection-in-the-era-of-big-data-for-artificial-intelligence_BDVA_FINAL.pdf)
+-   \[AI\] [Declaration on ethics and data protection in artificial intelligence](/wp-content/uploads/2020/01/icdppc-40th_ai-declaration_adopted_en_0.pdf)
 -   \[AI\] [Principled Artificial Intelligence](https://cyber.harvard.edu/publication/2020/principled-ai)
 
 **Atualizado em 19 dez 2019:**
 
 -   \[PROT-DADOS\] [Conclusões do advogado-geral no processo C-311/18 Data Protection Commissioner/Facebook Ireland Limited, Maximilian Schrems](https://curia.europa.eu/jcms/upload/docs/application/pdf/2019-12/cp190165pt.pdf) (comunicado de imprensa – texto resumido – 3 páginas em português)
--   \[PROT-DADOS\] [Conclusões do advogado-geral no processo C-311/18 Data Protection Commissioner/Facebook Ireland Limited, Maximilian Schrems](https://profmatheus.com/wp-content/uploads/2019/12/conclusoes-adv-geral-schrems-2.pdf) (texto integral – 83 páginas em inglês)
+-   \[PROT-DADOS\] [Conclusões do advogado-geral no processo C-311/18 Data Protection Commissioner/Facebook Ireland Limited, Maximilian Schrems](/wp-content/uploads/2019/12/conclusoes-adv-geral-schrems-2.pdf) (texto integral – 83 páginas em inglês)
 -   \[PROT-DADOS\] [EDPS Guidelines on assessing the proportionality of measures that limit the fundamental rights to privacy and to the protection of personal data](https://edps.europa.eu/sites/edp/files/publication/19-12-19_edps_proportionality_guidelines_en.pdf)
 
 **Atualizado em 17 dez 2019:**
@@ -46,8 +46,8 @@ Procure os materiais conforme as seguintes entradas:
 
 **Atualizado em 6 dez 2019:**
 
--   \[PROT-DADOS\] [Comparativo entre as visões das Autoridades Supervisoras da França, do Reino Unido, da Alemanha e da Espanha a respeito de cookies](https://profmatheus.com/wp-content/uploads/2019/12/CNIL_ICO_chart.pdf)
--   \[PROT-DADOS\] [Proteção de dados pessoais e criptografia](https://profmatheus.com/wp-content/uploads/2019/12/0.pdf)
--   \[PROT-DADOS\] [Modelo de contrato para responsáveis conjuntos pelo tratamento com base nas exigências do RGPD (Autoridade Supervisora de Baden-Wuerttemberg, Alemanha – texto em inglês)](https://profmatheus.com/wp-content/uploads/2019/12/191119_contract-template-english-Art-26-final-engl.docx)
+-   \[PROT-DADOS\] [Comparativo entre as visões das Autoridades Supervisoras da França, do Reino Unido, da Alemanha e da Espanha a respeito de cookies](/wp-content/uploads/2019/12/CNIL_ICO_chart.pdf)
+-   \[PROT-DADOS\] [Proteção de dados pessoais e criptografia](/wp-content/uploads/2019/12/0.pdf)
+-   \[PROT-DADOS\] [Modelo de contrato para responsáveis conjuntos pelo tratamento com base nas exigências do RGPD (Autoridade Supervisora de Baden-Wuerttemberg, Alemanha – texto em inglês)](/wp-content/uploads/2019/12/191119_contract-template-english-Art-26-final-engl.docx)
 
 ***

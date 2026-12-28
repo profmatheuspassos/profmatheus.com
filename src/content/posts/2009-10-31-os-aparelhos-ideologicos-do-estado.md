@@ -21,7 +21,7 @@ tags:
 
 ***
 
-![Louis Althusser - Os aparelhos ideológicos do Estado](http://profmatheus.com/wp-content/uploads/2017/05/bcd163fb813eb02f9ce0415456899246_400x400-150x150.jpeg)
+![Louis Althusser - Os aparelhos ideológicos do Estado](/midia/profmatheus/2017/05/bcd163fb813eb02f9ce0415456899246_400x400.webp)
 
 Não reconheceu o senhor que ilustra este texto? É Louis Althusser, autor de um livro chamado _Os aparelhos ideológicos do Estado_.
 

@@ -26,7 +26,7 @@ tags:
   - "redemocratizacao"
 ---
 
-<figure><a href="http://profmatheus.com/wp-content/uploads/2014/03/selos_300x400.jpg"><img src="http://profmatheus.com/wp-content/uploads/2014/03/selos_300x400.jpg" alt="Cinquenta anos do golpe militar"></a><figcaption>Cinquenta anos do golpe militar</figcaption></figure>
+<figure><a href="/midia/profmatheus/2014/03/selos_300x400.webp"><img src="/midia/profmatheus/2014/03/selos_300x400.webp" alt="Cinquenta anos do golpe militar"></a><figcaption>Cinquenta anos do golpe militar</figcaption></figure>
 
 O portal G1 lançou hoje reportagem especial sobre os 50 anos do golpe militar. Vale a pena ser lido. Clique [aqui](http://g1.globo.com/politica/50-anos-do-golpe-militar/linha-do-tempo-33-dias-do-golpe/platb/) para a leitura.
 

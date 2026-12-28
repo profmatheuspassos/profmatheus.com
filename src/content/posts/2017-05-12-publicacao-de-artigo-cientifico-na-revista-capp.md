@@ -25,7 +25,7 @@ tags:
 
 ***
 
-![publicação de artigo científico na revista capp](http://profmatheus.com/wp-content/uploads/2017/05/cover_cpp21-150x150.png) Olá pessoal! É com grande satisfação que mais uma vez uso este espaço para divulgar minha produção acadêmica. Desta vez venho compartilhar a publicação de artigo científico na Revista CAPP - Revista _Ciências e Políticas Públicas_. A revista é publicada pelo Centro de Investigação do Instituto Superior de Ciências Sociais e Políticas da Universidade de Lisboa.
+![publicação de artigo científico na revista capp](/midia/profmatheus/2017/05/cover_cpp21.webp) Olá pessoal! É com grande satisfação que mais uma vez uso este espaço para divulgar minha produção acadêmica. Desta vez venho compartilhar a publicação de artigo científico na Revista CAPP - Revista _Ciências e Políticas Públicas_. A revista é publicada pelo Centro de Investigação do Instituto Superior de Ciências Sociais e Políticas da Universidade de Lisboa.
 
 No artigo falo sobre o dever fundamental que tanto o Estado quanto a sociedade têm de preservar o meio ambiente. Por um lado, a ideia é mostrar que a obrigação de proteção é tanto de um quanto de outro. Por outro, mostro também que, infelizmente, nem Estado nem sociedade cumprem seu dever fundamental.
 

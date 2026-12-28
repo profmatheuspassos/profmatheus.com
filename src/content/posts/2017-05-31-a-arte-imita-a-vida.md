@@ -25,7 +25,7 @@ tags:
 
 Às vezes é incrível como a arte imita a vida.
 
-![A arte imita a vida](http://profmatheus.com/wp-content/uploads/2017/05/house-of-cards-150x150.png) Sou um fã declarado e incondicional da série _**House of Cards**_, da Netflix. Desde a primeira temporada acompanho o _anti-herói_ Frank Underwood em suas peripécias para chegar à presidência dos EUA. Quem acompanha a série sabe que (quase) tudo que ele faz é ilícito. Mas mesmo assim, (provavelmente) adora a personagem.
+![A arte imita a vida](/midia/profmatheus/2017/05/house-of-cards.webp) Sou um fã declarado e incondicional da série _**House of Cards**_, da Netflix. Desde a primeira temporada acompanho o _anti-herói_ Frank Underwood em suas peripécias para chegar à presidência dos EUA. Quem acompanha a série sabe que (quase) tudo que ele faz é ilícito. Mas mesmo assim, (provavelmente) adora a personagem.
 
 Mas o que é interessante é ver que a série retrata exatamente como é a política na realidade. Claro, é a política americana. Mas a política, em termos gerais, é igual em tudo quanto é lado. Veja-se, como exemplo, o trecho abaixo, divulgado livremente na página da série no Facebook:
 

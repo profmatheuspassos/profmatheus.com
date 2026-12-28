@@ -59,15 +59,15 @@ Para além dos debates acerca de qual sistema é melhor (_se o de lista aberta o
 
 No caso do Brasil, o sistema eleitoral é o de lista _aberta_. Por sua vez, em Portugal utiliza-se o sistema de lista _fechada_. No que diz respeito à propaganda política, significa dizer que o candidato no Brasil pede voto para si mesmo, enquanto que em Portugal o candidato pede voto para seu partido — porque, relembro, se o _partido_ não atingir um número X de votos, os candidatos não são eleitos. Consequentemente, o estilo de propaganda eleitoral é bem diferente, como se pode ver a seguir:
 
-[![pt-1](https://pensarpoliticamente.files.wordpress.com/2015/10/pt-1.jpg?w=700)](https://pensarpoliticamente.files.wordpress.com/2015/10/pt-1.jpg)
+[![pt-1](/midia/pensarpoliticamente/2015/10/pt-1.webp)](/midia/pensarpoliticamente/2015/10/pt-1.webp)
 
-[![pt-2](https://pensarpoliticamente.files.wordpress.com/2015/10/pt-2.jpg?w=700)](https://pensarpoliticamente.files.wordpress.com/2015/10/pt-2.jpg)
+[![pt-2](/midia/pensarpoliticamente/2015/10/pt-2.webp)](/midia/pensarpoliticamente/2015/10/pt-2.webp)
 
 Vejam que a propaganda acima traz a imagem do “cabeça de lista” — ou seja, do candidato que está registrado em primeiro lugar da lista do partido — mas não traz o número do candidato. E isto é assim porque o cidadão irá votar _no partido_, e não no candidato. Vejam o destaque dado, tanto na primeira quanto na segunda imagem, ao nome do partido, à sigla, ao símbolo e ao quadrado com um “x”, sugerindo ao eleitor que vote neste partido para que ele — partido, não candidato — possa concretizar as propostas.
 
-[![pt-3](https://pensarpoliticamente.files.wordpress.com/2015/10/pt-3.jpg?w=480)](https://pensarpoliticamente.files.wordpress.com/2015/10/pt-3.jpg)
+[![pt-3](/midia/pensarpoliticamente/2015/10/pt-3.webp)](/midia/pensarpoliticamente/2015/10/pt-3.webp)
 
-[![pt-4](https://pensarpoliticamente.files.wordpress.com/2015/10/pt-4.jpg?w=480)](https://pensarpoliticamente.files.wordpress.com/2015/10/pt-4.jpg)
+[![pt-4](/midia/pensarpoliticamente/2015/10/pt-4.webp)](/midia/pensarpoliticamente/2015/10/pt-4.webp)
 
 Apesar de serem apenas dois _santinhos_, percebam a diferença entre a propaganda em um sistema de lista aberta (como é o caso brasileiro) para um sistema de lista fechada (como é o caso português). Neste último a propaganda está muito mais vinculada a propostas institucionais, ou institucionalizadas, já que quem as está propondo não são os candidatos, mas sim os partidos políticos. Neste sentido há uma maior fidelização do cidadão à proposta do partido, o que não ocorre no sistema de lista aberta — na verdade, o que ocorre é justamente o contrário, ou seja, ocorre a _personalização_ já que os cidadãos votam pensando na _pessoa_ do candidato e não no _partido_ ao qual ele está vinculado.
 

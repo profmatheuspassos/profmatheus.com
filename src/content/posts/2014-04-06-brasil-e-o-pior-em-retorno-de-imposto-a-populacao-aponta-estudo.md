@@ -32,7 +32,7 @@ A conclusão consta de estudo do IBPT (Instituto Brasileiro de Planejamento e Tr
 
 Estados Unidos, Austrália e Coreia do Sul ocupam respectivamente as primeiras posições do ranking. O Brasil está em 30º lugar, atrás da Argentina (24º) e do Uruguai (13º), quando se analisa o retorno de tributos em qualidade de vida para a sociedade.
 
-<figure><a href="http://profmatheus.com/wp-content/uploads/2014/04/14092760.jpeg"><img src="http://profmatheus.com/wp-content/uploads/2014/04/14092760.jpeg" alt="Retorno de tributos"></a><figcaption>Retorno de tributos</figcaption></figure>
+<figure><a href="/midia/profmatheus/2014/04/14092760.webp"><img src="/midia/profmatheus/2014/04/14092760.webp" alt="Retorno de tributos"></a><figcaption>Retorno de tributos</figcaption></figure>
 
 Para medir esse retorno, o instituto criou em 2009 o Irbes (Índice de Retorno de Bem-Estar à Sociedade). No Brasil, ele é de 135,34 pontos; nos EUA, 165,78.
 

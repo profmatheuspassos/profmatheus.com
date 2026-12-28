@@ -1,6 +1,6 @@
 # Pendências
 
-## Decisões fechadas até a Sessão 3B
+## Decisões fechadas até a Sessão 4
 
 As escolhas abaixo substituem as alternativas ainda apresentadas como abertas nos documentos de descoberta. A data e as evidências constam no [histórico](historico.md).
 
@@ -28,7 +28,13 @@ As escolhas abaixo substituem as alternativas ainda apresentadas como abertas no
 | S3A-1 | A | Fixar fast-xml-parser 5.12.2 e turndown 7.2.5 em desenvolvimento, sem novos alertas. |
 | S3A-2 | A | Neutralizar também uploads legados da própria origem no visitante HAST até a Sessão 4. |
 | S3-C | A | Página inicial importada em `/` e listagem de posts em `/blog/`. |
-| D5/D6 | Concluídas | Seleção e revisão editorial aplicadas às 797 publicações do acervo. |
+| D5/D6 | Concluídas | Seleção e revisão editorial aplicadas às 797 publicações do acervo (796 após S4-7/1). |
+| D4 | C | Backup privado em `wp-export-tmp` (`midias-sessao4`) e recuperação seletiva das mídias autorizadas. |
+| S4-5 | A | Otimizar 176 imagens (61 próprias usando os 46 originais sem `-LxA` + 115 de `pensarpoliticamente`) para WebP ≤ 1600 px sem EXIF/IPTC/XMP via `sharp@0.35.6`. |
+| S4-6 | A | Publicar os 25 documentos próprios em `public/wp-content/uploads/...`, preservando os caminhos originais. |
+| S4-7/1 | A | Excluir o post `2710` (charge de terceiro sem texto autoral) e sua imagem; acervo passa a 796 publicações (773 posts + 23 páginas). |
+| S4-8 | A | Fallback para `.gif` reprocessado sem metadados no GIF animado de `179901` (`mjbcJBhonsRS4sjyhckjjry7qr62-zsj432i2.gif`), cujo WebP animado (q=60, effort=6) superou o original. |
+| S4-9 | A | Reescrever os 122 links `<a href>` envolventes de imagens recuperadas para `/midia/...`, preservando intactos os 28 links com destino editorial distinto. |
 
 ## Decisões em aberto
 
@@ -37,7 +43,6 @@ As [opções completas](plano-migracao.md#decisões-de-matheus) orientam a revis
 | ID | Questão | Recomendação | Resolver antes de |
 | --- | --- | --- | --- |
 | D3 | Tags repetidas e grafias | C · consolidar duplicidades inequívocas com aliases | Sessão 5 |
-| D4 | Recuperação de mídias | C · backup privado e recuperação seletiva | Sessão 4 |
 
 ## Segurança e operação
 
@@ -86,15 +91,15 @@ A inspeção do Playwright confirmou que, com `CHROMIUM_PATH` ausente ou vazio, 
 
 ## Fila de trabalho
 
-O acervo reúne 774 posts e 23 páginas. A revisão de mídias segue na Sessão 4.
+O acervo reúne 773 posts e 23 páginas (796 publicações) com 176 imagens otimizadas e 25 documentos próprios recuperados na Sessão 4.
 
 | Estado | Responsável | Próxima ação e evidência de conclusão |
 | --- | --- | --- |
 | Integrada | Sessão 1.5 | Merge confirmado em `de0d037`. |
 | Integrada | Sessão 2 | Merge confirmado em `0667494`. |
 | Integrada | Sessão 3A | Piloto de 14 publicações integrado em `d6ff49d`. |
-| Em revisão | Sessão 3B | Conferir o lote integral, a CI do PR e a auditoria na revisão independente. |
-| Aberta | Matheus e executor da sessão 4 | Confirmar backup, tamanho, licenças e privacidade. Revisar 38 IDs de destaque ausentes, colisões com privados, caminho repetido, ícone e host legado. |
+| Integrada | Sessão 3B | Importação integral integrada em `87aa10e`. |
+| Em revisão | Sessão 4 | Conferir mídias otimizadas (0 EXIF, ≤ 1600 px), 25 documentos, exclusão de `2710`, CI do PR e auditoria na revisão independente. |
 | Aberta | Executor das sessões 5 e 6 | Conferir menus, termos, regras antigas, paginação, arquivos, feeds e rotas reais. Demonstrar equivalência após 301. |
 | Aberta | Executor e revisor das sessões 7 e 8 | Validar homologação, backup, reversão, segurança e publicação. Registrar testes em produção. |
 | Aguardar aceite | Matheus | Autorizar separadamente a limpeza de `wp-export-tmp` após verificação da recuperação e da retenção privada. |

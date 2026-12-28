@@ -19,7 +19,7 @@ _Estou usando este espaço para poder divulgar material de estudo aos meus aluno
 
 Após a independência dos Estados Unidos em 1776, era necessário criar uma Constituição para o novo país que então se formava. Neste sentido, foi publicada à época uma série de artigos defendendo determinadas premissas políticas embasadas na ideologia liberal.
 
-![Resumo do livro Os artigos federalistas](http://profmatheus.com/wp-content/uploads/2011/11/Imagem1-150x150.png) Tal série ficou conhecida como "Os artigos federalistas" ou simplesmente como "O federalista". Assim, objetivando estudar este conteúdo, disponibilizei um resumo de tais artigos, enfatizando dois pontos principais: 1) A teoria da separação dos poderes; 2) As prerrogativas de cada um dos poderes, com ênfase especial ao controle de constitucionalidade exercido pelo poder Judiciário.
+![Resumo do livro Os artigos federalistas](/midia/profmatheus/2011/11/Imagem1.webp) Tal série ficou conhecida como "Os artigos federalistas" ou simplesmente como "O federalista". Assim, objetivando estudar este conteúdo, disponibilizei um resumo de tais artigos, enfatizando dois pontos principais: 1) A teoria da separação dos poderes; 2) As prerrogativas de cada um dos poderes, com ênfase especial ao controle de constitucionalidade exercido pelo poder Judiciário.
 
 O arquivo em formato PDF pode ser baixado _**gratuitamente**_ a partir [deste link](https://goo.gl/pMV1q9).
 

@@ -21,7 +21,7 @@ tags:
 
 No dia 21 de junho recebi uma mensagem do SERPRO indicando que o certificado digital da minha empresa iria vencer. Na mensagem há a indicação explícita de que é possível fazer a renovação de maneira online entrando em determinado endereço. Vejam abaixo:
 
-![Mensagem Original Serpro](https://profmatheus.com/wp-content/uploads/2018/06/Captura-de-Tela-2018-06-23-às-14.05.58-700x445.png)
+![Mensagem Original Serpro](/midia/profmatheus/2018/06/Captura-de-Tela-2018-06-23-as-14.05.58.webp)
 
 Entrei no referido site e busquei a opção de renovação. Não existe.
 
@@ -29,7 +29,7 @@ Entrei no menu “Informações”, depois “Ajuda interativa”, para tentar s
 
 E tá lá: você entra nessa opção que indiquei e há a indicação clara da possibilidade de renovar pelo site. Tá aí abaixo pra você ver também.
 
-![Sistema de ajuda ensina a renovar](https://profmatheus.com/wp-content/uploads/2018/06/Captura-de-Tela-2018-06-23-às-14.11.54-700x371.png)
+![Sistema de ajuda ensina a renovar](/midia/profmatheus/2018/06/Captura-de-Tela-2018-06-23-as-14.11.54.webp)
 
 Inclusive há a indicação no conteúdo da ajuda que não é necessária a presença física nem o envio de documentação  para a realização da renovação. Isto é excelente para mim por eu me encontrar em Portugal.
 

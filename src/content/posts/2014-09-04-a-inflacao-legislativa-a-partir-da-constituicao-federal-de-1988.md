@@ -42,4 +42,4 @@ O livro está disponível de maneira gratuita e pode ser obtido pelos links abai
 
 **Boa leitura!**
 
-<figure><a href="https://pensarpoliticamente.files.wordpress.com/2014/09/capa-inflacao-legislativa.jpg"><img src="http://pensarpoliticamente.files.wordpress.com/2014/09/capa-inflacao-legislativa.jpg" alt="A inflação legislativa a partir da Constituição Federal de 1988"></a><figcaption>A inflação legislativa a partir da Constituição Federal de 1988</figcaption></figure>
+<figure><a href="/midia/pensarpoliticamente/2014/09/capa-inflacao-legislativa.webp"><img src="/midia/pensarpoliticamente/2014/09/capa-inflacao-legislativa.webp" alt="A inflação legislativa a partir da Constituição Federal de 1988"></a><figcaption>A inflação legislativa a partir da Constituição Federal de 1988</figcaption></figure>

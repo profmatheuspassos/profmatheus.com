@@ -12,4 +12,4 @@ tags:
   - "ditadura"
 ---
 
-<figure><a href="http://profmatheus.com/wp-content/uploads/2014/11/image.jpg"><img src="http://profmatheus.com/wp-content/uploads/2014/11/image.jpg" alt="ditadura"></a><figcaption>ditadura</figcaption></figure>
+<figure><a href="/midia/profmatheus/2014/11/image.webp"><img src="/midia/profmatheus/2014/11/image.webp" alt="ditadura"></a><figcaption>ditadura</figcaption></figure>

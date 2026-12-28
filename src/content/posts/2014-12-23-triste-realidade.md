@@ -12,4 +12,4 @@ tags:
   - "governo"
 ---
 
-<figure><a href="http://profmatheus.com/wp-content/uploads/2014/12/a9mvv56_460s.jpg"><img src="http://profmatheus.com/wp-content/uploads/2014/12/a9mvv56_460s.jpg" alt="Triste realidade"></a><figcaption>Triste realidade</figcaption></figure>
+<figure><a href="/midia/profmatheus/2014/12/a9mvv56_460s.webp"><img src="/midia/profmatheus/2014/12/a9mvv56_460s.webp" alt="Triste realidade"></a><figcaption>Triste realidade</figcaption></figure>

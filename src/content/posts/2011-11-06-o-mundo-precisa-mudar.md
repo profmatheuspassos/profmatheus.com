@@ -18,4 +18,4 @@ Porém, em consonância com as postagens que fiz ontem, acredito que as mudança
 
 Sendo assim, divulgo e "vamos ver no que vai dar". Faço minha parte em busca de um mundo melhor.
 
-<dl><dt><a href="http://pensarpoliticamente.files.wordpress.com/2011/11/327928_2553560995635_1152232976_33034965_920307811_o.jpg"><img src="http://pensarpoliticamente.files.wordpress.com/2011/11/327928_2553560995635_1152232976_33034965_920307811_o.jpg" alt="Vamos mudar o mundo?"></a></dt><dd>Vamos mudar o mundo?</dd></dl>
+<dl><dt><a href="/midia/pensarpoliticamente/2011/11/327928_2553560995635_1152232976_33034965_920307811_o.webp"><img src="/midia/pensarpoliticamente/2011/11/327928_2553560995635_1152232976_33034965_920307811_o.webp" alt="Vamos mudar o mundo?"></a></dt><dd>Vamos mudar o mundo?</dd></dl>

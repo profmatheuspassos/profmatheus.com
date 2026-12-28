@@ -49,4 +49,4 @@ Os últimos dois capítulos trazem ideias referentes à democracia no Brasil, no
 
 _Obs.: no momento todas as opções de venda acima apresentadas requerem cartão de crédito._
 
-<figure><a href="http://pensarpoliticamente.files.wordpress.com/2014/02/capa-modelo-13-ipad-tamanho-normal.jpg"><img src="http://pensarpoliticamente.files.wordpress.com/2014/02/capa-modelo-13-ipad-tamanho-normal.jpg" alt="Aprendendo a votar: noções básicas sobre o funcionamento das eleições no Brasil"></a><figcaption>Aprendendo a votar: noções básicas sobre o funcionamento das eleições no Brasil</figcaption></figure>
+<figure><a href="/midia/pensarpoliticamente/2014/02/capa-modelo-13-ipad-tamanho-normal.webp"><img src="/midia/pensarpoliticamente/2014/02/capa-modelo-13-ipad-tamanho-normal.webp" alt="Aprendendo a votar: noções básicas sobre o funcionamento das eleições no Brasil"></a><figcaption>Aprendendo a votar: noções básicas sobre o funcionamento das eleições no Brasil</figcaption></figure>

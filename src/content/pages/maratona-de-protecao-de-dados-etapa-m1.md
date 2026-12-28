@@ -7,7 +7,7 @@ path: "/maratona-de-protecao-de-dados-etapa-m1/"
 
 ***
 
-<figure><img src="https://profmatheus.com/wp-content/uploads/2021/05/CAPA-SYMPLA-700x367.png" alt=""></figure>
+<figure><img src="/midia/profmatheus/2021/05/CAPA-SYMPLA.webp" alt=""></figure>
 
 ***
 

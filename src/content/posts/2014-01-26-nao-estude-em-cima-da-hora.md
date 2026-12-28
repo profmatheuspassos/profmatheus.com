@@ -19,4 +19,4 @@ Além disso, estudando tudo de uma vez provavelmente fará com que você decore,
 
   
   
-[![20140126-232147.jpg](http://pensarpoliticamente.files.wordpress.com/2014/01/20140126-232147.jpg)](http://pensarpoliticamente.files.wordpress.com/2014/01/20140126-232147.jpg)
+[![20140126-232147.jpg](/midia/pensarpoliticamente/2014/01/20140126-232147.webp)](/midia/pensarpoliticamente/2014/01/20140126-232147.webp)

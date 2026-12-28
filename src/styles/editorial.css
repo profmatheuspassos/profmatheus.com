@@ -29,6 +29,7 @@
     padding-top: .75rem;
   }
   .prose img { max-width: 100%; height: auto; }
+  .prose figure img { display: block; }
   .prose table { width: 100%; border-collapse: collapse; font-size: var(--text-pequeno); }
   .prose :is(th, td) {
     vertical-align: top;

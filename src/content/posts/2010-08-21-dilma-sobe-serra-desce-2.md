@@ -36,6 +36,6 @@ A pesquisa anterior do Datafolha foi divulgada no dia 13 deste mês, com entrevi
 
 **Segundo turno** Segundo a pesquisa divulgada neste sábado, num eventual segundo turno entre Dilma e Serra, a petista teria 53% e o tucano, 39%. Na pesquisa anterior, Dilma tinha 49% das intenções de voto, e Serra, 41%.
 
-<figure><a href="http://pensarpoliticamente.files.wordpress.com/2010/08/imagem_pesquisa.jpg"><img src="http://pensarpoliticamente.files.wordpress.com/2010/08/imagem_pesquisa.jpg?w=300" alt="Datafolha 2010-08-21"></a><figcaption>Datafolha 2010-08-21</figcaption></figure>
+<figure><a href="/midia/pensarpoliticamente/2010/08/imagem_pesquisa.webp"><img src="/midia/pensarpoliticamente/2010/08/imagem_pesquisa.webp" alt="Datafolha 2010-08-21"></a><figcaption>Datafolha 2010-08-21</figcaption></figure>
 
 _(Original [aqui](http://g1.globo.com/especiais/eleicoes-2010/noticia/2010/08/dilma-tem-47-das-intencoes-de-voto-e-serra-30-diz-datafolha.html).)_

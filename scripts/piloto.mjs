@@ -3,7 +3,7 @@ import domino from '@mixmark-io/domino';
 import { SITE_URL } from '../src/lib/site.mjs';
 
 export const excluded = new Set([177216, 178788, 181436, 182082, 178487, 177462, 182131, 182795,
-  140208, 146122, 3182, 163677, 177178]);
+  140208, 146122, 3182, 163677, 177178, 2710]);
 const pilotIds = [8, 177261, 183315, 1651, 1661, 2212, 2644, 2942, 163698, 3407, 3424, 177581, 177639, 180665];
 const inventory = readFileSync(new URL('../docs/inventario-wordpress.md', import.meta.url), 'utf8');
 export const catalog = new Map();
@@ -19,7 +19,7 @@ for (const line of inventory.split('\n')) {
 }
 export const archive = new Map([...catalog].filter(([id]) => !excluded.has(id)));
 export const pilot = new Map([...archive].filter(([id]) => pilotIds.includes(id)));
-if (catalog.size !== 810 || archive.size !== 797 || pilot.size !== pilotIds.length) {
+if (catalog.size !== 810 || archive.size !== 796 || pilot.size !== pilotIds.length) {
   throw new Error('Inventário incompleto.');
 }
 

@@ -39,4 +39,4 @@ O livro corresponde ao meu trabalho de conclusão de curso de graduação em Ci�
 -   Baixar o livro em formato [Mobi](http://www.4shared.com/file/wrndt_OYba/reforma-estado-democracia.html) (para o **Kindle** e aplicativos Kindle em smartphones e computadores)
 -   Baixar o livro em formato [PDF](http://www.4shared.com/office/MonGrpaYba/reforma-estado-democracia.html) (link alternativo [aqui](http://goo.gl/4Y8LKF))
 
-<figure><a href="http://pensarpoliticamente.files.wordpress.com/2014/02/foto.png"><img src="http://pensarpoliticamente.files.wordpress.com/2014/02/foto.png" alt="Nº 1 em downloads na iBooks Store na categoria &quot;Política e atualidades&quot;"></a><figcaption>Nº 1 em downloads na iBooks Store na categoria "Política e atualidades"</figcaption></figure>
+<figure><a href="/midia/pensarpoliticamente/2014/02/foto.webp"><img src="/midia/pensarpoliticamente/2014/02/foto.webp" alt="Nº 1 em downloads na iBooks Store na categoria &quot;Política e atualidades&quot;"></a><figcaption>Nº 1 em downloads na iBooks Store na categoria "Política e atualidades"</figcaption></figure>

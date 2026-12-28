@@ -33,7 +33,7 @@ tags:
 
 Você, leitor, talvez tenha se surpreendido com o título desta postagem. Deve estar se perguntando: afinal, qual a relação entre o pensador inglês Thomas Hobbes e tatuagens?
 
-![Thomas Hobbes e tatuagens](http://profmatheus.com/wp-content/uploads/2017/06/Thomas_Hobbes_portrait-150x150.jpg) Para aqueles que não sabem, Hobbes é um autor do século XVII que fala sobre a formação do Estado. De maneira resumida, a teoria de Hobbes indica a existência de um suposto _estado de natureza_. Este estado corresponde ao momento em que as pessoas vivem completamente livres em comunidade. No estado de natureza não há a existência de um poder superior para administrar o território.
+![Thomas Hobbes e tatuagens](/midia/profmatheus/2017/06/Thomas_Hobbes_portrait.webp) Para aqueles que não sabem, Hobbes é um autor do século XVII que fala sobre a formação do Estado. De maneira resumida, a teoria de Hobbes indica a existência de um suposto _estado de natureza_. Este estado corresponde ao momento em que as pessoas vivem completamente livres em comunidade. No estado de natureza não há a existência de um poder superior para administrar o território.
 
 A consequência lógica para Hobbes é que nesta situação os homens entrariam em _guerra de todos contra todos_. O raciocínio é que em uma situação de “cada um por si”, é absolutamente necessário defender aquilo que é meu. E o que é meu só o é enquanto eu conseguir manter. Isto porque se outro ser humano — mais forte, mais inteligente, mais esperto, ou agindo em grupo — tomar o que me pertence eu nada posso fazer. E é assim porque, como dito antes, não existe a instituição _Estado_.
 

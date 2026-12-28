@@ -35,7 +35,7 @@ tags:
 
 ***
 
-![Curso básico de Ciência Política](http://profmatheus.com/wp-content/uploads/2017/05/capa-livro-quadrado-hotmart-ok-150x150.jpg) Olá pessoal! Passo hoje rapidamente por aqui apenas para indicar para vocês o meu livro _Curso básico de Ciência Política_. Vocês talvez até já tenham me visto falar sobre o livro em outras postagens, mas hoje decidi falar de maneira mais específica.
+![Curso básico de Ciência Política](/midia/profmatheus/2017/05/capa-livro-quadrado-hotmart-ok.webp) Olá pessoal! Passo hoje rapidamente por aqui apenas para indicar para vocês o meu livro _Curso básico de Ciência Política_. Vocês talvez até já tenham me visto falar sobre o livro em outras postagens, mas hoje decidi falar de maneira mais específica.
 
 O livro é voltado para aqueles que estão iniciando seus estudos na área da Ciência Política. Você pode também utilizar o livro para acompanhar minhas [aulas gratuitas de Ciência Política no YouTube](https://goo.gl/N3uh5c).
 

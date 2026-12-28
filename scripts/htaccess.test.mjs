@@ -53,7 +53,12 @@ test('HSTS de um ano só em HTTPS, proteção de arquivos, MIME e revalidação'
     assert.equal(policy(file), 'no-cache');
   }
   assert.equal(policy('bundle.js'), 'public, max-age=604800');
-  assert.equal(policy('arquivo.pdf'), 'public, max-age=86400');
+  for (const file of ['arquivo.pdf', 'imagem.webp', 'animado.gif', 'modelo.docx', 'aula.pptx']) {
+    assert.equal(policy(file), 'public, max-age=86400');
+  }
+  assert.ok(rules.includes('AddType image/webp .webp'));
+  assert.ok(rules.includes('AddType application/vnd.openxmlformats-officedocument.wordprocessingml.document .docx'));
+  assert.ok(rules.includes('AddType application/vnd.openxmlformats-officedocument.presentationml.presentation .pptx'));
 });
 
 test('CSP calcula hashes distintos, deduplica e detecta alteração do HTML', async t => {

@@ -27,7 +27,7 @@ tags:
   - "votos"
 ---
 
-<figure><a href="https://pensarpoliticamente.files.wordpress.com/2012/08/anular.jpg"><img src="https://pensarpoliticamente.files.wordpress.com/2012/08/anular.jpg?w=300" alt="Anular o voto cancela a eleição?"></a><figcaption>Anular o voto cancela a eleição?</figcaption></figure>
+<figure><a href="/midia/pensarpoliticamente/2012/08/anular.webp"><img src="/midia/pensarpoliticamente/2012/08/anular.webp" alt="Anular o voto cancela a eleição?"></a><figcaption>Anular o voto cancela a eleição?</figcaption></figure>
 
 _"... Vamos nos revoltar! Se houver metade mais um de votos nulos, a eleição é cancelada e é obrigatória a realização de novas eleições com outros candidatos! Esta é a nossa oportunidade de acabar com os corruptos!"_ Será?
 
