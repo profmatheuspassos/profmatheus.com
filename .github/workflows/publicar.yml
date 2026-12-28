@@ -1,6 +1,10 @@
 name: Publicar
-# A ativação automática depende da virada aprovada na Sessão 8.
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - 'README.md'
   workflow_dispatch:
 
 permissions:

@@ -1,5 +1,17 @@
 # Histórico do profmatheus.com
 
+## 2026-12-28 · Sessão 8 · Publicação na Hostinger e validação em produção
+
+A publicação partiu de `origin/main` em `8efc81414ee0b01d15c4dfe84cb2d52142213452` (merge da Sessão 7), com o workflow de validação externa integrado em `db2ff051986fcf30646e4b56f4cf8358b5453071` (`feat/sessao-8-workflow-conferir-servidor`) e fechamento na branch `feat/sessao-8-fechamento-publicacao`. Não foram alterados código do site, conteúdo editorial, `.htaccess`, `package.json` ou `package-lock.json`.
+
+**Pré-voo e publicação controlada na Hostinger.** Em `2026-12-28`, antes da virada, a CDN da Hostinger foi desativada, um backup manual completo do WordPress (arquivos + banco de dados) foi gerado às `15:18` e o diretório público de destino foi limpo integralmente. O disparo manual de `.github/workflows/publicar.yml` produziu a branch `publicacao` no commit `2b23285` (`Publica main@8efc814`). A implantação na Hostinger foi vinculada à branch `publicacao` com **Implantação automática** ativa e cache do servidor limpo.
+
+**Validação automatizada em produção (`26/26` `[OK]`).** Como o ambiente em nuvem bloqueia resolução DNS externa (`EAI_AGAIN`), a bateria `npm run check:server` foi executada a partir de um runner externo real (`ubuntu-24.04`) via `.github/workflows/conferir-servidor.yml` (`db2ff05`) contra `https://profmatheus.com`, `http://profmatheus.com` e `https://www.profmatheus.com`, retornando **26/26 verificações aprovadas**: `200 OK` com cabeçalhos de segurança (`HSTS`, `CSP`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `COOP`, `CORP`), `301` em salto único (rotas legadas, `http://` e `www.`), `410 Gone`, `404` natural e bloqueio de `.htaccess`/`.git/config`, além de MIME e `Cache-Control` em `rss.xml`, `sitemap.xml`, `robots.txt`, `pagefind-entry.json`, `.pdf`, `.docx` e `.pptx`.
+
+**Validação visual e funcional em navegador real (Safari/iPad).** Conferidas e aprovadas em produção: página inicial (`/`), Aviso de Privacidade (`/aviso-de-privacidade-geral/`), busca local em `/buscar/` (Pagefind sob CSP) e abertura dos dois PDFs sanitizados pendentes (`termos-condicoes-CMC-V-1.pdf` e `reforma-estado-democracia.pdf`).
+
+**Ativação da publicação automática (`S8-1B`).** Atualizado `.github/workflows/publicar.yml` para disparar em `push` na `main` com `paths-ignore: ['docs/**', 'README.md']`, preservando `workflow_dispatch`, todos os SHAs pinados de 40 hex, `refs/heads/main`, `permissions: { contents: write }` isolado no job `publicar` e `concurrency`. O contrato foi travado em `scripts/workflows.test.mjs`, e `docs/homologacao.md` passou a registrar a virada concluída, permanecendo como roteiro de referência e reversão. Resta apenas a **Sessão 9 — Encerramento e limpeza de `wp-export-tmp`** mediante aceite de Matheus.
+
 ## 2026-12-28 · Sessão 7 · Segurança, privacidade e homologação
 
 A branch `feat/sessao-7-seguranca-privacidade-homologacao` partiu de `origin/main` em `70bf430415bc6065368de8af3bf0c227aa7137e5` (merge da Sessão 6). Não foram adicionadas dependências npm (`dependencies`/`devDependencies` e `package-lock.json` intocados; acrescentado apenas o script `"check:server"` em `package.json`).
