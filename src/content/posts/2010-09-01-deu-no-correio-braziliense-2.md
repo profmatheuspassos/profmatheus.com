@@ -17,7 +17,6 @@ tags:
   - "congresso-nacional"
   - "eleitorado"
   - "estados-unidos"
-  - "eua"
   - "judiciario"
   - "legislacao"
   - "palacio-do-planalto"

@@ -23,7 +23,6 @@ tags:
   - "sarney"
   - "senado-federal"
   - "tribunal-superior-eleitoral"
-  - "tse"
 ---
 
 **Senado quer eleitor mais perto do Legislativo e faz campanha por voto consciente**

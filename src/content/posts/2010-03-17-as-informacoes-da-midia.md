@@ -12,7 +12,6 @@ tags:
   - "cldf"
   - "constituicao"
   - "df"
-  - "dilma"
   - "dilma-rousseff"
   - "distrito-federal"
   - "eleicoes"
@@ -20,7 +19,6 @@ tags:
   - "manipulacao"
   - "midia"
   - "pesquisas-eleitorais"
-  - "serra"
 ---
 
 É incrível a capacidade que a mídia, de forma geral, tem de manipular a informação e apresentá-la ao povo "do jeitinho que ela quer". Para tanto, vejam a imagem abaixo:

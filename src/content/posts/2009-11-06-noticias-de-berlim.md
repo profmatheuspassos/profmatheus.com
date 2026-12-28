@@ -14,7 +14,6 @@ tags:
   - "berlim"
   - "comunismo"
   - "estados-unidos"
-  - "eua"
   - "europa"
   - "george-bush"
   - "helmut-kohl"

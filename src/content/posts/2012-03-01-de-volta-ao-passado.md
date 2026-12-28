@@ -12,7 +12,6 @@ tags:
   - "jose-serra"
   - "psdb"
   - "sao-paulo"
-  - "serra"
 ---
 
 _Depois de um longo percurso, do qual parecia que sairia mudado, o PSDB de São Paulo acabou no mesmo lugar. Com o anúncio de que José Serra vai disputar a eleição de prefeito da capital este ano, o partido voltou à estaca zero._

@@ -10,7 +10,6 @@ categories:
   - "politica"
 tags:
   - "o-estado-de-s-paulo"
-  - "o-estado-de-sao-paulo"
   - "pesquisas-eleitorais"
   - "psdb"
   - "pt"

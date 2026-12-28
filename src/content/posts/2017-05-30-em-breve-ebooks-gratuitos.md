@@ -24,10 +24,8 @@ categories:
   - "teoria-politica"
 tags:
   - "ebook"
-  - "ebooks"
-  - "livro"
-  - "livro-digital"
   - "livros"
+  - "livro-digital"
   - "sistema-eleitoral"
   - "sistema-majoritario"
   - "sistema-proporcional"

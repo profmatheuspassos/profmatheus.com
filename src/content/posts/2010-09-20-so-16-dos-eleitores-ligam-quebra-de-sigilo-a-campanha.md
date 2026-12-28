@@ -9,7 +9,6 @@ categories:
   - "politica"
 tags:
   - "campanha-eleitoral"
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"
@@ -18,7 +17,6 @@ tags:
   - "escandalo"
   - "ibope"
   - "jose-serra"
-  - "marina"
   - "marina-silva"
   - "midia"
   - "pesquisas-eleitorais"
@@ -26,7 +24,6 @@ tags:
   - "pt"
   - "pv"
   - "receita-federal"
-  - "serra"
 ---
 
 Apenas 16% dos eleitores atribuem a pessoas ligadas à campanha de Dilma Rousseff (PT) a quebra dos sigilos fiscais de parentes e tucanos amigos de Jose Serra (PSDB). E, mesmo entre esses, 1 em cada 3 continua declarando voto na petista.

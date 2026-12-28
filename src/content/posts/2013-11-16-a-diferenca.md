@@ -15,7 +15,6 @@ tags:
   - "eleicoes-2014"
   - "imoralidade"
   - "midia"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

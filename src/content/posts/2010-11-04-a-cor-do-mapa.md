@@ -8,7 +8,6 @@ categories:
   - "democracia"
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"

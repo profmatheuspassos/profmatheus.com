@@ -39,11 +39,13 @@ async function renderer(t, comAviso = false) {
   };
 }
 
-test('rodapé omite a linha quando o aviso está vazio', async t => {
+test('rodapé exibe duas colunas de links e omite a linha quando o aviso está vazio', async t => {
   assert.equal(ARCHIVE_NOTICE, '');
   const render = await renderer(t);
   const doc = await render('components/site/Rodape');
   assert.equal(doc.querySelectorAll('footer').length, 1);
+  assert.equal(doc.querySelectorAll('footer .rodape-coluna').length, 2);
+  assert.equal(doc.querySelectorAll('footer nav a').length, 9);
   assert.equal(doc.querySelectorAll('footer p').length, 0);
 });
 
@@ -60,37 +62,59 @@ test('rodapé exibe o aviso uma única vez como texto', async t => {
 const data = { title: 'Título integral & acentuação', pubDate: '2012-02-29', draft: false };
 
 for (const [layout, tag, path, extra] of [
-  ['PostLayout', 'article', '/2012/02/29/item/', { slug: 'item', updatedAt: '2021-01-01' }],
-  ['PageLayout', 'section', '/pai/filha/', { path: '/pai/filha/' }],
+  ['PostLayout', 'article', '/2012/02/29/item/', {
+    slug: 'item', updatedAt: '2021-01-01', categories: ['direito-constitucional-2'], tags: ['gdpr'],
+  }],
+  ['PageLayout', 'section', '/sobre-o-autor/livros/', { path: '/sobre-o-autor/livros/' }],
 ]) {
-  test(layout + ' preserva título, canonical, datas e conteúdo', async t => {
+  test(layout + ' preserva título, canonical, datas, breadcrumb e conteúdo', async t => {
     const render = await renderer(t);
+    const props = layout === 'PostLayout' ? {
+      data: { ...data, ...extra },
+      prev: { id: 'ant', data: { title: 'Post mais antigo', pubDate: '2012-01-01', slug: 'antigo', draft: false } },
+      next: { id: 'prox', data: { title: 'Post mais recente', pubDate: '2012-03-01', slug: 'recente', draft: false } },
+    } : { data: { ...data, ...extra } };
     const doc = await render('layouts/' + layout, {
-      props: { data: { ...data, ...extra } }, slots: { default: 'Texto do slot' },
+      props, slots: { default: 'Texto do slot' },
     }, path);
     const root = doc.querySelector('main > ' + tag + '[data-pagefind-body]');
     assert.equal(doc.querySelectorAll('h1').length, 1);
     assert.equal(root.querySelector('h1[data-pagefind-meta=title]').textContent, data.title);
     assert.equal(root.querySelector('.prose').textContent, 'Texto do slot');
     assert.equal(doc.querySelector('link[rel=canonical]').getAttribute('href'), siteUrl(path));
-    const dates = root.querySelectorAll('time');
+    const dates = root.querySelectorAll('.data time');
     assert.equal(dates[0].getAttribute('datetime'), data.pubDate);
     assert.equal(dates[0].textContent, '29 de fevereiro de 2012');
     assert.equal(dates.length, extra.updatedAt ? 2 : 1);
     if (extra.updatedAt) assert.equal(dates[1].getAttribute('datetime'), extra.updatedAt);
     assert.equal(doc.querySelectorAll('meta[name=description]').length, 0);
+    assert.ok(root.querySelector('nav.trilha'));
+    if (layout === 'PostLayout') {
+      assert.equal(root.querySelector('.post-categorias a').textContent, 'Direito constitucional');
+      assert.equal(root.querySelector('.post-tags a').textContent, 'GDPR');
+      assert.equal(root.querySelector('a[rel=prev]').getAttribute('href'), '/2012/01/01/antigo/');
+      assert.equal(root.querySelector('a[rel=next]').getAttribute('href'), '/2012/03/01/recente/');
+    } else {
+      assert.ok(root.querySelector('nav.nav-autor'));
+      assert.equal(root.querySelector('nav.nav-autor a[aria-current=page]').getAttribute('href'), path);
+    }
   });
 }
 
-test('cabeçalho marca a página atual e oferece apenas os três destinos disponíveis', async t => {
+test('cabeçalho tem marca clicável, 6 links no desktop e menu móvel sem JS via details', async t => {
   const render = await renderer(t);
   const doc = await render('components/site/Cabecalho', {}, '/buscar/');
-  const links = [...doc.querySelectorAll('nav a')];
-  assert.deepEqual(links.map(a => [a.textContent, a.getAttribute('href')]), [
-    ['Início', '/'], ['Blog', '/blog/'], ['Buscar', '/buscar/'],
-  ]);
-  assert.equal(doc.querySelectorAll('[aria-current=page]').length, 1);
-  assert.equal(doc.querySelector('[aria-current=page]'), links[2]);
+  assert.equal(doc.querySelector('header a.marca').getAttribute('href'), '/');
+  const expected = [
+    ['Início', '/'], ['Blog', '/blog/'], ['Categorias', '/categorias/'],
+    ['Sobre o autor', '/sobre-o-autor/'], ['Sobre o site', '/sobre-o-site/'], ['Buscar', '/buscar/'],
+  ];
+  const desktopLinks = [...doc.querySelectorAll('nav.nav-desktop a')];
+  const mobileLinks = [...doc.querySelectorAll('details.menu nav a')];
+  assert.deepEqual(desktopLinks.map(a => [a.textContent, a.getAttribute('href')]), expected);
+  assert.deepEqual(mobileLinks.map(a => [a.textContent, a.getAttribute('href')]), expected);
+  assert.equal(doc.querySelectorAll('nav.nav-desktop [aria-current=page]').length, 1);
+  assert.equal(doc.querySelector('nav.nav-desktop [aria-current=page]'), desktopLinks[5]);
   assert.ok(doc.querySelector('button[hidden][aria-pressed=false]'));
 });
 

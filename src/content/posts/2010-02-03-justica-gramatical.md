@@ -15,7 +15,6 @@ tags:
   - "operacao-castelo-de-areia"
   - "operadores-do-direito"
   - "policia-federal"
-  - "stj"
   - "superior-tribunal-de-justica"
   - "terrorismo"
 ---

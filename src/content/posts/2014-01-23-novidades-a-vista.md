@@ -16,7 +16,6 @@ categories:
   - "teoria-politica"
 tags:
   - "direitos-politicos"
-  - "partido-politico"
   - "partidos-politicos"
   - "representacao"
   - "sistema-eleitoral"

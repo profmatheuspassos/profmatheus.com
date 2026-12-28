@@ -9,9 +9,10 @@ interface Props {
   title: string;
   description?: string;
   canonical?: boolean;
+  noindex?: boolean;
 }
 
-const { title, description, canonical = true } = Astro.props;
+const { title, description, canonical = true, noindex = false } = Astro.props;
 ---
 <!doctype html>
 <html lang={LANGUAGE}>
@@ -26,8 +27,9 @@ const { title, description, canonical = true } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} | {SITE_NAME}</title>
     {description && <meta name="description" content={description} />}
-    {canonical ? <link rel="canonical" href={siteUrl(Astro.url.pathname)} /> :
-      <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={siteUrl(Astro.url.pathname)} />}
+    {!canonical ? <meta name="robots" content="noindex" /> :
+      noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />
   </head>
   <body>

@@ -7,7 +7,6 @@ categories:
   - "politica"
 tags:
   - "campanha-eleitoral"
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"

@@ -14,7 +14,6 @@ categories:
   - "representacao-politica"
 tags:
   - "ficha-limpa"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

@@ -8,15 +8,12 @@ categories:
   - "historia"
   - "politica"
 tags:
-  - "aecio"
   - "aecio-neves"
-  - "dilma"
   - "dilma-rousseff"
   - "jose-serra"
   - "lula"
   - "presidencia"
   - "senado-federal"
-  - "serra"
 ---
 
 _Em visão bem-humorada da sucessão presidencial, colunista fala, entre outras coisas, de solidariedade mineira, do sonho de Aécio em presidir o Senado e do pouco talento de Dilma como piadista_

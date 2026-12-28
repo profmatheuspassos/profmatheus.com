@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/site/Breadcrumb.astro';
+import { collectCategories } from '../lib/taxonomias.mjs';
+
+const categories = collectCategories(await getCollection('posts'));
+const breadcrumb = [
+  { label: 'Início', href: '/' },
+  { label: 'Categorias' },
+];
+---
+<BaseLayout title="Categorias" description="Índice de categorias do acervo de profmatheus.com.">
+  <section class="margem interna">
+    <Breadcrumb items={breadcrumb} />
+    <h1>Categorias</h1>
+    <p class="resumo-listagem">{categories.length} categorias ativas no acervo.</p>
+    <ul class="grade-taxonomia">
+      {categories.map(({ label, href, count }) => (
+        <li class="item-taxonomia">
+          <a href={href}>
+            <span>{label}</span>
+            <span class="contagem">{count}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

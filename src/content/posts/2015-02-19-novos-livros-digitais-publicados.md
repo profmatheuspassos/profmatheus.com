@@ -30,7 +30,6 @@ tags:
   - "ipod"
   - "ipod-touch"
   - "jurisprudencia"
-  - "livro"
   - "livros"
   - "patrimonio-cultural"
   - "reforma-do-estado"

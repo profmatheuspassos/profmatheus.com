@@ -10,7 +10,6 @@ categories:
   - "politica"
 tags:
   - "banco-central"
-  - "dilma"
   - "dilma-rousseff"
   - "direita"
   - "eleicao-presidencial"
@@ -19,10 +18,8 @@ tags:
   - "esquerda"
   - "folha"
   - "folha-de-s-paulo"
-  - "folha-de-sao-paulo"
   - "jose-serra"
   - "lula"
-  - "marina"
   - "marina-silva"
   - "marketing-eleitoral"
   - "meio-ambiente"
@@ -30,7 +27,6 @@ tags:
   - "petistas"
   - "psdb"
   - "pt"
-  - "serra"
   - "tucanos"
 ---
 

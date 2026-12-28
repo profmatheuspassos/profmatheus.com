@@ -24,9 +24,8 @@ tags:
   - "direito-civil"
   - "direito-constitucional"
   - "direito-eleitoral"
-  - "livro"
-  - "livro-digital"
   - "livros"
+  - "livro-digital"
 ---
 
 _O mundo está em constante alteração. Se até meados do século XX as transformações tecnológicas demoravam a chegar ao dia a dia do cidadão, a partir de então o processo de transferência de tecnologia rumo ao cidadão acelerou-se cada vez mais._

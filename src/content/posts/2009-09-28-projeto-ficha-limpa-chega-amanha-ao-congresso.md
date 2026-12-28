@@ -15,7 +15,7 @@ tags:
   - "eleicoes"
   - "justica"
   - "representacao"
-  - "stf"
+  - "supremo-tribunal-federal"
 ---
 
 _Thomaz Pires_

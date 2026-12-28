@@ -10,7 +10,6 @@ categories:
 tags:
   - "aprendendo-a-votar"
   - "ipad"
-  - "livro"
   - "livros"
 ---
 

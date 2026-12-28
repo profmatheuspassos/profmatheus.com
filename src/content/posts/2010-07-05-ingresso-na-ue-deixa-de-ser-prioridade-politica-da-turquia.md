@@ -14,7 +14,6 @@ tags:
   - "europa"
   - "franca"
   - "turquia"
-  - "ue"
   - "uniao-europeia"
 ---
 

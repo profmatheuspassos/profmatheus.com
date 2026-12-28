@@ -11,7 +11,6 @@ tags:
   - "barack-obama"
   - "estados-unidos"
   - "etica"
-  - "eua"
   - "federacao"
   - "liberalismo"
   - "moral"

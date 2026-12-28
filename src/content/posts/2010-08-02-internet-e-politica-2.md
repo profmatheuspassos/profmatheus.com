@@ -21,10 +21,8 @@ tags:
   - "propaganda-eleitoral"
   - "psdb"
   - "pt"
-  - "serra"
   - "terrorismo-eleitoral"
   - "tribunal-superior-eleitoral"
-  - "tse"
 ---
 
 Diz o [site do G1](http://g1.globo.com/especiais/eleicoes-2010/noticia/2010/08/tse-mantem-direito-de-resposta-do-pt-em-site-ligado-ao-psdb.html):

@@ -20,7 +20,6 @@ tags:
   - "comissao-da-verdade"
   - "ditadura-militar"
   - "estados-unidos"
-  - "eua"
   - "national-security-archive"
   - "peter-kornbluh"
   - "regime-militar"

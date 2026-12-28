@@ -12,10 +12,8 @@ tags:
   - "ficha-limpa"
   - "joaquim-roriz"
   - "roriz"
-  - "stf"
   - "supremo-tribunal-federal"
   - "tribunal-superior-eleitoral"
-  - "tse"
 ---
 
 _Joaquim Roriz, no DF, e Francisco das Chagas Rodrigues, no Ceará, entram com recurso no STF para tentar concorrer às eleições deste ano_

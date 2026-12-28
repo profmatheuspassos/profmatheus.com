@@ -12,7 +12,7 @@ categories:
   - "teoria-politica"
 tags:
   - "assembleia-popular"
-  - "cidadaos"
+  - "cidadao"
   - "democracia"
   - "eleitos"
   - "grecia"

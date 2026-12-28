@@ -15,7 +15,7 @@ categories:
   - "teoria-juridica"
   - "teoria-politica"
 tags:
-  - "cidadaos"
+  - "cidadao"
   - "clientelismo"
   - "dever-fundamental"
   - "participacao"

@@ -12,11 +12,9 @@ tags:
   - "bolsa-familia"
   - "ciro-gomes"
   - "datafolha"
-  - "dilma"
   - "dilma-rousseff"
   - "folha"
   - "folha-de-s-paulo"
-  - "folha-de-sao-paulo"
   - "jose-serra"
   - "lula"
   - "marina-silva"
@@ -24,7 +22,6 @@ tags:
   - "psdb"
   - "pt"
   - "pv"
-  - "serra"
 ---
 
 Informa o Globo:

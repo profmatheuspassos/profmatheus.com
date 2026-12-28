@@ -9,13 +9,11 @@ categories:
 tags:
   - "congresso-nacional"
   - "debate"
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"
   - "eleicoes-2010"
   - "fernando-henrique-cardoso"
-  - "fhc"
   - "lula"
 ---
 

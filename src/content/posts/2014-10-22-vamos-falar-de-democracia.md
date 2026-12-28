@@ -13,7 +13,6 @@ categories:
   - "participacao-politica"
   - "politica"
 tags:
-  - "aecio"
   - "aecio-neves"
   - "brasil"
   - "campanha-eleitoral"
@@ -21,7 +20,6 @@ tags:
   - "cidadao"
   - "constituicao"
   - "desigualdades-sociais"
-  - "dilma"
   - "dilma-rousseff"
   - "direito-constitucional"
   - "direito-eleitoral"

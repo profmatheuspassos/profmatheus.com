@@ -18,7 +18,6 @@ tags:
   - "direitos-fundamentais"
   - "direitos-politicos"
   - "estado-democratico-de-direito"
-  - "livro"
   - "livros"
   - "partidos-politicos"
   - "representacao"

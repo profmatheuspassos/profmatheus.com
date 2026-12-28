@@ -7,7 +7,6 @@ categories:
   - "corrupcao"
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "economist"
   - "redemocratizacao"

@@ -26,7 +26,6 @@ tags:
   - "republica-tcheca"
   - "roma"
   - "tratado-de-lisboa"
-  - "ue"
   - "uniao-europeia"
 ---
 

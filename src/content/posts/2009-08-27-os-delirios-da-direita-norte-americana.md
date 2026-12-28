@@ -15,7 +15,7 @@ tags:
   - "desigualdades-sociais"
   - "economia"
   - "eleicoes"
-  - "eua"
+  - "estados-unidos"
   - "jogo-politico"
   - "partidos-politicos"
   - "presidencialismo"

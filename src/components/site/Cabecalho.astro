@@ -1,23 +1,46 @@
 ---
-import { NAVIGATION, SITE_NAME } from '../../lib/site.mjs';
+import { isActiveNav, NAVIGATION, SITE_NAME } from '../../lib/site.mjs';
 import AlternadorTema from './AlternadorTema.astro';
+
+const pathname = Astro.url.pathname;
 ---
 <header class="cabecalho">
   <div class="margem estrutura">
-    <span class="marca">
+    <a class="marca" href="/">
       <svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
         <path d="M16 10Q11 5 2 6V24Q11 23 16 28Q21 23 30 24V6Q21 5 16 10V28"/>
         <path d="M22 3V16L25 13L28 16V3Z" fill="var(--destaque)" stroke="none"/>
       </svg>
-      {SITE_NAME}
-    </span>
-    <nav aria-label="Principal">
+      <span>{SITE_NAME}</span>
+    </a>
+    <nav class="nav-desktop" aria-label="Principal">
       <ul>
         {NAVIGATION.map(({ href, label }) => (
-          <li><a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a></li>
+          <li>
+            <a href={href} aria-current={isActiveNav(href, pathname) ? 'page' : undefined}>{label}</a>
+          </li>
         ))}
       </ul>
     </nav>
-    <AlternadorTema />
+    <div class="acoes-cabecalho">
+      <details class="menu">
+        <summary>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <path d="M2 4.5h12M2 8h12M2 11.5h12" />
+          </svg>
+          <span>Menu</span>
+        </summary>
+        <nav aria-label="Menu móvel">
+          <ul>
+            {NAVIGATION.map(({ href, label }) => (
+              <li>
+                <a href={href} aria-current={isActiveNav(href, pathname) ? 'page' : undefined}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </details>
+      <AlternadorTema />
+    </div>
   </div>
 </header>

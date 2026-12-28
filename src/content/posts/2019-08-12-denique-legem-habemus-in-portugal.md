@@ -7,13 +7,11 @@ categories:
   - "protecao-de-dados"
 tags:
   - "data-protection"
-  - "data-protection-officer"
   - "dpo"
   - "gdpr"
   - "lgpd"
   - "portugal"
   - "protecao-de-dados"
-  - "rgpd"
 ---
 
 Sempre que um novo Papa é escolhido utiliza-se a expressão latina _Habemus Papam_ quando o processo se concretiza. Este, por sua vez, muitas vezes é demorado e penoso, especialmente quando há indefinição de quem poderá vir a ser o novo líder da Igreja Católica no mundo. E, por analogia, foi assim o processo de criação da [nova Lei de Proteção de Dados em Portugal](https://dre.pt/application/conteudo/123815982): demorado e penoso. Daí se justificar o uso da expressão _denique legem habemus in Portugal_ – finalmente temos uma lei de proteção de dados em Portugal.

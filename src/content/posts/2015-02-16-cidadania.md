@@ -18,7 +18,7 @@ tags:
   - "educacao"
   - "familia"
   - "legislativo"
-  - "mudanca"
+  - "mudancas"
   - "poder-legislativo"
   - "portugal"
   - "responsabilidade"

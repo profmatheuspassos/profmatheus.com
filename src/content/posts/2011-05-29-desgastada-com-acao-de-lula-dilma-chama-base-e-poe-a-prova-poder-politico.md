@@ -7,10 +7,8 @@ categories:
   - "partidos-politicos"
   - "politica"
 tags:
-  - "aecio"
   - "aecio-neves"
   - "antonio-palocci"
-  - "dilma"
   - "dilma-rousseff"
   - "lula"
   - "palocci"

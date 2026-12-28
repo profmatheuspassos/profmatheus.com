@@ -10,20 +10,17 @@ categories:
   - "representacao-politica"
 tags:
   - "datafolha"
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"
   - "eleicoes-2010"
   - "folha-de-s-paulo"
   - "jose-serra"
-  - "marina"
   - "marina-silva"
   - "pesquisas-eleitorais"
   - "psdb"
   - "pt"
   - "pv"
-  - "serra"
 ---
 
 **Veja intenções de voto à Presidência por sexo e região, segundo Datafolha** _Na média nacional, Dilma tem 49%, contra 28% de Serra e 13% de Marina. Foram realizadas 12.294 entrevistas em 444 municípios nos dias 20 e 21._

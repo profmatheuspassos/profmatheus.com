@@ -7,18 +7,15 @@ categories:
   - "democracia"
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"
   - "eleicoes-2010"
   - "jose-serra"
-  - "marina"
   - "marina-silva"
   - "psdb"
   - "pt"
   - "pv"
-  - "serra"
 ---
 
 Terceira colocada na eleição presidencial, Marina Silva admitiu nesta quarta-feira a possibilidade de tomar um caminho diferente do PV no segundo turno da disputa. Em entrevista à Rádio Jovem Pan, a verde voltou a repetir as críticas a Dilma Rousseff (PT) e a José Serra (PSDB) feitas durante a campanha.

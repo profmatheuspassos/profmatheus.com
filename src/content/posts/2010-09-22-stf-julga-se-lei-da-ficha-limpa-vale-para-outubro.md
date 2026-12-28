@@ -21,12 +21,10 @@ tags:
   - "joaquim-roriz"
   - "lula"
   - "roriz"
-  - "stf"
   - "supremo-tribunal-federal"
   - "tre-df"
   - "tribunal-regional-eleitoral"
   - "tribunal-superior-eleitoral"
-  - "tse"
 ---
 
 Os ministros do Supremo Tribunal Federal (STF) decidem a partir das 14h de hoje (22) se a Lei da Ficha Limpa será aplicada ou não nas eleições do próximo dia 3 de outubro.

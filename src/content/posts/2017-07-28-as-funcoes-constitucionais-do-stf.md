@@ -15,7 +15,6 @@ tags:
   - "golpe-militar"
   - "golpe-militar-de-1964"
   - "republica"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

@@ -15,11 +15,9 @@ categories:
   - "midia"
   - "politica"
 tags:
-  - "aecio"
   - "aecio-neves"
   - "bolsa-familia"
   - "campanha-eleitoral"
-  - "dilma"
   - "dilma-rousseff"
   - "inflacao"
   - "propaganda-eleitoral"

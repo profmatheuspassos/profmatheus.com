@@ -6,7 +6,6 @@ slug: "pendencias-para-a-coligacao-vencedora"
 categories:
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"

@@ -25,12 +25,10 @@ tags:
   - "pv"
   - "roriz"
   - "senado-federal"
-  - "stf"
   - "supremo-tribunal-federal"
   - "tre-df"
   - "tribunal-regional-eleitoral"
   - "tribunal-superior-eleitoral"
-  - "tse"
 ---
 
 Diz o [site do G1](http://g1.globo.com/especiais/eleicoes-2010/noticia/2010/08/por-4-votos-2-tre-nega-registro-da-candidatura-de-roriz-no-df.html):

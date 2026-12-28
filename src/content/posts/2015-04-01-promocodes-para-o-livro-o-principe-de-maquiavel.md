@@ -10,7 +10,6 @@ categories:
   - "politica"
   - "teoria-politica"
 tags:
-  - "livro"
   - "livros"
   - "maquiavel"
   - "o-principe"

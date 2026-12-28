@@ -14,7 +14,6 @@ tags:
   - "camara-dos-deputados"
   - "codigo-eleitoral"
   - "estados-unidos"
-  - "eua"
   - "executivo"
   - "poder-executivo"
 ---

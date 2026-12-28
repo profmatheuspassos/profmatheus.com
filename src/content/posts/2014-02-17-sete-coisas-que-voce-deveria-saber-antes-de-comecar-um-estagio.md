@@ -10,7 +10,6 @@ tags:
   - "dicas-de-estudo"
   - "estagio"
   - "estudo"
-  - "estudos"
   - "habitos-de-estudo"
 ---
 

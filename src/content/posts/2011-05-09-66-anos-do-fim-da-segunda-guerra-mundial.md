@@ -13,7 +13,6 @@ tags:
   - "dia-da-vitoria"
   - "eixo"
   - "estados-unidos"
-  - "eua"
   - "exercito-vermelho"
   - "polonia"
   - "russia"

@@ -11,7 +11,6 @@ tags:
   - "casa-civil"
   - "congresso-nacional"
   - "dem"
-  - "dilma"
   - "dilma-rousseff"
   - "governo"
   - "lula"

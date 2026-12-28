@@ -11,7 +11,6 @@ tags:
   - "barack-obama"
   - "eleicoes"
   - "estados-unidos"
-  - "eua"
   - "newt-gingrich"
   - "rick-santorum"
   - "ron-paul"

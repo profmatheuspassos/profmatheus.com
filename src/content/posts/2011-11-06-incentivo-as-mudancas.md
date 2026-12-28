@@ -10,7 +10,7 @@ categories:
   - "participacao-politica"
   - "politica"
 tags:
-  - "mudanca"
+  - "mudancas"
   - "revolucao"
   - "v-de-vinganca"
 ---

@@ -8,11 +8,9 @@ categories:
 tags:
   - "apagao"
   - "blecaute"
-  - "dilma"
   - "dilma-rousseff"
   - "edison-lobao"
   - "fernando-henrique-cardoso"
-  - "fhc"
   - "jose-sarney"
   - "lula"
   - "sarney"

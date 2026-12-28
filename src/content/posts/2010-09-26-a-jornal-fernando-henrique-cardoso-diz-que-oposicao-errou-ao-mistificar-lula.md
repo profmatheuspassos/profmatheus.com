@@ -12,10 +12,8 @@ categories:
   - "midia"
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "fernando-henrique-cardoso"
-  - "fhc"
   - "lula"
 ---
 

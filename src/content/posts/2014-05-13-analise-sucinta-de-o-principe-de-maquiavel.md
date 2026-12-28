@@ -16,7 +16,6 @@ tags:
   - "maquiavel"
   - "o-principe"
   - "platao"
-  - "principe"
   - "renascentismo"
   - "renascimento"
   - "virtu"

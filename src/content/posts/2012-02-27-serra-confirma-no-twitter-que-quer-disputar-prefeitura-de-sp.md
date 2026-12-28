@@ -14,7 +14,6 @@ tags:
   - "kassab"
   - "psd"
   - "psdb"
-  - "serra"
 ---
 
 _O ex-governador José Serra afirmou nesta segunda-feira que quer ser o candidato do PSDB à Prefeitura de São Paulo. Em seu perfil no Twitter, ele disse que vai comunicar à direção do partido sua decisão. Foi a primeira vez que o tucano rompeu o silêncio e falou sobre sua decisão, o que até então vinha explicitando apenas por meio de interlocutores. O prefeito de São Paulo, Gilberto Kassab (PSD), já havia dito no sábado que Serra tinha desistido de concorrer novamente à presidência da República, em 2014._

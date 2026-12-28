@@ -11,7 +11,6 @@ tags:
   - "bomba-nuclear"
   - "casa-branca"
   - "estados-unidos"
-  - "eua"
   - "material-nuclear"
   - "obama"
   - "ucrania"

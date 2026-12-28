@@ -12,7 +12,6 @@ tags:
   - "economia"
   - "emergentes"
   - "estados-unidos"
-  - "eua"
   - "obama"
   - "russia"
 ---

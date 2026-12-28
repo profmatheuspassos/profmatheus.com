@@ -13,7 +13,6 @@ tags:
   - "folha-de-s-paulo"
   - "joaquim-roriz"
   - "roriz"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

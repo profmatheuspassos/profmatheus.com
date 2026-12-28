@@ -8,7 +8,6 @@ categories:
 tags:
   - "democracia"
   - "eleicoes-2014"
-  - "marina"
   - "marina-silva"
   - "participacao-politica"
   - "partidos-politicos"

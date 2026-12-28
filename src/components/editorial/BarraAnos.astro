@@ -1,0 +1,31 @@
+---
+interface YearItem {
+  year: string;
+  href: string;
+  count: number;
+}
+
+interface Props {
+  years: YearItem[];
+  current?: string;
+}
+
+const { years, current } = Astro.props;
+---
+{years.length > 0 && (
+  <nav class="barra-anos" aria-label="Arquivo por ano">
+    <ul>
+      <li>
+        <a href="/blog/" aria-current={!current ? 'page' : undefined}>Todos</a>
+      </li>
+      {years.map(({ year, href, count }) => (
+        <li>
+          <a href={href} aria-current={current === year ? 'page' : undefined}>
+            <span>{year}</span>
+            <span class="contagem">{count}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

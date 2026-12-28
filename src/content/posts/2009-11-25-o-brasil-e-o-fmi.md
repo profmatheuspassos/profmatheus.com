@@ -10,7 +10,6 @@ categories:
 tags:
   - "brasil"
   - "bric"
-  - "brics"
   - "china"
   - "fmi"
   - "guido-mantega"

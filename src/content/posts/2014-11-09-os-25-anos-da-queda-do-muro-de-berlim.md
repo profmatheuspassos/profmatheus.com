@@ -23,7 +23,7 @@ tags:
   - "berlim"
   - "muro"
   - "separacao"
-  - "video"
+  - "videos"
   - "youtube"
 ---
 

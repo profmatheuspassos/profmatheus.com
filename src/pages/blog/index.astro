@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BarraAnos from '../../components/editorial/BarraAnos.astro';
+import ListaPosts from '../../components/editorial/ListaPosts.astro';
+import Paginacao from '../../components/editorial/Paginacao.astro';
+import { blogPageCount, POSTS_PER_PAGE, published } from '../../lib/editorial.mjs';
+import { collectYears } from '../../lib/taxonomias.mjs';
+
+const allPosts = published(await getCollection('posts'));
+const years = collectYears(allPosts);
+const totalPages = blogPageCount(allPosts.length);
+const pagePosts = allPosts.slice(0, POSTS_PER_PAGE);
+---
+<BaseLayout title="Blog" description="Artigos e publicações do acervo de profmatheus.com.">
+  <section class="margem interna">
+    <h1>Blog</h1>
+    <p class="resumo-listagem">
+      {allPosts.length} publicações no acervo · Página 1 de {totalPages}
+    </p>
+    <BarraAnos {years} />
+    <ListaPosts posts={pagePosts} />
+    <Paginacao currentPage={1} {totalPages} />
+  </section>
+</BaseLayout>

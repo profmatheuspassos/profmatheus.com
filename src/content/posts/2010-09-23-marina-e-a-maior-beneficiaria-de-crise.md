@@ -8,18 +8,15 @@ categories:
   - "politica"
 tags:
   - "crise"
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"
   - "eleicoes-2010"
   - "jose-serra"
-  - "marina"
   - "marina-silva"
   - "psdb"
   - "pt"
   - "pv"
-  - "serra"
 ---
 
 _Candidata do PV oscila ou cresce em vários segmentos, empata com Serra no Rio e está à frente do tucano no DF_

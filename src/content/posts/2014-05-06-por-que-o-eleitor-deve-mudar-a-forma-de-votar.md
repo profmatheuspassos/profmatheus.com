@@ -14,7 +14,6 @@ tags:
   - "eleicoes"
   - "eleitor"
   - "marketing-politico"
-  - "politico"
   - "politicos"
   - "voto-em-branco"
   - "voto-facultativo"

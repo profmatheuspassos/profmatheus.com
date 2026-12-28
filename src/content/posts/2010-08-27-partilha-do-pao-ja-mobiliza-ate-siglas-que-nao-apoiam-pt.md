@@ -9,11 +9,9 @@ categories:
 tags:
   - "camara-dos-deputados"
   - "congresso-nacional"
-  - "dilma"
   - "dilma-rousseff"
   - "folha"
   - "folha-de-s-paulo"
-  - "folha-de-sao-paulo"
   - "jose-serra"
   - "pdt"
   - "pmdb"
@@ -24,7 +22,6 @@ tags:
   - "psdb"
   - "pt"
   - "ptb"
-  - "serra"
 ---
 
 **PTB, que está coligado a Serra, exige mais "visibilidade" caso Dilma vença**

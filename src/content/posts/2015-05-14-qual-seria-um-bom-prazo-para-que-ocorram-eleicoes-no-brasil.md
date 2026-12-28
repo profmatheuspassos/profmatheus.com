@@ -34,7 +34,6 @@ tags:
   - "estado-democratico-de-direito"
   - "financiamento-de-campanha"
   - "legislacao-eleitoral"
-  - "oab"
   - "ordem-dos-advogados-do-brasil"
   - "propaganda-eleitoral"
 ---

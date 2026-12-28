@@ -9,7 +9,6 @@ categories:
   - "imoralidade"
   - "politica"
 tags:
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

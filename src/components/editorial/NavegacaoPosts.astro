@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../../lib/editorial.mjs';
+import { postRoute } from '../../lib/post-route.mjs';
+
+interface Props {
+  prev?: CollectionEntry<'posts'> | null;
+  next?: CollectionEntry<'posts'> | null;
+}
+
+const { prev = null, next = null } = Astro.props;
+---
+{(prev || next) && (
+  <nav class="nav-posts" aria-label="Navegação entre publicações" data-pagefind-ignore>
+    {prev ? (
+      <a class="nav-cartao" href={postRoute(prev.data)} rel="prev">
+        <span class="nav-cartao-rotulo">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 8H3M7 4L3 8l4 4" />
+          </svg>
+          Anterior
+        </span>
+        <span class="nav-cartao-data">{formatDate(prev.data.pubDate)}</span>
+        <span class="nav-cartao-titulo">{prev.data.title}</span>
+      </a>
+    ) : <div aria-hidden="true" />}
+    {next ? (
+      <a class="nav-cartao nav-cartao-dir" href={postRoute(next.data)} rel="next">
+        <span class="nav-cartao-rotulo">
+          Próximo
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8h10M9 4l4 4-4 4" />
+          </svg>
+        </span>
+        <span class="nav-cartao-data">{formatDate(next.data.pubDate)}</span>
+        <span class="nav-cartao-titulo">{next.data.title}</span>
+      </a>
+    ) : <div aria-hidden="true" />}
+  </nav>
+)}

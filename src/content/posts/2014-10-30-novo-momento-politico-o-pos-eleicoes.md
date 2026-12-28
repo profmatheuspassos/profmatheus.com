@@ -17,11 +17,9 @@ categories:
   - "partidos-politicos"
   - "politica"
 tags:
-  - "aecio"
   - "aecio-neves"
   - "camara-dos-deputados"
   - "campanha-eleitoral"
-  - "dilma"
   - "dilma-rousseff"
   - "montesquieu"
   - "pmdb"

@@ -14,7 +14,6 @@ categories:
   - "teoria-juridica"
   - "teoria-politica"
 tags:
-  - "partido-politico"
   - "partidos-politicos"
   - "pesquisa-de-campo"
   - "pesquisas-eleitorais"

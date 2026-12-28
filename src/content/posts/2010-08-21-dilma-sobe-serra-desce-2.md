@@ -8,18 +8,14 @@ categories:
   - "politica"
 tags:
   - "datafolha"
-  - "dilma"
   - "dilma-rousseff"
   - "folha"
   - "folha-de-s-paulo"
-  - "folha-de-sao-paulo"
   - "jose-serra"
-  - "marina"
   - "marina-silva"
   - "psdb"
   - "pt"
   - "pv"
-  - "serra"
 ---
 
 **Dilma tem 47% das intenções de voto, e Serra, 30%, diz Datafolha** _Marina aparece com 9%; margem de erro é de dois pontos percentuais. Pesquisa anterior mostrava petista com 41% e tucano com 33%._

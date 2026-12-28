@@ -10,14 +10,12 @@ tags:
   - "compliance"
   - "conformidade"
   - "data-protection"
-  - "data-protection-officer"
-  - "dpia"
   - "dpo"
+  - "dpia"
   - "gdpr"
   - "iapp"
   - "lgpd"
   - "protecao-de-dados"
-  - "rgpd"
 ---
 
 O Regulamento Geral de Proteção de Dados da União Europeia (RGPD) exige que certas organizações nomeiem um encarregado pela proteção de dados (DPO). Mesmo quando esse compromisso não é obrigatório, ainda é aconselhável que as organizações que processam dados pessoais nomeiem um DPO. O Comitê Europeu de Proteção de Dados (EDPB), anteriormente o Grupo de Trabalho do Artigo 29, afirmou que os DPOs são a pedra angular das organizações em termos de conformidade com o RGPD. O DPO deve estar envolvido em todas as questões relacionadas à proteção de dados pessoais em uma organização o mais cedo possível. Os DPOs podem ser internos ou externos. Devido ao papel crítico que ele ou ela desempenha, o RGPD exige que o DPO possa exercer suas funções de forma independente. Então, qual é exatamente o papel de um DPO e por que é necessário que eles sejam independentes?

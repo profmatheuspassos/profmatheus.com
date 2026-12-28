@@ -10,7 +10,6 @@ tags:
   - "brasil"
   - "credit-suisse"
   - "estados-unidos"
-  - "eua"
 ---
 
 **Número do dia: US$ 5 trilhões**

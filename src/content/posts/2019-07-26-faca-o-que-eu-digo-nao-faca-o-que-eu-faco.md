@@ -7,12 +7,10 @@ categories:
   - "protecao-de-dados"
 tags:
   - "data-protection"
-  - "data-protection-officer"
   - "dpo"
   - "gdpr"
   - "lgpd"
   - "protecao-de-dados"
-  - "rgpd"
 ---
 
 > Uma breve reflexão sobre o comportamento de algumas empresas que seguem aquele ditado: “_faça o que eu digo, não faça o que eu faço_”.

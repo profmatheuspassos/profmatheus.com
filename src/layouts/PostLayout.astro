@@ -1,15 +1,53 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
+import Breadcrumb from '../components/site/Breadcrumb.astro';
 import DataPublicacao from '../components/editorial/DataPublicacao.astro';
+import NavegacaoPosts from '../components/editorial/NavegacaoPosts.astro';
+import { categoryLabel, categoryRoute, tagLabel, tagRoute, yearRoute } from '../lib/taxonomias.mjs';
 
-interface Props { data: CollectionEntry<'posts'>['data'] }
-const { title, description, pubDate, updatedAt } = Astro.props.data;
+interface Props {
+  data: CollectionEntry<'posts'>['data'];
+  prev?: CollectionEntry<'posts'> | null;
+  next?: CollectionEntry<'posts'> | null;
+}
+
+const { data, prev = null, next = null } = Astro.props;
+const { title, description, pubDate, updatedAt, categories = [], tags = [] } = data;
+const year = pubDate.slice(0, 4);
+const breadcrumb = [
+  { label: 'Início', href: '/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: year, href: yearRoute(year) },
+];
 ---
 <BaseLayout {title} {description}>
   <article class="margem interna" data-pagefind-body>
+    <div data-pagefind-ignore>
+      <Breadcrumb items={breadcrumb} />
+    </div>
     <h1 data-pagefind-meta="title">{title}</h1>
     <DataPublicacao {pubDate} {updatedAt} />
+    {categories.length > 0 && (
+      <div class="post-categorias" data-pagefind-ignore>
+        <ul class="tax-lista" aria-label="Categorias">
+          {categories.map(slug => (
+            <li><a class="badge badge-cat" href={categoryRoute(slug)}>{categoryLabel(slug)}</a></li>
+          ))}
+        </ul>
+      </div>
+    )}
     <div class="prose"><slot /></div>
+    {tags.length > 0 && (
+      <aside class="post-tags" aria-label="Tags do artigo" data-pagefind-ignore>
+        <h2 class="rotulo-secao">Tags</h2>
+        <ul class="tax-lista">
+          {tags.map(slug => (
+            <li><a class="badge badge-tag" href={tagRoute(slug)}>{tagLabel(slug)}</a></li>
+          ))}
+        </ul>
+      </aside>
+    )}
+    <NavegacaoPosts {prev} {next} />
   </article>
 </BaseLayout>

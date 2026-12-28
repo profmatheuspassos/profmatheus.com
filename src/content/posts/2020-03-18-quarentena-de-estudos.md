@@ -13,14 +13,12 @@ tags:
   - "bitcoin"
   - "blockchain"
   - "criptomoedas"
-  - "data-protection-officer"
   - "dpo"
   - "gdpr"
   - "lgpd"
   - "metodologia"
   - "metodologia-cientifica"
   - "protecao-de-dados"
-  - "rgpd"
 ---
 
 Em temos de COVID-19, é grande a probabilidade de que todos, em um momento ou outro, fiquemos de quarentena. Iremos não apenas trabalhar, mas também estudar de casa. Por que não aproveitar o período e transformar o “confinamento” em uma verdadeira quarentena de estudos?

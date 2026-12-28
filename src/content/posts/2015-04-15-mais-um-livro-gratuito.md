@@ -11,7 +11,6 @@ categories:
 tags:
   - "coisa-julgada"
   - "concorrencia"
-  - "livro"
   - "livros"
   - "ofensa"
   - "seguranca"

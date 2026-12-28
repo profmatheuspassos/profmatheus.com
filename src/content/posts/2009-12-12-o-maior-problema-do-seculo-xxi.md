@@ -25,7 +25,7 @@ tags:
   - "mobilizacao"
   - "mudanca-climatica"
   - "multinacionais"
-  - "onu"
+  - "organizacao-das-nacoes-unidas"
   - "peru"
   - "transnacionais"
   - "uruguai"

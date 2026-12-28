@@ -14,8 +14,6 @@ tags:
   - "protecao-de-dados"
   - "protecao-de-dados-na-uniao-europeia"
   - "protecao-de-dados-pessoais"
-  - "regulamento-geral-de-protecao-de-dados"
-  - "rgpd"
 ---
 
 Como compatibilizar a necessidade de proteção de dados pessoais com base no _RGPD_ (Regulamento Geral de Proteção de Dados, ou como alguns preferem, _GDPR_) com a tecnologia blockchain? Falei sobre isso na aula intitulada “_Blockchain e proteção de dados: melhores inimigos?_”. A aula foi ministrada para alunos de mestrado do Instituto Brasiliense de Direito Público (IDP). Os alunos realizaram um curso sobre proteção de dados na Faculdade de Direito da Universidade Nova de Lisboa (FDUNL).

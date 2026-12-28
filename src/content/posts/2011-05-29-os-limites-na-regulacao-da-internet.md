@@ -12,7 +12,7 @@ categories:
   - "representacao-politica"
 tags:
   - "facebook"
-  - "g-8"
+  - "g8"
   - "google"
   - "internet"
 ---

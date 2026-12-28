@@ -9,7 +9,6 @@ categories:
   - "relacoes-internacionais"
 tags:
   - "estados-unidos"
-  - "eua"
   - "gagarin"
   - "guerra-fria"
   - "uniao-sovietica"

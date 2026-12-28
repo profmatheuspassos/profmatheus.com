@@ -11,7 +11,6 @@ categories:
 tags:
   - "joaquim-roriz"
   - "roriz"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

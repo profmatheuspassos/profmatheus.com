@@ -6,7 +6,6 @@ slug: "sob-nova-direcao"
 categories:
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "lula"
   - "pmdb"

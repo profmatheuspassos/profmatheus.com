@@ -9,7 +9,6 @@ categories:
   - "historia"
 tags:
   - "estados-unidos"
-  - "eua"
   - "liberdade"
 ---
 

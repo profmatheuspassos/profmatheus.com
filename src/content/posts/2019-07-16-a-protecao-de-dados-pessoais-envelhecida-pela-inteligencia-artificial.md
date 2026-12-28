@@ -7,12 +7,10 @@ categories:
   - "protecao-de-dados"
 tags:
   - "data-protection"
-  - "data-protection-officer"
   - "dpo"
   - "gdpr"
   - "lgpd"
   - "protecao-de-dados"
-  - "rgpd"
 ---
 
 Um dos principais aspectos que marcaram o último fim de semana (12-15 de julho) foi o elevado número de _idosos_ que apareceram nos _feeds_ das diversas redes sociais. Não foram poucas as pessoas que se divertiram com um aplicativo que realiza o envelhecimento (ou o rejuvenescimento) por meio da aplicação de inteligência artificial a uma simples foto. No entanto, se as pessoas soubessem o que está por trás do uso dos dados disponibilizados, será que ficariam tão felizes? Teria sido a proteção de dados pessoais envelhecida pela inteligência artificial?

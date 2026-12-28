@@ -12,7 +12,6 @@ categories:
 tags:
   - "antonio-palocci"
   - "casa-civil"
-  - "dilma"
   - "dilma-rousseff"
   - "dirceu"
   - "jose-dirceu"

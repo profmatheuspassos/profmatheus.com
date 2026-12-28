@@ -14,7 +14,6 @@ tags:
   - "oportunidade"
   - "sabedoria"
   - "tribunal-superior-eleitoral"
-  - "tse"
   - "virtu"
 ---
 

@@ -11,7 +11,6 @@ categories:
   - "politica"
 tags:
   - "campanha-eleitoral"
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"
@@ -20,7 +19,6 @@ tags:
   - "propaganda-eleitoral"
   - "reeleicao"
   - "tribunal-superior-eleitoral"
-  - "tse"
 ---
 
 Presidente do tribunal fez balanço do fim da gestão, que durou seis meses. "Propaganda eleitoral invadiu os nossos lares", disse Marco Aurélio Mello.

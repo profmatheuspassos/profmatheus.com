@@ -13,7 +13,6 @@ tags:
   - "educacao"
   - "estados-unidos"
   - "etica"
-  - "eua"
   - "europa"
   - "fmi"
   - "g20"

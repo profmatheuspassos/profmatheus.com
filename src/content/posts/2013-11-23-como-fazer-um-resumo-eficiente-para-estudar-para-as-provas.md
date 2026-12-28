@@ -8,7 +8,6 @@ categories:
   - "educacao"
 tags:
   - "avaliacao"
-  - "avaliacoes"
   - "dicas-de-estudo"
   - "estudo"
   - "habitos-de-estudo"

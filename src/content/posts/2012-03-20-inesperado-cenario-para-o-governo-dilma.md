@@ -6,7 +6,6 @@ slug: "inesperado-cenario-para-o-governo-dilma"
 categories:
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "etica"
   - "sarney"

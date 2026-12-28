@@ -10,7 +10,6 @@ categories:
   - "patrimonialismo"
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "pt"
   - "roger-agnelli"

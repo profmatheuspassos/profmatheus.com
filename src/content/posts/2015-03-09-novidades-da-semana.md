@@ -13,7 +13,6 @@ tags:
   - "direito-penal"
   - "google"
   - "google-play"
-  - "livro"
   - "livros"
   - "operadores-do-direito"
   - "pdf"

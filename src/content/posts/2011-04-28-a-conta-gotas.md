@@ -12,7 +12,6 @@ tags:
   - "banco-central"
   - "copa"
   - "copa-2014"
-  - "dilma"
   - "dilma-rousseff"
   - "henrique-meirelles"
   - "infraero"

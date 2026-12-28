@@ -9,13 +9,11 @@ categories:
   - "participacao-politica"
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"
   - "eleicoes-2010"
   - "jose-serra"
-  - "marina"
   - "marina-silva"
   - "plinio"
   - "presidencia"
@@ -23,7 +21,6 @@ tags:
   - "psol"
   - "pt"
   - "pv"
-  - "serra"
   - "ucb"
   - "universidade-catolica-de-brasilia"
 ---

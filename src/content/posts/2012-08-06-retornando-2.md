@@ -10,7 +10,7 @@ tags:
   - "direito"
   - "educacao"
   - "ensino"
-  - "formacao-pedadogica"
+  - "formacao-pedagogica"
 ---
 
 _Após algum tempo sem nenhuma postagem - não só devido às férias, mas também devido às atribulações e atribuições do final do semestre passado - volto à ativa neste blog, buscando apresentar ideias e conteúdos que possam contribuir para o crescimento daqueles que por aqui passarem._

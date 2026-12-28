@@ -8,7 +8,6 @@ categories:
 tags:
   - "data-privacy"
   - "data-protection"
-  - "data-protection-officer"
   - "dpo"
   - "gdpr"
   - "lgpd"
@@ -16,8 +15,6 @@ tags:
   - "polonia"
   - "privacidade"
   - "protecao-de-dados"
-  - "regulamento-geral-de-protecao-de-dados"
-  - "rgpd"
   - "romenia"
 ---
 

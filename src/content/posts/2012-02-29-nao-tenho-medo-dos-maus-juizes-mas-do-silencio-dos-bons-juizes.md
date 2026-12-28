@@ -8,10 +8,8 @@ categories:
   - "corrupcao"
   - "direito"
 tags:
-  - "cnj"
-  - "comissao-de-constituicao-e-justica"
   - "conselho-nacional-de-justica"
-  - "stf"
+  - "comissao-de-constituicao-e-justica"
   - "supremo-tribunal-federal"
 ---
 

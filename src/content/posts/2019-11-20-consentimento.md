@@ -11,7 +11,6 @@ tags:
   - "dados-pessoais"
   - "data-privacy"
   - "data-protection"
-  - "data-protection-officer"
   - "dpo"
   - "gdpr"
   - "infracao"
@@ -20,8 +19,6 @@ tags:
   - "polonia"
   - "privacidade"
   - "protecao-de-dados"
-  - "regulamento-geral-de-protecao-de-dados"
-  - "rgpd"
 ---
 
 A retirada do consentimento não deve ser impedida. Esta é a conclusão do Presidente da Comissão de Proteção de Dados Pessoais da Polônia (PDPO), que impôs uma multa administrativa de mais de 201.000 PLN (€ 47.000) por ter uma companhia, entre outras coisas, obstruído o exercício do direito de retirar o consentimento para o processamento de dados pessoais.

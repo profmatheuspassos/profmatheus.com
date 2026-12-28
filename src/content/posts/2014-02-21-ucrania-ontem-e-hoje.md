@@ -10,7 +10,6 @@ categories:
   - "politica"
 tags:
   - "estados-unidos"
-  - "eua"
   - "federacao-da-russia"
   - "kiev"
   - "leste-europeu"

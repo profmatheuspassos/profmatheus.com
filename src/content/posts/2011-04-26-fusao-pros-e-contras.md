@@ -14,7 +14,6 @@ tags:
   - "alckmin"
   - "dem"
   - "fernando-henrique-cardoso"
-  - "fhc"
   - "geraldo-alckmin"
   - "gilberto-kassab"
   - "jose-serra"
@@ -22,7 +21,6 @@ tags:
   - "pps"
   - "psd"
   - "psdb"
-  - "serra"
 ---
 
 O PSD do prefeito de São Paulo, Gilberto Kassab, é ao mesmo tempo o motivo para acelerar as conversas sobre a fusão do DEM com o PPS e o PSDB e razão para adiar uma possível decisão. A aconselhar a pressa há a cada vez maior sangria do Democratas, que teria seu ápice com a provável saída de um de seus dois governadores, Raimundo Colombo, de Santa Catarina, que seria seguido pelo clã Bornhausen.

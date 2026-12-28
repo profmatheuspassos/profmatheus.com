@@ -9,7 +9,6 @@ categories:
   - "politica"
 tags:
   - "cpi"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

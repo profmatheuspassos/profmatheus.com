@@ -11,7 +11,6 @@ categories:
 tags:
   - "collor"
   - "congresso-nacional"
-  - "dilma"
   - "dilma-rousseff"
   - "fernando-collor"
   - "lula"

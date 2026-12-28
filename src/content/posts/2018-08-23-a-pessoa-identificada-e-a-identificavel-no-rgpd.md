@@ -23,8 +23,6 @@ tags:
   - "protecao-de-dados"
   - "protecao-de-dados-na-uniao-europeia"
   - "protecao-de-dados-pessoais"
-  - "regulamento-geral-de-protecao-de-dados"
-  - "rgpd"
   - "tecnologia"
   - "uniao-europeia"
 ---

@@ -9,7 +9,6 @@ categories:
   - "politica"
 tags:
   - "camara-dos-deputados"
-  - "dilma"
   - "dilma-rousseff"
   - "executivo"
   - "palacio-do-planalto"

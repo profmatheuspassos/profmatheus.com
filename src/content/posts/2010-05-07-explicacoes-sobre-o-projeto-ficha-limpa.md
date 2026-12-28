@@ -31,10 +31,8 @@ tags:
   - "pt"
   - "ptb"
   - "roriz"
-  - "stf"
-  - "stj"
-  - "superior-tribunal-de-justica"
   - "supremo-tribunal-federal"
+  - "superior-tribunal-de-justica"
 ---
 
 Como é de conhecimento público, o Congresso Nacional está em vias de votar o projeto popularmente conhecido como "Ficha Limpa", que em sua origem popular -- Projeto de Lei de Iniciativa Popular com mais de 1,6 milhão de assinaturas -- buscava impedir que parlamentares com passagem pela Justiça pudessem se candidatar.

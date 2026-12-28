@@ -12,7 +12,6 @@ categories:
   - "representacao-politica"
 tags:
   - "dem"
-  - "dilma"
   - "dilma-rousseff"
   - "fidelidade-partidaria"
   - "gilberto-kassab"
@@ -25,7 +24,6 @@ tags:
   - "ptb"
   - "representacao"
   - "tribunal-superior-eleitoral"
-  - "tse"
 ---
 
 Ponto vital em qualquer legislação sobre partidos, eleições e políticos, a fidelidade partidária volta a dividir opiniões, com a matreira criação do Partido Social Democrático, PSD, legenda de conveniência para o prefeito Gilberto Kassab, eleito pelo DEM, evitar o emparedamento entre o PT e o PSDB paulistas e se aproximar do governo Dilma Rousseff.

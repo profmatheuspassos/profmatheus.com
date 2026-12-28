@@ -12,7 +12,6 @@ tags:
   - "classe-media"
   - "clientelismo"
   - "fernando-henrique-cardoso"
-  - "fhc"
   - "lula"
   - "mobilidade-social"
   - "oposicao"

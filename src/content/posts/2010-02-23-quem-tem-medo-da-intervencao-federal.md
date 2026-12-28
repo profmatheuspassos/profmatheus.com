@@ -20,7 +20,6 @@ tags:
   - "jose-roberto-arruda"
   - "jurisprudencia"
   - "liberdade"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

@@ -12,14 +12,12 @@ tags:
   - "campanha-eleitoral"
   - "datafolha"
   - "dem"
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"
   - "eleicoes-2010"
   - "eleitorado"
   - "fernando-henrique-cardoso"
-  - "fhc"
   - "jose-serra"
   - "lula"
   - "marketing-eleitoral"
@@ -27,7 +25,6 @@ tags:
   - "propaganda-eleitoral"
   - "psdb"
   - "pt"
-  - "serra"
 ---
 
 **Tucanos agora buscam culpados**

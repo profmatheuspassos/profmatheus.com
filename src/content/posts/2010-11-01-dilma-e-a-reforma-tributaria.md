@@ -9,7 +9,6 @@ categories:
   - "eleicoes-2010"
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "eleicoes"
   - "reforma-economica"

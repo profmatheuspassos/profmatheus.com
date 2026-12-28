@@ -11,7 +11,6 @@ tags:
   - "lewandowski"
   - "mandato"
   - "ricardo-lewandowski"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

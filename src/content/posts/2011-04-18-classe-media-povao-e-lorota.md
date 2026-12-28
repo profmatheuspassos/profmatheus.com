@@ -10,10 +10,8 @@ categories:
   - "economia"
   - "politica"
 tags:
-  - "aecio"
   - "aecio-neves"
   - "fernando-henrique-cardoso"
-  - "fhc"
   - "lula"
   - "oposicao"
   - "partidos-politicos"

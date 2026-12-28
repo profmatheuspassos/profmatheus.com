@@ -23,7 +23,6 @@ tags:
   - "eleitor"
   - "eleitorado"
   - "legislacao-eleitoral"
-  - "partido-politico"
   - "partidos-politicos"
   - "pesquisa-cientifica"
   - "pesquisa-de-campo"

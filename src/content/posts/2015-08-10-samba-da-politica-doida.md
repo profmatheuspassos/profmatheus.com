@@ -12,7 +12,6 @@ tags:
   - "agu"
   - "corrupcao"
   - "cunha"
-  - "dilma"
   - "dilma-rousseff"
   - "eduardo-cunha"
   - "lava-jato"

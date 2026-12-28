@@ -8,7 +8,6 @@ categories:
   - "politica"
 tags:
   - "carlos-lupi"
-  - "dilma"
   - "dilma-rousseff"
   - "lupi"
 ---

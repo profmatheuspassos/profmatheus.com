@@ -15,7 +15,6 @@ tags:
   - "cabul"
   - "casa-branca"
   - "estados-unidos"
-  - "eua"
   - "obama"
   - "paquistao"
   - "pentagono"

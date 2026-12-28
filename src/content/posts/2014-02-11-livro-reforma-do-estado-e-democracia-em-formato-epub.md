@@ -20,7 +20,6 @@ tags:
   - "brasil"
   - "estado"
   - "federacao-da-russia"
-  - "livro"
   - "livros"
   - "redemocratizacao"
   - "reforma-do-estado"

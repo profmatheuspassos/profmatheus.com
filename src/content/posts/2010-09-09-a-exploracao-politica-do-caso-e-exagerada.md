@@ -7,16 +7,13 @@ categories:
   - "midia"
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"
   - "eleicoes-2010"
   - "folha"
   - "folha-de-s-paulo"
-  - "folha-de-sao-paulo"
   - "jose-serra"
-  - "serra"
 ---
 
 _RENATO JANINE RIBEIRO ESPECIAL PARA A FOLHA_

@@ -7,7 +7,6 @@ categories:
   - "cultura"
 tags:
   - "gilmar-mendes"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

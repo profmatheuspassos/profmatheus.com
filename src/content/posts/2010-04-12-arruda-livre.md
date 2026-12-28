@@ -14,7 +14,6 @@ tags:
   - "df"
   - "distrito-federal"
   - "jose-roberto-arruda"
-  - "stj"
   - "superior-tribunal-de-justica"
 ---
 

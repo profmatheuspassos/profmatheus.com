@@ -7,17 +7,15 @@ categories:
   - "protecao-de-dados"
 tags:
   - "cookies"
-  - "data-protection-officer"
-  - "dataprivacy"
-  - "dataprotection"
   - "dpo"
+  - "data-privacy"
+  - "data-protection"
   - "fines"
   - "gdpr"
   - "multas"
   - "privacidade"
   - "privacy"
   - "protecao-de-dados"
-  - "rgpd"
 ---
 
 ***

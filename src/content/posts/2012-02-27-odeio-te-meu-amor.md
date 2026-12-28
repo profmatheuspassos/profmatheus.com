@@ -7,7 +7,6 @@ categories:
   - "eleicoes-2012"
   - "politica"
 tags:
-  - "aecio"
   - "aecio-neves"
   - "alckmin"
   - "geraldo-alckmin"
@@ -15,7 +14,6 @@ tags:
   - "jose-serra"
   - "kassab"
   - "psdb"
-  - "serra"
 ---
 
 _Dá-se como certo que José Serra disputará este ano a prefeitura de São Paulo, embora somente hoje ele deva formalizar seu desejo._

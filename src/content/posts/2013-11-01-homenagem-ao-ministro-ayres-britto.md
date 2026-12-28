@@ -12,7 +12,6 @@ tags:
   - "direito-constitucional"
   - "faculdade-projecao"
   - "ministro-ayres-britto"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

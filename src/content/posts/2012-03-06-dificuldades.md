@@ -12,7 +12,6 @@ tags:
   - "eleicoes"
   - "jose-serra"
   - "pt"
-  - "serra"
 ---
 
 _A decisão do presidente do PSB, governador Eduardo Campos, de adiar “até junho” uma decisão oficial sobre quem seu partido apoiará na campanha para a Prefeitura de São Paulo mostra bem a dificuldade que o PT terá para montar uma coalizão partidária que dê suporte à por enquanto frágil candidatura do ex-ministro Fernando Haddad._

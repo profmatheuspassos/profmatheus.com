@@ -16,7 +16,6 @@ tags:
   - "emprego"
   - "estados-unidos"
   - "estagnacao"
-  - "eua"
   - "grecia"
   - "inflacao"
   - "juros"

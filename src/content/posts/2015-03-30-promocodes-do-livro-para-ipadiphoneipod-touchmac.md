@@ -13,7 +13,6 @@ tags:
   - "iphone"
   - "ipod"
   - "ipod-touch"
-  - "livro"
   - "livros"
 ---
 

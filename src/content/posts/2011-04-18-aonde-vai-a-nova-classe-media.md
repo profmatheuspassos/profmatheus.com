@@ -17,13 +17,10 @@ categories:
   - "reforma-politica"
   - "representacao-politica"
 tags:
-  - "aecio"
   - "aecio-neves"
   - "classe-media"
-  - "dilma"
   - "dilma-rousseff"
   - "fernando-henrique-cardoso"
-  - "fhc"
   - "oposicao"
   - "psdb"
   - "pt"

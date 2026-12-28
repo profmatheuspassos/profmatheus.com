@@ -1,0 +1,42 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/site/Breadcrumb.astro';
+import BarraAnos from '../../components/editorial/BarraAnos.astro';
+import ListaPosts from '../../components/editorial/ListaPosts.astro';
+import { collectYears } from '../../lib/taxonomias.mjs';
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection('posts');
+  const years = collectYears(allPosts);
+  const yearLinks = years.map(({ year, href, count }) => ({ year, href, count }));
+  return years.map(({ year, posts }) => ({
+    params: { ano: year },
+    props: { year, posts, years: yearLinks },
+  }));
+}
+
+interface Props {
+  year: string;
+  posts: CollectionEntry<'posts'>[];
+  years: { year: string; href: string; count: number }[];
+}
+
+const { year, posts, years } = Astro.props;
+const breadcrumb = [
+  { label: 'Início', href: '/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: year },
+];
+---
+<BaseLayout title={`Arquivo de ${year}`} description={`Publicações de ${year} em profmatheus.com.`}>
+  <section class="margem interna">
+    <Breadcrumb items={breadcrumb} />
+    <h1>Arquivo de {year}</h1>
+    <p class="resumo-listagem">
+      {posts.length === 1 ? '1 publicação' : `${posts.length} publicações`} em {year}
+    </p>
+    <BarraAnos {years} current={year} />
+    <ListaPosts {posts} />
+  </section>
+</BaseLayout>

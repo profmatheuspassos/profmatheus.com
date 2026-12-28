@@ -13,7 +13,6 @@ tags:
   - "eleicoes-2012"
   - "ficha-limpa"
   - "tribunal-superior-eleitoral"
-  - "tse"
 ---
 
 _Pouco a pouco o país se reencontra com a letra e o espírito de sua constituição. Andavam meio afastados._

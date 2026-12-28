@@ -10,10 +10,20 @@ import { ARCHIVE_NOTICE, SITE_URL, LANGUAGE, siteUrl } from '../src/lib/site.mjs
 import { readCsp, renderHtaccess } from './htaccess.mjs';
 import { privacy } from './importar-wordpress.mjs';
 import { archive, catalog, excluded, sourceFile } from './piloto.mjs';
-import { formatDate } from '../src/lib/editorial.mjs';
+import { POSTS_PER_PAGE, blogPageCount, blogPageRoute, formatDate } from '../src/lib/editorial.mjs';
+import {
+  CATEGORY_LABELS,
+  TAG_ALIASES,
+  TAG_LABELS,
+  categoryRoute,
+  tagRoute,
+  yearRoute,
+} from '../src/lib/taxonomias.mjs';
 
 const routes = new Map([
   ['/blog/', 'blog/index.html'],
+  ['/categorias/', 'categorias/index.html'],
+  ['/tags/', 'tags/index.html'],
   ['/buscar/', 'buscar/index.html'],
   ['/404.html', '404.html'],
 ]);
@@ -22,13 +32,26 @@ for (const [id, entry] of archive) {
   editorial.set(entry.path, { ...entry, id });
   routes.set(entry.path, entry.path.slice(1) + 'index.html');
 }
-assert.equal(routes.size, 799);
+
+const orderedPosts = [...archive.values()]
+  .filter(entry => entry.type === 'post')
+  .sort((a, b) => b.pubDate.localeCompare(a.pubDate) || a.slug.localeCompare(b.slug));
+const totalBlogPages = blogPageCount(orderedPosts.length);
+assert.equal(totalBlogPages, 31);
+for (let p = 2; p <= totalBlogPages; p++) {
+  const path = blogPageRoute(p);
+  routes.set(path, path.slice(1) + 'index.html');
+}
 
 const removed = new Map([...excluded].filter(id => id !== 177216).map(id => [catalog.get(id).path, id]));
 const historical404 = new Map([[177465, 182131], [182814, 182795]]);
 // Assinatura dos pares de ID editorial e URL legada, medidos após a recuperação de mídias da Sessão 4.
 const legacyDigest = '4bd297f5e4a9b0b8c35b745ebdb4baf7cc3371334a6d0e13e7f66eaa92e7fd1b';
 const checked = new Set();
+
+const categoryCounts = new Map();
+const tagCounts = new Map();
+const yearCounts = new Map();
 
 async function checkFile(file) {
   if (checked.has(file)) return;
@@ -55,11 +78,44 @@ async function checkSources() {
     assert.equal(file, sourceFile(item));
     if (item.type === 'post') {
       assert.equal(data.slug, item.slug);
+      const year = data.pubDate.slice(0, 4);
+      yearCounts.set(year, (yearCounts.get(year) ?? 0) + 1);
+      const cats = Array.isArray(data.categories) ? data.categories : [];
+      assert.ok(cats.length > 0, 'Post sem categoria: ' + item.slug);
+      assert.equal(new Set(cats).size, cats.length, 'Categoria duplicada em ' + item.slug);
+      for (const c of cats) {
+        assert.ok(Object.hasOwn(CATEGORY_LABELS, c), 'Categoria sem rótulo: ' + c);
+        categoryCounts.set(c, (categoryCounts.get(c) ?? 0) + 1);
+      }
+      const tags = Array.isArray(data.tags) ? data.tags : [];
+      assert.equal(new Set(tags).size, tags.length, 'Tag duplicada em ' + item.slug);
+      for (const t of tags) {
+        assert.ok(!Object.hasOwn(TAG_ALIASES, t), 'Alias residual D3 em ' + item.slug + ': ' + t);
+        assert.ok(Object.hasOwn(TAG_LABELS, t), 'Tag sem rótulo: ' + t);
+        tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1);
+      }
     } else {
       assert.equal(data.path, item.path);
     }
     assert.ok(!/<!--|<(?:script|iframe|form)\b/i.test(text), 'Marcação editorial inesperada.');
   }
+
+  assert.equal(yearCounts.size, 12);
+  assert.equal(categoryCounts.size, 46);
+  assert.equal(tagCounts.size, 1481);
+  for (const year of yearCounts.keys()) {
+    const path = yearRoute(year);
+    routes.set(path, path.slice(1) + 'index.html');
+  }
+  for (const slug of categoryCounts.keys()) {
+    const path = categoryRoute(slug);
+    routes.set(path, path.slice(1) + 'index.html');
+  }
+  for (const slug of tagCounts.keys()) {
+    const path = tagRoute(slug);
+    routes.set(path, path.slice(1) + 'index.html');
+  }
+  assert.equal(routes.size, 2370);
 }
 
 async function checkHtml(policy) {
@@ -78,6 +134,8 @@ async function checkHtml(policy) {
   const fragments = [];
   const legacy = [];
   const retired = new Set();
+  const seenBlogPosts = [];
+
   for (const [path, file] of routes) {
     await checkFile(file);
     const html = await readFile(join('dist', file), 'utf8');
@@ -91,9 +149,12 @@ async function checkHtml(policy) {
     anchors.set(path, new Set(ids));
     assert.equal(doc.querySelectorAll('main').length, 1);
     assert.equal(doc.querySelectorAll('h1').length, 1);
-    assert.equal(doc.querySelectorAll('header nav a').length, 3);
+    assert.equal(doc.querySelectorAll('header a.marca[href="/"]').length, 1);
+    assert.equal(doc.querySelectorAll('header nav.nav-desktop a').length, 6);
+    assert.equal(doc.querySelectorAll('header details.menu nav a').length, 6);
     assert.equal(doc.querySelectorAll('header button#tema[hidden]').length, 1);
     assert.equal(doc.querySelectorAll('footer').length, 1);
+    assert.equal(doc.querySelectorAll('footer nav a').length, 9);
     assert.equal(doc.querySelectorAll('[style]').length, 0);
     assert.equal(doc.querySelectorAll('[data-aviso]').length, ARCHIVE_NOTICE ? 1 : 0);
     if (ARCHIVE_NOTICE) assert.equal(doc.querySelector('footer [data-aviso]').textContent, ARCHIVE_NOTICE);
@@ -121,7 +182,19 @@ async function checkHtml(policy) {
     const css = stylesheets.get(sheet);
     for (const font of fonts) assert.ok(css.includes('/' + font));
     assert.doesNotMatch(css, /url\(['"]?(?:data:|https?:|\/\/)/i);
-    if (path === '/404.html') assert.ok(doc.querySelector('meta[name=robots][content=noindex]'));
+
+    const robots = doc.querySelector('meta[name=robots]');
+    const isBlogSubpage = path.startsWith('/blog/page/');
+    const tagMatch = path.match(/^\/tag\/([^/]+)\/$/);
+    const isLongTailTag = Boolean(tagMatch && (tagCounts.get(tagMatch[1]) ?? 0) < 3);
+    if (path === '/404.html') {
+      assert.equal(robots?.getAttribute('content'), 'noindex');
+    } else if (isBlogSubpage || isLongTailTag) {
+      assert.equal(robots?.getAttribute('content'), 'noindex, follow', 'Esperado noindex, follow em ' + path);
+    } else {
+      assert.equal(robots ?? null, null, 'meta robots inesperado em ' + path);
+    }
+
     assert.equal(doc.documentElement.lang, LANGUAGE);
     assert.ok(doc.title && doc.querySelector('main h1'));
     const canonical = doc.querySelectorAll('link[rel=canonical]');
@@ -129,18 +202,21 @@ async function checkHtml(policy) {
     if (canonical.length) assert.equal(canonical[0].getAttribute('href'), siteUrl(path));
     assert.equal(doc.querySelectorAll('[data-pagefind-body]').length, item ? 1 : 0);
     assert.equal(doc.querySelectorAll('form').length, path === '/buscar/' ? 1 : 0);
-    if (path === '/blog/') {
-      const expected = [...archive.values()].filter(entry => entry.type === 'post').sort((a, b) =>
-        b.pubDate.localeCompare(a.pubDate) || a.slug.localeCompare(b.slug));
-      const rows = doc.querySelectorAll('.indice-posts li');
-      assert.equal(rows.length, 773);
-      for (const [i, row] of Array.from(rows).entries()) {
-        const link = row.querySelector('a');
-        assert.equal(link.getAttribute('href'), expected[i].path);
-        assert.equal(link.textContent, expected[i].title);
-        assert.equal(row.querySelector('time').getAttribute('datetime'), expected[i].pubDate);
+
+    if (path === '/blog/' || isBlogSubpage) {
+      const pageNum = path === '/blog/' ? 1 : Number(path.match(/^\/blog\/page\/(\d+)\/$/)[1]);
+      const expectedSlice = orderedPosts.slice((pageNum - 1) * POSTS_PER_PAGE, pageNum * POSTS_PER_PAGE);
+      const cards = doc.querySelectorAll('.lista-posts > li > article.cartao');
+      assert.equal(cards.length, expectedSlice.length, 'Contagem de cartões em ' + path);
+      for (const [i, card] of Array.from(cards).entries()) {
+        const link = card.querySelector('h2 a');
+        assert.equal(link.getAttribute('href'), expectedSlice[i].path);
+        assert.equal(link.textContent, expectedSlice[i].title);
+        assert.equal(card.querySelector('time').getAttribute('datetime'), expectedSlice[i].pubDate);
+        seenBlogPosts.push(expectedSlice[i].path);
       }
     }
+
     if (item) {
       assert.equal(doc.querySelector('[data-pagefind-body] h1').textContent, item.title);
       const time = doc.querySelector('.data time');
@@ -165,6 +241,7 @@ async function checkHtml(policy) {
       }
       if (item.id === 183315) assert.equal(body.querySelectorAll('pre').length, 4);
     }
+
     for (const element of doc.querySelectorAll('[href], [src]')) {
       const value = element.getAttribute('href') ?? element.getAttribute('src');
       const url = new URL(value, siteUrl(path));
@@ -172,7 +249,7 @@ async function checkHtml(policy) {
         assert.ok(['http:', 'https:'].includes(url.protocol) && !url.username && !url.password);
         const archivedLink = item && element.closest('.prose');
         if (url.hostname.replace(/^www\./, '') !== new URL(SITE_URL).hostname) {
-          assert.ok(archivedLink, 'Link de navegação externo.');
+          assert.ok(archivedLink, 'Link de navegação externo em ' + path + ': ' + url.href);
           continue;
         }
         if (archivedLink && (url.pathname.startsWith('/midia/') || url.pathname.startsWith('/wp-content/uploads/'))) {
@@ -198,10 +275,13 @@ async function checkHtml(policy) {
       if (url.hash) fragments.push([url.pathname, decodeURIComponent(url.hash.slice(1))]);
     }
   }
+
+  assert.equal(seenBlogPosts.length, orderedPosts.length);
+  assert.equal(new Set(seenBlogPosts).size, orderedPosts.length);
   assert.equal(retired.size, historical404.size);
   assert.equal(createHash('sha256').update(legacy.sort().join('\n')).digest('hex'), legacyDigest,
     'Conjunto de referências históricas divergente.');
-  for (const [path, fragment] of fragments) assert.ok(anchors.get(path)?.has(fragment), 'Fragmento ausente.');
+  for (const [path, fragment] of fragments) assert.ok(anchors.get(path)?.has(fragment), 'Fragmento ausente: ' + path + '#' + fragment);
 }
 
 async function checkMedia() {
@@ -292,4 +372,4 @@ await checkSources();
 await checkHtml(policy);
 await checkMedia();
 await checkSearch();
-console.log('799 HTMLs, 176 mídias (0 EXIF), 25 documentos, links, canonical, tema, 2 WOFF2, CSP, HSTS e 796 documentos Pagefind em pt-br conferidos.');
+console.log('2370 HTMLs, 46 categorias, 1481 tags, 12 anos, 31 páginas de blog, 176 mídias (0 EXIF), 25 documentos, links, canonical, noindex, tema, 2 WOFF2, CSP, HSTS e 796 documentos Pagefind em pt-br conferidos.');

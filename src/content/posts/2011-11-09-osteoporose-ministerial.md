@@ -8,7 +8,6 @@ categories:
   - "partidos-politicos"
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "lula"
   - "moral"

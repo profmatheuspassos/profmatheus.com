@@ -13,7 +13,6 @@ categories:
 tags:
   - "brasil"
   - "desigualdades-sociais"
-  - "dilma"
   - "dilma-rousseff"
   - "economia-brasileira"
   - "economist"

@@ -9,11 +9,9 @@ tags:
   - "eleicoes"
   - "eleicoes-2010"
   - "ficha-limpa"
-  - "stf"
   - "supremo-tribunal-federal"
   - "tribunal-regional-eleitoral"
   - "tribunal-superior-eleitoral"
-  - "tse"
 ---
 
 _Valor será gasto em novo pleito em Rondônia e Alagoas, se candidatos com registro negado em TREs vencerem no 1 turno_

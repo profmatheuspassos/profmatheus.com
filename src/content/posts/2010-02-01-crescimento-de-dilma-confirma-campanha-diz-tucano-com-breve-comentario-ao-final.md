@@ -8,7 +8,6 @@ categories:
 tags:
   - "brasilia"
   - "ciro-gomes"
-  - "dilma"
   - "dilma-rousseff"
   - "jose-serra"
   - "marina-silva"
@@ -18,7 +17,6 @@ tags:
   - "pv"
   - "sao-paulo"
   - "sergio-guerra"
-  - "serra"
 ---
 
 BRASÍLIA - O presidente nacional do PSDB, senador Sérgio Guerra (PE), afirmou que o crescimento da ministra-chefe da Casa Civil, Dilma Rousseff, possível candidata do PT à Presidência da República, na pesquisa CNT/Sensus divulgada hoje, confirma que a petista já está em campanha. O levantamento mostra que Dilma encosta no governador de São Paulo, José Serra (PSDB), quando o nome de Ciro Gomes (PSB) aparece na disputa. Neste cenário, Serra recebeu 33,2% das intenções de voto, seguido por Dilma, com 27,8%, e por Ciro, com 11,9%. Marina Silva (PV) aparece em quarto lugar, com 6,8% das intenções de votos. Os indecisos, brancos e nulos somam 20,4%.

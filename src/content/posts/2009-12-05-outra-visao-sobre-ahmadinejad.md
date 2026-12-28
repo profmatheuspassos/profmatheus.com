@@ -15,7 +15,6 @@ tags:
   - "brasil"
   - "cristianismo"
   - "estados-unidos"
-  - "eua"
   - "islamismo"
   - "israel"
   - "judaismo"

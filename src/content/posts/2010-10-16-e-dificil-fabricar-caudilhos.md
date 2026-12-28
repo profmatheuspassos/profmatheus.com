@@ -6,13 +6,11 @@ slug: "e-dificil-fabricar-caudilhos"
 categories:
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"
   - "eleicoes-2010"
   - "jose-serra"
-  - "serra"
 ---
 
 Quais camadas subterrâneas estão se mexendo? Os nossos sensores profissionais de sismos eleitorais fazem diversas apostas e especulações: para uns, é o aborto, essa discussão medieval e obscurantista que agride a racionalidade e o iluminismo do Estado laico; para outros, trata-se da repercussão das travessuras de dona Erenice e sua destrambelhada família nas salas contíguas à Casa Civil; para outros ainda, é uma espécie de puxão de orelhas na soberba presidencial, uma maneira de lembrar ao “cara” que quem dá o poder também pode tirá-lo, ou um simples alerta para que desça um pouco das tamancas e pare de esbravejar e de se considerar o fundador do País.

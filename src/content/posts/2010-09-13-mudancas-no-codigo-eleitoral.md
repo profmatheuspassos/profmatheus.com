@@ -17,7 +17,6 @@ tags:
   - "senado-federal"
   - "tre"
   - "tribunal-superior-eleitoral"
-  - "tse"
 ---
 
 **Composição do TSE e dos TREs gera polêmica em debate sobre reforma do Código Eleitoral**

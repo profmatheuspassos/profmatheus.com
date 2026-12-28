@@ -8,13 +8,10 @@ categories:
   - "eleicoes-2010"
   - "politica"
 tags:
-  - "aecio"
   - "aecio-neves"
   - "dem"
-  - "dilma"
   - "dilma-rousseff"
   - "fernando-henrique-cardoso"
-  - "fhc"
   - "gilberto-kassab"
   - "kassab"
   - "lula"

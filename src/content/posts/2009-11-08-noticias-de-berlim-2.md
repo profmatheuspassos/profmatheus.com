@@ -15,7 +15,6 @@ tags:
   - "bush"
   - "economia"
   - "estados-unidos"
-  - "eua"
   - "europa"
   - "franca"
   - "george-bush"

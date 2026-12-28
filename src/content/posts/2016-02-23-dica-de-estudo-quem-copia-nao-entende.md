@@ -13,7 +13,6 @@ tags:
   - "dicas-de-estudo"
   - "ensino"
   - "estudo"
-  - "estudos"
   - "habitos-de-estudo"
   - "repeticao"
   - "sistema-de-ensino"

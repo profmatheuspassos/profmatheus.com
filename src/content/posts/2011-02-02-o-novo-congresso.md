@@ -12,7 +12,6 @@ tags:
   - "camara-dos-deputados"
   - "congresso-nacional"
   - "dem"
-  - "dilma"
   - "dilma-rousseff"
   - "executivo"
   - "legislativo"

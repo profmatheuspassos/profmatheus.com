@@ -18,7 +18,6 @@ tags:
   - "ministerio-publico"
   - "ministerio-publico-eleitoral"
   - "procuradoria-geral-da-republica"
-  - "stj"
   - "superior-tribunal-de-justica"
   - "tribunal-regional-eleitoral"
 ---

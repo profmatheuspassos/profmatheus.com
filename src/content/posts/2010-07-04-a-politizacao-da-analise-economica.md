@@ -8,7 +8,6 @@ categories:
   - "democracia"
   - "politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "economia"
   - "eleicao-presidencial"
@@ -16,7 +15,6 @@ tags:
   - "eleicoes-2010"
   - "folha"
   - "folha-de-s-paulo"
-  - "folha-de-sao-paulo"
   - "pac"
 ---
 

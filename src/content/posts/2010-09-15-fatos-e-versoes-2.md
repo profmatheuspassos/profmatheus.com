@@ -8,14 +8,12 @@ categories:
   - "politica"
   - "representacao-politica"
 tags:
-  - "dilma"
   - "dilma-rousseff"
   - "eleicao-presidencial"
   - "eleicoes"
   - "eleicoes-2010"
   - "jose-serra"
   - "lula"
-  - "serra"
   - "vox-populi"
 ---
 

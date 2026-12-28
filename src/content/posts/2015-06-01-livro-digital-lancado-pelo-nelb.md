@@ -21,9 +21,8 @@ tags:
   - "direito-penal"
   - "direitos-fundamentais"
   - "formato-digital"
-  - "livro"
-  - "livro-digital"
   - "livros"
+  - "livro-digital"
   - "nelb"
   - "nucleo-de-estudos-luso-brasileiro"
 ---

@@ -21,7 +21,7 @@ tags:
   - "lula"
   - "maos-limpas"
   - "paris"
-  - "partido-politico"
+  - "partidos-politicos"
   - "petrobras"
   - "portugal"
   - "socialismo"

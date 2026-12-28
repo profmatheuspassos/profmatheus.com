@@ -1,0 +1,41 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/site/Breadcrumb.astro';
+import ListaPosts from '../../components/editorial/ListaPosts.astro';
+import { collectTags } from '../../lib/taxonomias.mjs';
+
+export async function getStaticPaths() {
+  const tags = collectTags(await getCollection('posts'));
+  return tags.map(({ slug, label, posts }) => ({
+    params: { slug },
+    props: { label, posts },
+  }));
+}
+
+interface Props {
+  label: string;
+  posts: CollectionEntry<'posts'>[];
+}
+
+const { label, posts } = Astro.props;
+const breadcrumb = [
+  { label: 'Início', href: '/' },
+  { label: 'Tags', href: '/tags/' },
+  { label },
+];
+---
+<BaseLayout
+  title={`Tag: ${label}`}
+  description={`Publicações marcadas com ${label} em profmatheus.com.`}
+  noindex={posts.length < 3}
+>
+  <section class="margem interna">
+    <Breadcrumb items={breadcrumb} />
+    <h1>{label}</h1>
+    <p class="resumo-listagem">
+      {posts.length === 1 ? '1 publicação' : `${posts.length} publicações`} com esta tag.
+    </p>
+    <ListaPosts {posts} />
+  </section>
+</BaseLayout>

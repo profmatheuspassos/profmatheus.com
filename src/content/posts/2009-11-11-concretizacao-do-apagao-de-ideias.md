@@ -11,7 +11,6 @@ tags:
   - "canada"
   - "demagogia"
   - "estados-unidos"
-  - "eua"
   - "franca"
   - "itaipu"
   - "italia"

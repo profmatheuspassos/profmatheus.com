@@ -15,7 +15,6 @@ tags:
   - "lula"
   - "mensalao"
   - "pt"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 

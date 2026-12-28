@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/site/Breadcrumb.astro';
+import { collectTags, groupTagsByInitial } from '../lib/taxonomias.mjs';
+
+const tags = collectTags(await getCollection('posts'));
+const featured = tags.slice(0, 30);
+const groups = groupTagsByInitial(tags);
+const breadcrumb = [
+  { label: 'Início', href: '/' },
+  { label: 'Tags' },
+];
+---
+<BaseLayout title="Tags" description="Índice completo de tags do acervo de profmatheus.com.">
+  <section class="margem interna">
+    <Breadcrumb items={breadcrumb} />
+    <h1>Tags</h1>
+    <p class="resumo-listagem">{tags.length} tags ativas no acervo.</p>
+
+    <section class="secao-tags" aria-labelledby="tags-frequentes">
+      <h2 id="tags-frequentes">Mais frequentes</h2>
+      <ul class="tax-lista cartao-cats">
+        {featured.map(({ label, href, count }) => (
+          <li>
+            <a class="badge badge-tag" href={href}>
+              <span>{label}</span>
+              <span class="contagem">{count}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="secao-tags" aria-labelledby="indice-alfabetico">
+      <h2 id="indice-alfabetico">Índice alfabético</h2>
+      <nav class="alfa-barra" aria-label="Atalhos alfabéticos de tags">
+        <ul>
+          {groups.map(({ id, label }) => (
+            <li><a href={`#${id}`}>{label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      {groups.map(({ id, label, items }) => (
+        <div class="grupo-tags" id={id}>
+          <h3>{label}</h3>
+          <ul class="tax-lista">
+            {items.map(tag => (
+              <li>
+                <a class="badge badge-tag" href={tag.href}>
+                  <span>{tag.label}</span>
+                  <span class="contagem">{tag.count}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  </section>
+</BaseLayout>

@@ -10,7 +10,6 @@ tags:
   - "controlador"
   - "controllers"
   - "data-protection"
-  - "data-protection-officer"
   - "dpo"
   - "gdpr"
   - "lgpd"
@@ -19,7 +18,6 @@ tags:
   - "processador"
   - "processors"
   - "protecao-de-dados"
-  - "rgpd"
 ---
 
 ***

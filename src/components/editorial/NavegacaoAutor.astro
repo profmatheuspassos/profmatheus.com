@@ -1,0 +1,19 @@
+---
+import { AUTHOR_SUBPAGES } from '../../lib/site.mjs';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+<nav class="nav-autor" aria-label="Seção Sobre o autor" data-pagefind-ignore>
+  <p class="nav-autor-titulo">Nesta seção</p>
+  <ul>
+    {AUTHOR_SUBPAGES.map(({ href, label }) => (
+      <li>
+        <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
+      </li>
+    ))}
+  </ul>
+</nav>

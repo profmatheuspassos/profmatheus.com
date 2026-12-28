@@ -7,11 +7,9 @@ categories:
   - "democracia"
   - "politica"
 tags:
-  - "aecio"
   - "aecio-neves"
   - "congresso-nacional"
   - "dem"
-  - "dilma"
   - "dilma-rousseff"
   - "gilberto-kassab"
   - "jose-serra"
@@ -22,7 +20,6 @@ tags:
   - "psd"
   - "psdb"
   - "pt"
-  - "serra"
 ---
 
 **O Globo**

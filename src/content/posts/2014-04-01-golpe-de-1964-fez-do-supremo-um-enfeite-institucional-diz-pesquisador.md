@@ -24,7 +24,6 @@ tags:
   - "poder-judiciario"
   - "redemocratizacao"
   - "regime-militar"
-  - "stf"
   - "supremo-tribunal-federal"
 ---
 
