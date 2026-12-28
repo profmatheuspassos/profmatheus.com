@@ -1,6 +1,6 @@
 # Pendências
 
-## Decisões fechadas até a Sessão 8
+## Decisões fechadas até a Sessão 9 (migração concluída)
 
 As escolhas abaixo substituem as alternativas ainda apresentadas como abertas nos documentos de descoberta. A data e as evidências constam no [histórico](historico.md).
 
@@ -47,10 +47,18 @@ As escolhas abaixo substituem as alternativas ainda apresentadas como abertas no
 | S7-4 | B | Pinagem por SHA completo de todas as GitHub Actions (`ci.yml` e `publicar.yml`), `AddType application/pdf .pdf`, `COOP`/`CORP` (`same-origin`), `alt` preenchido nas 4 imagens informativas e reforço de `scripts/conferir-build.mjs` (0 `.map`/`sourceMappingURL`, `alt` obrigatório e allowlist estrita de e-mails mantendo a saída padrão do Pagefind). |
 | S7-5 | A | Validador HTTP somente leitura `scripts/conferir-servidor.mjs` (`npm run check:server`) com suíte unitária e roteiro *go/no-go* de pré-produção e reversão em `docs/homologacao.md`. |
 | S8-1 | B | Ativar disparo automático de `.github/workflows/publicar.yml` em `push` na `main` com `paths-ignore: ['docs/**', 'README.md']`, mantendo `workflow_dispatch`, após virada validada na Hostinger. |
+| S9-1 | B | Manter o repositório privado temporário `wp-export-tmp` por 7 dias após a publicação (`2027-01-04`) antes da exclusão manual. |
+| S9-2 | A | Manter o banco de dados legado do WordPress inativo na Hostinger por 7 dias (`2027-01-04`) antes da exclusão manual, preservando o backup manual completo gerado em `2026-12-28 15:18`. |
+| S9-3 / S9-5 / S9-6 | A | Encerrar definitivamente o projeto na Sessão 9 (sem abrir Sessão 10), mantendo scripts e documentos de migração como registro histórico sem alterar código, scripts, testes ou workflows, e documentando no `README.md` a nota técnica sobre as travas de paridade de `scripts/conferir-build.mjs` e `src/data/taxonomias.json` para a eventual primeira publicação futura. |
 
-## Decisões em aberto
+## Decisões em aberto e ações manuais pós-migração
 
-Nenhuma decisão técnica, editorial ou de publicação em aberto. Resta apenas a **Sessão 9 — Encerramento e limpeza de `wp-export-tmp`**, mediante aceite separado de Matheus.
+**Migração concluída em `2026-12-28`.** Nenhuma decisão técnica, editorial ou de publicação permanece em aberto. Restam exclusivamente duas ações manuais de limpeza pós-migração agendadas para **`2027-01-04`** (7 dias após a virada):
+
+| Data prevista | Responsável | Ação manual pós-migração | Referência |
+| --- | --- | --- | --- |
+| `2027-01-04` | Matheus | Excluir manualmente o repositório privado temporário `wp-export-tmp` após o período de retenção de 7 dias. | `S9-1B` |
+| `2027-01-04` | Matheus | Remover manualmente o banco de dados legado do WordPress (inativo na Hostinger), mantendo preservado o backup manual completo de `2026-12-28 15:18`. | `S9-2A` |
 
 ## Segurança e operação
 
@@ -112,6 +120,6 @@ O acervo reúne 773 posts, 22 páginas importadas do WordPress e 1 página insti
 | Integrada | Sessão 6 | Merge confirmado em `70bf430415bc6065368de8af3bf0c227aa7137e5` (redirecionamentos `301`/`410`, `/rss.xml`, `/sitemap.xml`, `/robots.txt`). |
 | Integrada | Sessão 7 | Merge confirmado em `8efc81414ee0b01d15c4dfe84cb2d52142213452` (sanitização `S7-1A`, `ARCHIVE_NOTICE` `S7-2A`, `/aviso-de-privacidade-geral/` `S7-3A`, pinagem SHA + `COOP`/`CORP` `S7-4B`, `check:server` e `docs/homologacao.md` `S7-5A`). |
 | Concluída | Sessão 8 | Publicação na Hostinger (`publicacao` `2b23285` / `main@8efc814`), CDN desativada, backup manual (`15:18`), `conferir-servidor.yml` (`db2ff05`) com `26/26` `[OK]`, conferência visual (Safari/iPad) e ativação de `S8-1B` em `publicar.yml`. |
-| Aguardar aceite | Sessão 9 (Matheus) | Encerramento e limpeza de `wp-export-tmp` após verificação da recuperação e da retenção privada. |
+| Concluída | Sessão 9 | Documentação final (`README.md`, `docs/pendencias.md`, `docs/historico.md`, `docs/como-trabalhamos.md`), encerramento definitivo do projeto (`S9-3A` / `S9-5A` / `S9-6A`) e agendamento das duas ações manuais de retenção para `2027-01-04` (`S9-1B`, `S9-2A`). |
 
 Ao concluir cada item, registrar evidência e sessão no histórico e atualizar esta fila. Novas pendências devem identificar responsável, dependência e critério de conclusão.
