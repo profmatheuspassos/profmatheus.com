@@ -1,6 +1,6 @@
 # Pendências
 
-## Decisões fechadas até a Sessão 6
+## Decisões fechadas até a Sessão 8
 
 As escolhas abaixo substituem as alternativas ainda apresentadas como abertas nos documentos de descoberta. A data e as evidências constam no [histórico](historico.md).
 
@@ -46,10 +46,11 @@ As escolhas abaixo substituem as alternativas ainda apresentadas como abertas no
 | S7-3 | A | Nova página nativa `/aviso-de-privacidade-geral/` (`Aviso de Privacidade`, identificando a Hostinger e o canal `contato@dponapratica.com.br`), remoção de `/termos-de-uso-dos-comentarios/` (`177467` em `excluded`) com `301` para `/termos-de-uso-do-site/`, `301` de `/politica-de-privacidade/` → `/aviso-de-privacidade-geral/`, rodapé atualizado para `Privacidade` e revisão das páginas institucionais. |
 | S7-4 | B | Pinagem por SHA completo de todas as GitHub Actions (`ci.yml` e `publicar.yml`), `AddType application/pdf .pdf`, `COOP`/`CORP` (`same-origin`), `alt` preenchido nas 4 imagens informativas e reforço de `scripts/conferir-build.mjs` (0 `.map`/`sourceMappingURL`, `alt` obrigatório e allowlist estrita de e-mails mantendo a saída padrão do Pagefind). |
 | S7-5 | A | Validador HTTP somente leitura `scripts/conferir-servidor.mjs` (`npm run check:server`) com suíte unitária e roteiro *go/no-go* de pré-produção e reversão em `docs/homologacao.md`. |
+| S8-1 | B | Ativar disparo automático de `.github/workflows/publicar.yml` em `push` na `main` com `paths-ignore: ['docs/**', 'README.md']`, mantendo `workflow_dispatch`, após virada validada na Hostinger. |
 
 ## Decisões em aberto
 
-Nenhuma decisão técnica ou editorial em aberto para o build estático. Seguem pendentes apenas a execução do roteiro de homologação (`docs/homologacao.md`), DNS/TLS e a virada de produção na Sessão 8.
+Nenhuma decisão técnica, editorial ou de publicação em aberto. Resta apenas a **Sessão 9 — Encerramento e limpeza de `wp-export-tmp`**, mediante aceite separado de Matheus.
 
 ## Segurança e operação
 
@@ -85,16 +86,16 @@ O executor e o revisor devem repetir a auditoria e verificar as cadeias a cada m
 
 Na Sessão 7, `package-lock.json` permaneceu intocado e a auditoria confirmou novamente `0` críticos e exatamente os mesmos nove GHSAs, severidades e pacotes afetados da exceção S1.5-A.
 
-**Produção continua bloqueada.** Não disparar `publicar.yml`. Manter o fluxo manual restrito à `main`, validar mídias antes do processamento e sanitizar HTML externo antes da importação. O tratamento de imagens pelo Sätteri cobre somente parte desse trabalho.
+**Produção ativa em `https://profmatheus.com` (Sessão 8 concluída em 2026-12-28).** A publicação ocorre pela branch `publicacao` a partir da `main` via `.github/workflows/publicar.yml` (`push` na `main` ignorando `docs/**` e `README.md`, além de `workflow_dispatch`, decisão `S8-1B`). Manter a validação de mídias e sanitização antes de novos conteúdos; o tratamento de imagens pelo Sätteri cobre somente parte desse trabalho.
 
-A inspeção do Playwright confirmou que, com `CHROMIUM_PATH` ausente ou vazio, o teste usa o Chromium gerenciado pelo Playwright. Confirmar esse comportamento no GitHub Actions ao abrir o PR.
+A inspeção do Playwright confirmou que, com `CHROMIUM_PATH` ausente ou vazio, o teste usa o Chromium gerenciado pelo Playwright (validado na CI do GitHub Actions).
 
 | Estado | Responsável | Evidência necessária |
 | --- | --- | --- |
-| Em revisão | Executor e revisor | Conferir as duas dependências da 3A, a exceção S1.5-A e os hashes do build na revisão independente. |
-| A confirmar | Matheus e revisor | Conferir o resultado da CI no PR e após o merge. Confirmar permissões de escrita restritas à publicação e proteção da branch de destino. |
-| A confirmar | Matheus e executor | Conferir DNS, TLS dos dois hosts e comportamento do servidor para 301, 410, HSTS, CSP, COOP/CORP, MIME, cache e 404 na homologação (`docs/homologacao.md` e `npm run check:server`). |
-| A confirmar | Matheus | Confirmar acesso, backup restaurável, diretório de destino e vínculo da Hostinger com `publicacao`. Validar a transferência do `.htaccess` e só ativar o gatilho automático na virada aprovada. |
+| Confirmada | Executor e revisor | Conferidas as dependências da 3A, a exceção S1.5-A e os hashes do build até a Sessão 7 (`8efc814`). |
+| Confirmada | Matheus e revisor | CI verde na `main` (`8efc814`, `db2ff05`) e permissões de escrita restritas ao job `publicar`. |
+| Confirmada | Matheus e executor | DNS, TLS dos dois hosts e `26/26` `[OK]` em `301`, `410`, `HSTS`, `CSP`, `COOP`/`CORP`, MIME, cache e `404` validados em produção via `.github/workflows/conferir-servidor.yml` (`db2ff05`), mais conferência visual no Safari/iPad. |
+| Confirmada | Matheus | CDN desativada, backup manual completo do WordPress (arquivos + banco de dados) criado em `2026-12-28` às `15:18`, vínculo da Hostinger com `publicacao` (`2b23285`) com implantação automática ativa, `.htaccess` confirmado e `S8-1B` ativado. |
 
 ## Fila de trabalho
 
@@ -109,8 +110,8 @@ O acervo reúne 773 posts, 22 páginas importadas do WordPress e 1 página insti
 | Integrada | Sessão 4 | Merge confirmado em `3519150` (176 mídias com 0 EXIF e ≤ 1600 px, 25 documentos próprios e exclusão de `2710`). |
 | Integrada | Sessão 5 | Merge confirmado em `00b9ab4` (`46` categorias, `1.481` tags canônicas, `57` aliases D3, `/blog/page/2/`…`/31/`, `/2009/`…`/2020/`, `2.370` HTMLs). |
 | Integrada | Sessão 6 | Merge confirmado em `70bf430415bc6065368de8af3bf0c227aa7137e5` (redirecionamentos `301`/`410`, `/rss.xml`, `/sitemap.xml`, `/robots.txt`). |
-| Em revisão | Sessão 7 | Sanitização dos documentos (`S7-1A`), `ARCHIVE_NOTICE` (`S7-2A`), `/aviso-de-privacidade-geral/` + revisão institucional (`S7-3A`), pinagem por SHA + `COOP`/`CORP` + higiene `dist/` (`S7-4B`), `scripts/conferir-servidor.mjs` e `docs/homologacao.md` (`S7-5A`). Conferir CI do PR e revisão independente. |
-| Aberta | Executor e revisor da Sessão 8 | Executar `docs/homologacao.md`, backup, virada controlada na Hostinger, `npm run check:server` em produção e registro final. |
-| Aguardar aceite | Matheus | Autorizar separadamente a limpeza de `wp-export-tmp` após verificação da recuperação e da retenção privada. |
+| Integrada | Sessão 7 | Merge confirmado em `8efc81414ee0b01d15c4dfe84cb2d52142213452` (sanitização `S7-1A`, `ARCHIVE_NOTICE` `S7-2A`, `/aviso-de-privacidade-geral/` `S7-3A`, pinagem SHA + `COOP`/`CORP` `S7-4B`, `check:server` e `docs/homologacao.md` `S7-5A`). |
+| Concluída | Sessão 8 | Publicação na Hostinger (`publicacao` `2b23285` / `main@8efc814`), CDN desativada, backup manual (`15:18`), `conferir-servidor.yml` (`db2ff05`) com `26/26` `[OK]`, conferência visual (Safari/iPad) e ativação de `S8-1B` em `publicar.yml`. |
+| Aguardar aceite | Sessão 9 (Matheus) | Encerramento e limpeza de `wp-export-tmp` após verificação da recuperação e da retenção privada. |
 
 Ao concluir cada item, registrar evidência e sessão no histórico e atualizar esta fila. Novas pendências devem identificar responsável, dependência e critério de conclusão.

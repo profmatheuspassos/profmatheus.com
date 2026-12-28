@@ -39,8 +39,14 @@ test('validação idêntica nos dois builds, com acesso apenas de leitura e Acti
   ]);
 });
 
-test('publicação exclusivamente manual na main, com escrita isolada', () => {
-  assert.deepEqual(Object.keys(deploy.on), ['workflow_dispatch']);
+test('publicação na main por push (ignorando documentação) ou disparo manual, com escrita isolada', () => {
+  assert.deepEqual(deploy.on, {
+    push: {
+      branches: ['main'],
+      'paths-ignore': ['docs/**', 'README.md'],
+    },
+    workflow_dispatch: null,
+  });
   assert.deepEqual(Object.keys(deploy.jobs), ['build', 'publicar']);
   for (const job of Object.values(deploy.jobs)) assert.equal(job.if, "github.ref == 'refs/heads/main'");
   assert.equal(deploy.jobs.publicar.needs, 'build');

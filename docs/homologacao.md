@@ -2,7 +2,7 @@
 
 Este documento define o checklist executável de pré-produção, a verificação automatizada de servidor e o plano de reversão para a virada do `profmatheus.com` (Sessão 8).
 
-> **Regra de segurança:** produção permanece bloqueada até que todos os critérios *go/no-go* abaixo sejam confirmados e registrados. Não ativar disparo automático em `.github/workflows/publicar.yml` antes da virada aprovada.
+> **Status (2026-12-28):** a virada da Sessão 8 foi concluída e validada em produção (`26/26` verificações aprovadas via `.github/workflows/conferir-servidor.yml`), com disparo automático ativado em `.github/workflows/publicar.yml` (`S8-1B`). Este documento permanece como roteiro de referência operacional e plano de reversão (*rollback*).
 
 ---
 
