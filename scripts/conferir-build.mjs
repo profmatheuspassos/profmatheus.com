@@ -4,10 +4,12 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import domino from '@mixmark-io/domino';
+import { XMLParser, XMLValidator } from 'fast-xml-parser';
 import sharp from 'sharp';
 import { parse } from 'yaml';
-import { ARCHIVE_NOTICE, SITE_URL, LANGUAGE, siteUrl } from '../src/lib/site.mjs';
-import { readCsp, renderHtaccess } from './htaccess.mjs';
+import { ARCHIVE_NOTICE, SITE_URL, SITE_NAME, LANGUAGE, RSS_PATH, SITEMAP_PATH, siteUrl } from '../src/lib/site.mjs';
+import { RSS_LIMIT, toRfc2822 } from '../src/lib/rss.mjs';
+import { FIXED_REDIRECTS, readCsp, renderHtaccess } from './htaccess.mjs';
 import { privacy } from './importar-wordpress.mjs';
 import { archive, catalog, excluded, sourceFile } from './piloto.mjs';
 import { POSTS_PER_PAGE, blogPageCount, blogPageRoute, formatDate } from '../src/lib/editorial.mjs';
@@ -135,6 +137,7 @@ async function checkHtml(policy) {
   const legacy = [];
   const retired = new Set();
   const seenBlogPosts = [];
+  const indexableRoutes = new Set();
 
   for (const [path, file] of routes) {
     await checkFile(file);
@@ -193,7 +196,12 @@ async function checkHtml(policy) {
       assert.equal(robots?.getAttribute('content'), 'noindex, follow', 'Esperado noindex, follow em ' + path);
     } else {
       assert.equal(robots ?? null, null, 'meta robots inesperado em ' + path);
+      indexableRoutes.add(path);
     }
+
+    const rssAlternate = doc.querySelectorAll('link[rel=alternate][type="application/rss+xml"]');
+    assert.equal(rssAlternate.length, 1, 'Esperado link alternate RSS em ' + path);
+    assert.equal(rssAlternate[0].getAttribute('href'), RSS_PATH);
 
     assert.equal(doc.documentElement.lang, LANGUAGE);
     assert.ok(doc.title && doc.querySelector('main h1'));
@@ -282,6 +290,113 @@ async function checkHtml(policy) {
   assert.equal(createHash('sha256').update(legacy.sort().join('\n')).digest('hex'), legacyDigest,
     'Conjunto de referências históricas divergente.');
   for (const [path, fragment] of fragments) assert.ok(anchors.get(path)?.has(fragment), 'Fragmento ausente: ' + path + '#' + fragment);
+  return indexableRoutes;
+}
+
+async function checkRobots() {
+  const robots = await readFile(join('dist', 'robots.txt'), 'utf8');
+  assert.equal(robots, `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl(SITEMAP_PATH)}\n`);
+}
+
+async function checkSitemap(indexableRoutes) {
+  const xml = await readFile(join('dist', 'sitemap.xml'), 'utf8');
+  assert.equal(XMLValidator.validate(xml), true, 'XML inválido em dist/sitemap.xml.');
+  const parser = new XMLParser({
+    ignoreAttributes: false,
+    attributeNamePrefix: '@_',
+    isArray: (_name, jPath) => jPath === 'urlset.url',
+  });
+  const doc = parser.parse(xml);
+  assert.equal(doc.urlset?.['@_xmlns'], 'http://www.sitemaps.org/schemas/sitemap/0.9');
+  const entries = doc.urlset.url ?? [];
+  assert.equal(entries.length, 1351, 'Esperadas exatamente 1.351 URLs no sitemap.xml.');
+  assert.ok(entries.every(entry => !Object.hasOwn(entry, 'lastmod')), 'sitemap.xml não deve conter lastmod.');
+  const locs = entries.map(entry => entry.loc);
+  assert.equal(new Set(locs).size, locs.length, 'URL duplicada em sitemap.xml.');
+  assert.deepEqual([...locs].sort(), [...indexableRoutes].map(siteUrl).sort(),
+    'sitemap.xml diverge das rotas HTML indexáveis.');
+}
+
+async function checkRss() {
+  const xml = await readFile(join('dist', 'rss.xml'), 'utf8');
+  privacy(xml, 0);
+  assert.equal(XMLValidator.validate(xml), true, 'XML inválido em dist/rss.xml.');
+  const parser = new XMLParser({
+    ignoreAttributes: false,
+    attributeNamePrefix: '@_',
+    isArray: (_name, jPath) => ['rss.channel.item', 'rss.channel.item.category'].includes(jPath),
+  });
+  const doc = parser.parse(xml);
+  assert.equal(doc.rss?.['@_version'], '2.0');
+  const channel = doc.rss?.channel;
+  assert.equal(channel?.title, SITE_NAME);
+  assert.equal(channel?.link, siteUrl('/'));
+  assert.equal(channel?.language, LANGUAGE);
+  assert.equal(channel?.['atom:link']?.['@_href'], siteUrl(RSS_PATH));
+  assert.equal(channel?.['atom:link']?.['@_rel'], 'self');
+  assert.equal(channel?.lastBuildDate, toRfc2822(orderedPosts[0].pubDate));
+  const items = channel?.item ?? [];
+  assert.equal(items.length, RSS_LIMIT, 'Esperados exatamente 30 itens no rss.xml.');
+  for (const [i, item] of items.entries()) {
+    const expected = orderedPosts[i];
+    const expectedLink = siteUrl(expected.path);
+    assert.equal(item.title, expected.title);
+    assert.equal(item.link, expectedLink);
+    assert.equal(item.guid?.['#text'], expectedLink);
+    assert.equal(item.pubDate, toRfc2822(expected.pubDate));
+    assert.ok(typeof item.description === 'string' && item.description.trim().length > 0,
+      'Descrição vazia no RSS para ' + expected.slug);
+    assert.doesNotMatch(item.description, /<[^>]+>/, 'HTML cru na descrição RSS de ' + expected.slug);
+  }
+}
+
+function checkHtaccessRules(htaccess) {
+  assert.ok(htaccess.includes('AddType application/rss+xml .xml'));
+  assert.ok(htaccess.includes('AddCharset utf-8 .xml'));
+  assert.ok(htaccess.includes('ForceType application/xml'));
+
+  const legacySection = htaccess.split('# HTTP e www chegam ao HTTPS canônico')[0];
+  const validTargets = new Set([...routes.keys(), RSS_PATH]);
+  const rules = [];
+  let pendingConds = [];
+  for (const rawLine of legacySection.split('\n')) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    if (line.startsWith('RewriteCond ')) {
+      pendingConds.push(line.slice('RewriteCond '.length));
+      continue;
+    }
+    if (line.startsWith('RewriteRule ')) {
+      const m = line.match(/^RewriteRule\s+"([^"]+)"\s+(?:"([^"]+)"|(-))\s+\[([^\]]+)\]$/);
+      assert.ok(m, 'RewriteRule legada inesperada: ' + line);
+      const [, pattern, target, dash, flagsStr] = m;
+      const flags = flagsStr.split(',');
+      rules.push({ conds: pendingConds, pattern, target: target ?? dash, flags });
+      pendingConds = [];
+      if (target && !target.includes('$1') && !target.includes('%{')) {
+        const destUrl = new URL(target);
+        assert.equal(destUrl.origin, SITE_URL);
+        assert.ok(validTargets.has(destUrl.pathname), 'Destino de 301 ausente em dist/: ' + target);
+      }
+    }
+  }
+
+  for (const { to } of FIXED_REDIRECTS) assert.ok(validTargets.has(to));
+  for (const [alias, canonical] of Object.entries(TAG_ALIASES)) {
+    assert.ok(legacySection.includes(`^tag/${alias}(?:/page/[1-9][0-9]*)?/?$`), 'Alias D3 ausente no .htaccess: ' + alias);
+    assert.ok(validTargets.has(`/tag/${canonical}/`), 'Destino canônico ausente em dist/: ' + canonical);
+  }
+
+  // Nenhuma rota real do build (sem query string) pode ser capturada por regras legadas 301/410/404.
+  const allLivePaths = [...routes.keys(), RSS_PATH, SITEMAP_PATH, '/robots.txt'];
+  for (const livePath of allLivePaths) {
+    const rel = livePath.slice(1);
+    for (const { conds, pattern, flags } of rules) {
+      if (conds.some(c => c.startsWith('%{QUERY_STRING}'))) continue;
+      const re = new RegExp(pattern, flags.includes('NC') ? 'i' : '');
+      assert.ok(!re.test(rel), `Rota real ${livePath} capturada por regra legada: ${pattern}`);
+    }
+  }
 }
 
 async function checkMedia() {
@@ -369,7 +484,11 @@ assert.doesNotMatch(policy, /'unsafe-(?:eval|inline)'/);
 assert.match(htaccess, /Strict-Transport-Security "max-age=31536000" "expr=%\{HTTPS\} == 'on'"/);
 assert.doesNotMatch(htaccess, /includeSubDomains|preload/i);
 await checkSources();
-await checkHtml(policy);
+const indexableRoutes = await checkHtml(policy);
+await checkRobots();
+await checkSitemap(indexableRoutes);
+await checkRss();
+checkHtaccessRules(htaccess);
 await checkMedia();
 await checkSearch();
-console.log('2370 HTMLs, 46 categorias, 1481 tags, 12 anos, 31 páginas de blog, 176 mídias (0 EXIF), 25 documentos, links, canonical, noindex, tema, 2 WOFF2, CSP, HSTS e 796 documentos Pagefind em pt-br conferidos.');
+console.log('2370 HTMLs, 1351 URLs no sitemap, 30 itens no RSS, robots.txt, .htaccess, 46 categorias, 1481 tags, 12 anos, 31 páginas de blog, 176 mídias (0 EXIF), 25 documentos, links, canonical, noindex, tema, 2 WOFF2, CSP, HSTS e 796 documentos Pagefind em pt-br conferidos.');
