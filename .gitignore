@@ -1,6 +1,8 @@
 # WordPress, backups e material de trabalho privado
 *.[xX][mM][lL]
 *.[xX][mM][lL].*
+!src/pages/rss.xml.ts
+!src/pages/sitemap.xml.ts
 *.wxr
 *.sql
 *.sql.*
