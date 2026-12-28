@@ -1,5 +1,15 @@
 # Histórico do profmatheus.com
 
+## 2026-12-28 · Sessão 9 · Encerramento, documentação final e retenção pós-migração
+
+A branch `docs/sessao-9-encerramento` partiu de `origin/main` em `d448adba28fbf9870f994de86249ea5ef3c0770e` (merge da Sessão 8, PR #12). Conforme as decisões finais de encerramento, não houve alteração em código do site, conteúdo editorial, scripts, testes, dependências (`package.json` / `package-lock.json`) ou workflows (`.github/workflows/*`).
+
+**Decisões finais de encerramento (`S9-1B`, `S9-2A`, `S9-3A` / `S9-5A` / `S9-6A`).** Definida a retenção de 7 dias após a virada (`2027-01-04`) antes da exclusão manual do repositório privado temporário `wp-export-tmp` (`S9-1B`) e da remoção manual do banco de dados legado do WordPress mantido inativo na Hostinger (`S9-2A`), preservando o backup manual completo gerado em `2026-12-28 15:18`. Scripts e documentos da migração permanecem em `profmatheus.com` como registro histórico (`S9-3A`), encerrando definitivamente o projeto na Sessão 9 sem abrir Sessão 10 (`S9-5A` / `S9-6A`).
+
+**Documentação final.** Atualizado integralmente o `README.md` para refletir o estado em produção (`https://profmatheus.com`), stack técnica e versões reais de `package.json`, separação entre operação contínua e registro histórico da migração, todos os comandos e os três workflows (`ci.yml`, `publicar.yml` com `paths-ignore: ['docs/**', 'README.md']` e `conferir-servidor.yml`), além do guia para futuras publicações em Markdown com nota técnica explícita sobre as travas de paridade de `scripts/conferir-build.mjs` e o cadastro de taxonomias em `src/data/taxonomias.json`. Atualizados `docs/pendencias.md` (migração formalmente marcada como concluída, restando apenas as duas ações manuais de `2027-01-04` e a exceção vigente `S1.5-A` preservada) e `docs/como-trabalhamos.md` (ajuste pontual na linha 40 refletindo a integração ativa na Hostinger pela branch `publicacao`).
+
+**Verificação local.** Conferido o escopo estrito do diff (exatamente os 4 arquivos de documentação autorizados), integridade de todos os links relativos internos, ausência de caminhos absolutos de ambiente ou dados sensíveis e passagem integral de `npm test` (`69/69`). Por alterar apenas `README.md` e `docs/**`, o PR aciona `.github/workflows/ci.yml` e o merge na `main` é ignorado por `.github/workflows/publicar.yml` (`paths-ignore`).
+
 ## 2026-12-28 · Sessão 8 · Publicação na Hostinger e validação em produção
 
 A publicação partiu de `origin/main` em `8efc81414ee0b01d15c4dfe84cb2d52142213452` (merge da Sessão 7), com o workflow de validação externa integrado em `db2ff051986fcf30646e4b56f4cf8358b5453071` (`feat/sessao-8-workflow-conferir-servidor`) e fechamento na branch `feat/sessao-8-fechamento-publicacao`. Não foram alterados código do site, conteúdo editorial, `.htaccess`, `package.json` ou `package-lock.json`.
