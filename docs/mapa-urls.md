@@ -20,25 +20,25 @@ A página inicial “Bem-Vindo!” ocupa a raiz. A listagem estática em `/blog/
 - **Aliases.** Conferir os metadados antigos antes de gerar regras. Há 1.675 entradas de slug antigo em 63 publicações, 1.674 vazias e uma preenchida, além de uma entrada de data antiga. Reconstruir e testar o caminho antes de cadastrá-lo.
 - **Destino.** A coluna final de caminhos é relativa ao host decidido em D1. No host escolhido, servir o destino em 200. No secundário, aplicar 301 direto ao mesmo caminho no canônico. Evitar encadear troca de domínio, protocolo e alias.
 
-## Cobertura complementar proposta
+## Cobertura complementar implementada (Sessão 6)
 
-As famílias abaixo são hipóteses de compatibilidade sujeitas a conferência. O cadastro de um termo ou mês não comprova a existência de seu arquivo. Levantar as bases, slugs, paginações e feeds efetivamente publicados antes de fechar o manifesto.
+As regras abaixo são geradas dinamicamente em `dist/.htaccess` por `scripts/htaccess.mjs` (com derivação automática dos anos publicados e da faixa de paginação em `dist/`) e validadas em `scripts/conferir-build.mjs` e `scripts/htaccess.test.mjs`, todas em salto único para `https://profmatheus.com/...`, sem ciclos e sem `301` para `404`.
 
-| Origem a validar | Destino e regra |
+| Origem | Destino e regra implementada |
 | --- | --- |
-| `/category/slug/` e `/tag/slug/` | 301 para `/categorias/slug/` e `/tags/slug/` se os índices existirem. Mapear variantes e fusões aprovadas individualmente. |
-| `/AAAA/`, `/AAAA/MM/` e `/AAAA/MM/DD/` | Gerar arquivos estáticos para as datas existentes, no mesmo caminho, com a lista do período. |
-| `/page/N/` | Conferir ordem, tamanho e conteúdo da página original. Avaliar a paginação na Sessão 5. A listagem integral ocupa `/blog/`. |
-| Paginação de termo ou data com `/page/N/` | Usar a página correspondente no novo índice ou a lista integral equivalente se couber em uma página. Conferir os itens de cada faixa e retornar 404 para números inexistentes. |
-| `/feed/` e `/feed/rss2/` | 301 para `/rss.xml` com posts publicados, datas originais e URLs absolutas. |
-| `/category/slug/feed/` e `/tag/slug/feed/` | O DPO envia os dois ao RSS geral. Para preservar a seleção de assinantes, propor feeds estáticos filtrados em `/categorias/slug/rss.xml` e `/tags/slug/rss.xml` e 301 por termo confirmado. |
-| `/comments/feed/` e feeds individuais de comentários | O DPO redireciona o primeiro ao RSS geral. Aqui propor 410 para feeds de comentários descontinuados, sem redistribuir conversas. |
-| `/wp-content/uploads/…`, variantes e páginas de anexo | Identificar cada arquivo autorizado e seus aliases. Preservar o caminho público ou usar 301 para o binário revisado. Se houver página de anexo com conteúdo editorial, conferir antes de redirecionar. Nunca redirecionar para acervo privado. |
-| Consultas `?p=ID` e `?page_id=ID` | Validar existência e usar 301 apenas para IDs do catálogo editorial, retirando a chave de roteamento. |
-| Arquivos de autor e outros aliases | Conferir em ambiente privado. Quando equivalentes, apontar ao índice de artigos. Não incluir identificadores de conta no manifesto público. |
-| Consultas da busca antiga | Não reproduzir pesquisa de servidor. Se D2 mantiver a busca, oferecer `/buscar/` sem transmitir a consulta a terceiros. |
+| `/category/<slug>/` e `/tag/<slug>/` | Preservadas em `200` (Sessão 5: `46` categorias e `1.481` tags canônicas). Os `57` aliases D3 de `src/data/taxonomias.json` (`/tag/<alias>/` e `/tag/<alias>/page/<N>/`) recebem `301` direto para `/tag/<canônico>/`. |
+| `_wp_old_slug` (`177425`) e `_wp_old_date` (`178866`) | `301` direto de `/2017/05/11/os-aparelhos-ideologicos-estado-2/` → `/2017/05/11/os-aparelhos-ideologicos-do-estado-2/` e `/2018/09/28/sorteio-dos-40-mil-inscritos-no-canal/` → `/2018/09/27/sorteio-dos-40-mil-inscritos-no-canal/`. |
+| Atalhos internos publicados (`S6-4A`) | `301` direto para `/livros/` → `/sobre-o-autor/livros/`, `/cursos/` → `/sobre-o-autor/cursos/` e `/inscreva-se/` → `/inscreva-se-em-nossa-lista/`. Antiga loja, relatórios Jetpack, `/eventos/`, `/ebooks-gratuitos/`, `/listapd/` e itens excluídos em D5/D6 permanecem em `404` natural (sem listar slugs excluídos no `.htaccess`). |
+| `/page/1/`, `/blog/page/1/` e `/page/<N>/` | `301` de `/page/1/` e `/blog/page/1/` → `/blog/`; `301` de `/page/<N>/` (faixa derivada de `dist/blog/page/`, hoje `2`–`31`) → `/blog/page/<N>/`. Números fora da faixa retornam `404`. |
+| Paginação de categorias e tags (`/category/<slug>/page/<N>/`, `/tag/<slug>/page/<N>/`) | `301` para a listagem integral correspondente condicionado a `RewriteCond %{DOCUMENT_ROOT}/.../index.html -f` (slugs inexistentes retornam `404`). |
+| Arquivos mensais, diários e anuais paginados (`/AAAA/MM/`, `/AAAA/MM/DD/`, `/AAAA/.../page/<N>/`) | Restritos aos anos existentes em `dist/` (`2009`–`2020`): `301` para `/AAAA/`, sem interceptar posts `/AAAA/MM/DD/<slug>/`. |
+| `/feed/`, `/feed/rss2/`, `/feed/atom/`, `/feed/rdf/`, `/category/<slug>/feed/` e `/tag/<slug>/feed/` | `301` direto para `/rss.xml` (com os `30` posts mais recentes, RSS 2.0 nativo, descoberto via `<link rel="alternate">`). Feeds de categorias/tags validam existência do termo em `dist/` (ou lista dos `57` aliases D3). |
+| `/comments/feed/` e `/AAAA/MM/DD/<slug>/feed/` (inclusive `/rss2`, `/atom`, `/rdf`) | `410 Gone`, sem redistribuir comentários descontinuados. |
+| `/author/<segmento>(/.*)?` | `301` genérico para `/sobre-o-autor/`, sem gravar nenhum login administrativo no `.htaccess`. |
+| Busca legada na raiz (`/?s=...`) | `301` para `/buscar/` com descarte da query string (`QSD`), sem enviar termos ao servidor. |
+| `/sitemap.xml` e `/robots.txt` | Endpoints estáticos nativos: `sitemap.xml` sem `<lastmod>` com exatamente as `1.351` rotas HTML indexáveis (paridade 1:1 com páginas sem `noindex`) e `robots.txt` declarando `Sitemap: https://profmatheus.com/sitemap.xml`. |
 
-No gerador de `.htaccess`, testar primeiro os aliases específicos, depois as famílias e a normalização canônica. Validar que nenhuma regra capture um destino estático, crie ciclos ou aponte para 404. Preservar âncoras em links internos. Para arquivos ausentes, registrar a falha e procurar a fonte, evitando redirecionamentos genéricos para a raiz.
+O verificador `scripts/conferir-build.mjs` confirma que todos os destinos fixos de `301` existem em `dist/`, que nenhuma das `2.370` rotas reais (nem `rss.xml`, `sitemap.xml` ou `robots.txt`) é capturada por regras legadas, e preserva intacto o `legacyDigest` das referências históricas nos `796` Markdowns.
 
 ## Mapeamento editorial completo
 

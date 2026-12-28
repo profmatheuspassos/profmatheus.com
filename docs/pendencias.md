@@ -1,6 +1,6 @@
 # Pendências
 
-## Decisões fechadas até a Sessão 5
+## Decisões fechadas até a Sessão 6
 
 As escolhas abaixo substituem as alternativas ainda apresentadas como abertas nos documentos de descoberta. A data e as evidências constam no [histórico](historico.md).
 
@@ -36,10 +36,15 @@ As escolhas abaixo substituem as alternativas ainda apresentadas como abertas no
 | S4-8 | A | Fallback para `.gif` reprocessado sem metadados no GIF animado de `179901` (`mjbcJBhonsRS4sjyhckjjry7qr62-zsj432i2.gif`), cujo WebP animado (q=60, effort=6) superou o original. |
 | S4-9 | A | Reescrever os 122 links `<a href>` envolventes de imagens recuperadas para `/midia/...`, preservando intactos os 28 links com destino editorial distinto. |
 | D3 | C | Escopo intermediário: consolidados 57 aliases em 54 tags canônicas (`1.537` → `1.481` tags), com `gdpr` (`GDPR`) como canônico de `rgpd` e `regulamento-geral-de-protecao-de-dados`. Mapa legível por máquina em `src/data/taxonomias.json` (`tagAliases`) para gerar 301 na Sessão 6. |
+| S6-1 | A | Feed `/rss.xml` nativo em Astro (sem `@astrojs/rss`), determinístico com os `30` posts mais recentes, resumo em texto limpo e descoberta via `<link rel="alternate" type="application/rss+xml">`. |
+| S6-2 | A | `301` para `/rss.xml` em feeds gerais e de taxonomias existentes/aliases D3 (com sufixo opcional `rss2`/`atom`/`rdf`); `410 Gone` em feeds de comentários (`/comments/feed/` e posts `/AAAA/MM/DD/<slug>/feed/`). |
+| S6-3 | A | Regras `301` em salto único no `.htaccess` (sem `?p=`/`?page_id=`): `57` aliases D3 (inclusive `/page/N/`), `_wp_old_slug` (`177425`), `_wp_old_date` (`178866`), paginação `/page/N/` e taxonomias/datas derivadas dinamicamente de `dist/`, `/author/*` genérico (sem logins) e `/?s=...` → `/buscar/` (`QSD`). |
+| S6-4 | A | `301` para os `3` atalhos internos com destino publicado (`/livros/`, `/cursos/`, `/inscreva-se/`). Loja descontinuada, relatórios Jetpack, `/eventos/`, `/ebooks-gratuitos/`, `/listapd/` e itens excluídos em D5/D6 (incluindo atalho cujo destino foi excluído em D5/D6) permanecem em `404` natural. |
+| S6-5 | A | `sitemap.xml` (sem `<lastmod>`, exatamente `1.351` URLs indexáveis) e `robots.txt` via endpoints estáticos nativos em Astro, sem dependências novas. |
 
 ## Decisões em aberto
 
-Nenhuma decisão editorial em aberto. O handoff da Sessão 5 para a Sessão 6 inclui os 57 aliases de tags em `src/data/taxonomias.json` (`tagAliases`) e o padrão de paginação `/blog/page/N/` (`N` de `2` a `31`) para mapeamento de redirecionamentos `301`.
+Nenhuma decisão técnica ou editorial em aberto para o build estático. Seguem pendentes apenas as validações de homologação, DNS/TLS e virada de produção nas Sessões 7 e 8.
 
 ## Segurança e operação
 
@@ -97,8 +102,8 @@ O acervo reúne 773 posts e 23 páginas (796 publicações) com 176 imagens otim
 | Integrada | Sessão 3A | Piloto de 14 publicações integrado em `d6ff49d`. |
 | Integrada | Sessão 3B | Importação integral integrada em `87aa10e`. |
 | Integrada | Sessão 4 | Merge confirmado em `3519150` (176 mídias com 0 EXIF e ≤ 1600 px, 25 documentos próprios e exclusão de `2710`). |
-| Em revisão | Sessão 5 | Taxonomias (`46` categorias, `1.481` tags canônicas, `57` aliases D3 com `gdpr` canônico), paginação `/blog/page/2/`…`/31/`, arquivos anuais `/2009/`…`/2020/`, cabeçalho/rodapé e navegação interna (`2.370` HTMLs, `796` docs Pagefind). Conferir CI do PR e revisão independente. |
-| Aberta | Executor da Sessão 6 | Implementar redirecionamentos `301` (incluindo os `57` aliases de `tagAliases` em `src/data/taxonomias.json` e paginação `/page/N/` → `/blog/page/N/`), regras antigas, feeds, sitemap e equivalência após `301`. |
+| Integrada | Sessão 5 | Merge confirmado em `00b9ab4` (`46` categorias, `1.481` tags canônicas, `57` aliases D3, `/blog/page/2/`…`/31/`, `/2009/`…`/2020/`, `2.370` HTMLs). |
+| Em revisão | Sessão 6 | Redirecionamentos `301`/`410` dinâmicos em `dist/.htaccess` (`77` `RewriteRule`s, `57` aliases D3, `_wp_old_slug`, `_wp_old_date`, paginação, datas `2009`–`2020`, autor, `/?s=`), `/rss.xml` nativo (`30` posts), `/sitemap.xml` (`1.351` URLs), `/robots.txt` e `<link rel="alternate">`. Conferir CI do PR e revisão independente. |
 | Aberta | Executor e revisor das sessões 7 e 8 | Validar homologação, backup, reversão, segurança e publicação. Registrar testes em produção. |
 | Aguardar aceite | Matheus | Autorizar separadamente a limpeza de `wp-export-tmp` após verificação da recuperação e da retenção privada. |
 

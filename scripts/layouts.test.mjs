@@ -82,6 +82,9 @@ for (const [layout, tag, path, extra] of [
     assert.equal(root.querySelector('h1[data-pagefind-meta=title]').textContent, data.title);
     assert.equal(root.querySelector('.prose').textContent, 'Texto do slot');
     assert.equal(doc.querySelector('link[rel=canonical]').getAttribute('href'), siteUrl(path));
+    const rssLink = doc.querySelectorAll('link[rel=alternate][type="application/rss+xml"]');
+    assert.equal(rssLink.length, 1);
+    assert.equal(rssLink[0].getAttribute('href'), '/rss.xml');
     const dates = root.querySelectorAll('.data time');
     assert.equal(dates[0].getAttribute('datetime'), data.pubDate);
     assert.equal(dates[0].textContent, '29 de fevereiro de 2012');

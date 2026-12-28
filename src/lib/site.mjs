@@ -10,6 +10,9 @@ export function siteUrl(path) {
 }
 
 export const SITE_NAME = 'profmatheus.com';
+export const SITE_DESCRIPTION = 'Acervo de textos e publicações de Matheus Passos.';
+export const RSS_PATH = '/rss.xml';
+export const SITEMAP_PATH = '/sitemap.xml';
 
 export const NAVIGATION = [
   { href: '/', label: 'Início' },
