@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
+import { archive } from './piloto.mjs';
 import { pageRoute } from '../src/lib/page-route.mjs';
 import { postRoute } from '../src/lib/post-route.mjs';
 
@@ -40,4 +41,13 @@ test('os contratos reproduzem os 810 destinos documentados, sem colisões', asyn
   assert.ok(paths.has('/'));
   assert.equal(posts, 779);
   assert.equal(paths.size, 810);
+});
+
+test('a seleção editorial ocupa apenas a raiz e as rotas publicáveis', () => {
+  const routes = new Set([...archive.values()].map(item => item.path));
+  assert.equal(routes.size, 797);
+  assert.equal(archive.get(177212).path, '/');
+  for (const reserved of ['/blog/', '/bem-vindo/', '/artigos/', '/buscar/', '/404.html']) {
+    assert.ok(!routes.has(reserved));
+  }
 });

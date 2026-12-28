@@ -27,7 +27,7 @@ export function published(entries) {
  * @param {Page[]} pages
  */
 export function editorialPaths(posts, pages) {
-  const paths = new Set(['/buscar/', '/404.html', '/404/']);
+  const paths = new Set(['/blog/', '/buscar/', '/404.html', '/404/']);
   function reserve(path) {
     if (paths.has(path)) throw new Error('Colisão de rotas em ' + path);
     paths.add(path);

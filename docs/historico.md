@@ -1,5 +1,13 @@
 # Histórico do profmatheus.com
 
+## 2026-12-28 · Sessão 3B · Importação integral do acervo
+
+A branch `feat/sessao-3b-importacao-completa` partiu de `d6ff49decd62c11a42f5f688a7dae820a4b36ef3`. A importação selecionou 797 dos 810 itens elegíveis, com 774 posts e 23 páginas. A carga acrescentou 783 arquivos e reproduziu integralmente os 14 do piloto. As decisões editoriais e a revisão de privacidade foram aplicadas antes de gravar o conteúdo.
+
+A raiz exibe “Bem-Vindo!”. A listagem estática em `/blog/` reúne os posts por data local. A página 404 dá acesso ao início, ao blog e à busca. A recuperação seletiva de mídias segue na Sessão 4. Taxonomias e navegação completa seguem na Sessão 5.
+
+A simulação, a escrita e duas conferências sucessivas validaram a carga. Os testes Node e o build local verificaram as rotas, a privacidade e a CSP dos 800 HTMLs, além dos 797 documentos do Pagefind em português brasileiro. O Playwright exercitou uma amostra determinística em dois temas e confirmou uma resposta HTTP 404. A auditoria reproduziu os nove avisos já documentados, com zero críticos. A CI do PR, a revisão independente e a homologação permanecem pendentes.
+
 ## 2026-12-27 · Sessão 3A · Importador WordPress e piloto
 
 A branch `feat/sessao-3a-importador-piloto` partiu de `0667494533f838d1ce5f47d8eccfff478c87797d`. A divisão da Sessão 3 reservou a carga integral para a 3B. O WXR 1.2 da revisão registrada no inventário foi lido fora do projeto e a referência temporária foi removida.

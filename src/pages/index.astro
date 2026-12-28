@@ -1,43 +1,11 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-const title = 'Acervo de textos e publicações';
-const description = 'Consulte os textos em português do Brasil, com os títulos e as datas originais de publicação.';
+import { getEntry, render } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+
+const home = await getEntry('pages', 'bem-vindo');
+if (!home || home.data.wordpressId !== 177212 || home.data.path !== '/' || home.data.draft) {
+  throw new Error('Entrada da página inicial inválida.');
+}
+const { Content } = await render(home);
 ---
-<BaseLayout {title} {description}>
-  <section class="margem estrutura abertura" data-pagefind-body>
-    <div>
-      <h1 data-pagefind-meta="title">Acervo de textos <span>e publicações</span></h1>
-      <p>O acervo está em preparação. Aos poucos, os textos serão reunidos aqui com suas datas originais de publicação.</p>
-      <a class="botao" href="/buscar/" data-pagefind-ignore>
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
-        </svg>
-        Buscar no acervo
-      </a>
-    </div>
-    <svg class="livro" aria-hidden="true" viewBox="0 0 400 340" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="205" cy="165" r="151" fill="var(--superficie)" stroke="none"/>
-      <circle cx="116" cy="100" r="35" fill="var(--destaque)" stroke="none"/>
-      <g stroke-width="2">
-        <path d="M201 233Q208 136 291 45M216 169Q209 124 199 107M233 134Q260 113 305 114"/>
-        <g fill="currentColor">
-          <path d="M265 77Q265 34 314 21Q300 65 265 77Z"/>
-          <path d="M247 106Q219 74 239 34Q260 75 247 106Z"/>
-          <path d="M254 91Q299 62 335 81Q298 106 254 91Z"/>
-          <path d="M215 163Q169 154 164 93Q204 110 215 163Z"/>
-          <path d="M224 149Q267 122 313 139Q264 165 224 149Z"/>
-        </g>
-        <path d="M34 174Q126 156 200 209Q270 156 366 174V288Q263 272 200 309Q137 272 34 288Z" fill="currentColor"/>
-        <path d="M44 161Q122 154 200 209Q276 154 356 161V277Q274 262 200 301Q126 262 44 277Z" fill="var(--fundo)"/>
-        <path d="M56 145Q146 146 200 209Q252 146 344 145V266Q262 256 200 298Q138 256 56 266Z" fill="var(--fundo)"/>
-        <path d="M200 209V298"/>
-        {[0, 1, 2, 3, 4].map(i => (
-          <g transform={`translate(0 ${i * 13})`} stroke-opacity=".55" stroke-width="1.5">
-            <path d="M78 178Q133 182 175 213M322 178Q267 182 225 213"/>
-          </g>
-        ))}
-        <path d="M112 263V309L126 298L140 315V270Z" fill="var(--destaque)" stroke="none"/>
-      </g>
-    </svg>
-  </section>
-</BaseLayout>
+<PageLayout data={home.data}><Content /></PageLayout>

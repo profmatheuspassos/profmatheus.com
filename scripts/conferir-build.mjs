@@ -7,64 +7,57 @@ import domino from '@mixmark-io/domino';
 import { parse } from 'yaml';
 import { ARCHIVE_NOTICE, SITE_URL, LANGUAGE, siteUrl } from '../src/lib/site.mjs';
 import { readCsp, renderHtaccess } from './htaccess.mjs';
-import { pilot } from './piloto.mjs';
+import { privacy } from './importar-wordpress.mjs';
+import { archive, catalog, excluded, sourceFile } from './piloto.mjs';
 import { formatDate } from '../src/lib/editorial.mjs';
 
 const routes = new Map([
-  ['/', 'index.html'],
+  ['/blog/', 'blog/index.html'],
   ['/buscar/', 'buscar/index.html'],
   ['/404.html', '404.html'],
 ]);
 const editorial = new Map();
-for (const [id, entry] of pilot) {
+for (const [id, entry] of archive) {
   editorial.set(entry.path, { ...entry, id });
   routes.set(entry.path, entry.path.slice(1) + 'index.html');
 }
-assert.equal(routes.size, 17);
+assert.equal(routes.size, 800);
 
-// Exceções por destino e ID de origem, somente em âncoras do corpo editorial.
-const pending = new Map([
-  ['/contato/', [8, 177581, 177639, 180665]], // 3B
-  ['/inscreva-se-em-nossa-lista', [183315]],
-  ['/inscreva-se/', [177261]], // caminhos históricos sem equivalente confirmado
-  ['/livros', [3424]],
-  ['/produto/curso-de-metodologia-cientifica', [177261]],
-  ['/produto/curso-basico-de-ciencia-politica', [177261]],
-  ['/categoria-produto/constitucional', [177261]],
-  // Mídias da Sessão 4
-  ['/wp-content/uploads/2007/05/eu_perfil-150x150.jpg', [8]],
-  ['/wp-content/uploads/2014/04/10007467_10152118433086225_4169682724949842786_n.jpg', [3424]],
-  ['/wp-content/uploads/2017/07/Fotos_produzidas_pelo_Senado_31183925651-150x150.jpg', [177581]],
-  ['/wp-content/uploads/2021/09/BANNER-SYMPLA-700x367.jpg', [183315]],
-]);
+const removed = new Map([...excluded].filter(id => id !== 177216).map(id => [catalog.get(id).path, id]));
+const historical404 = new Map([[177465, 182131], [182814, 182795]]);
+// Assinatura dos pares de ID editorial e URL legada, medidos no WXR sanitizado.
+const legacyDigest = '6ece15a2dc20dfb87c43e502bc9481d17a561315c6569b9bd18c4a76d5fe9fea';
+const checked = new Set();
 
 async function checkFile(file) {
+  if (checked.has(file)) return;
   const info = await stat(join('dist', file));
   assert.ok(info.isFile() && info.size > 0, 'Arquivo vazio ou inválido: ' + file);
+  checked.add(file);
 }
 
 async function checkSources() {
   const files = await readdir('src/content', { recursive: true });
   const sources = files.filter(name => name.endsWith('.md'));
-  assert.equal(sources.length, pilot.size);
-  const remaining = new Map(pilot);
+  assert.equal(sources.length, archive.size);
+  const remaining = new Map(archive);
   for (const file of sources) {
     const text = await readFile(join('src/content', file), 'utf8');
     const data = parse(text.split(/^---$/m)[1]);
     const item = remaining.get(data.wordpressId);
-    assert.ok(item, 'ID ausente, repetido ou fora do piloto.');
+    assert.ok(item, 'ID ausente, repetido ou fora do acervo.');
     remaining.delete(data.wordpressId);
     assert.equal(data.title, item.title);
     assert.equal(data.pubDate, item.pubDate);
     assert.equal(data.draft ?? false, false);
+    privacy(text, data.wordpressId);
+    assert.equal(file, sourceFile(item));
     if (item.type === 'post') {
-      assert.equal(file, 'posts/' + item.pubDate + '-' + item.slug + '.md');
       assert.equal(data.slug, item.slug);
     } else {
-      assert.equal(file, 'pages' + item.path.slice(0, -1) + '.md');
       assert.equal(data.path, item.path);
     }
-    assert.doesNotMatch(text, /<!--|mailto:|[\w.+%-]+@[\w.-]+\.[a-z]{2,}|<(?:script|iframe|form)\b/i);
+    assert.ok(!/<!--|<(?:script|iframe|form)\b/i.test(text), 'Marcação editorial inesperada.');
   }
 }
 
@@ -79,14 +72,25 @@ async function checkHtml(policy) {
   assert.match(fonts[1], /^_astro\/inter-latin-wght-normal\.[\w-]+\.woff2$/);
   for (const font of fonts) await checkFile(font);
   const scripts = policy.split('; ').find(d => d.startsWith('script-src ')).split(' ');
+  const stylesheets = new Map();
+  const anchors = new Map();
+  const fragments = [];
+  const legacy = [];
+  const retired = new Set();
   for (const [path, file] of routes) {
     await checkFile(file);
     const html = await readFile(join('dist', file), 'utf8');
-    assert.doesNotMatch(html, /acervoteste|página temporária|pagefind-ui/i);
+    const item = editorial.get(path);
+    privacy(html, item?.id ?? 0);
+    assert.ok(!/acervoteste|página temporária|pagefind-ui/i.test(html), 'Conteúdo provisório ou módulo inesperado.');
     const doc = domino.createDocument(html);
+    privacy(doc.body.textContent, item?.id ?? 0);
+    const ids = Array.from(doc.querySelectorAll('[id]'), el => el.id);
+    assert.equal(new Set(ids).size, ids.length, 'ID HTML duplicado em ' + (item?.id ?? path));
+    anchors.set(path, new Set(ids));
     assert.equal(doc.querySelectorAll('main').length, 1);
     assert.equal(doc.querySelectorAll('h1').length, 1);
-    assert.equal(doc.querySelectorAll('header nav a').length, 2);
+    assert.equal(doc.querySelectorAll('header nav a').length, 3);
     assert.equal(doc.querySelectorAll('header button#tema[hidden]').length, 1);
     assert.equal(doc.querySelectorAll('footer').length, 1);
     assert.equal(doc.querySelectorAll('[style]').length, 0);
@@ -112,7 +116,8 @@ async function checkHtml(policy) {
     assert.equal(preload.length, 1);
     assert.equal(preload[0].getAttribute('href'), '/' + fonts[1]);
     const sheet = doc.querySelector('link[rel=stylesheet]').getAttribute('href');
-    const css = await readFile(join('dist', sheet), 'utf8');
+    if (!stylesheets.has(sheet)) stylesheets.set(sheet, await readFile(join('dist', sheet), 'utf8'));
+    const css = stylesheets.get(sheet);
     for (const font of fonts) assert.ok(css.includes('/' + font));
     assert.doesNotMatch(css, /url\(['"]?(?:data:|https?:|\/\/)/i);
     if (path === '/404.html') assert.ok(doc.querySelector('meta[name=robots][content=noindex]'));
@@ -121,8 +126,20 @@ async function checkHtml(policy) {
     const canonical = doc.querySelectorAll('link[rel=canonical]');
     assert.equal(canonical.length, path === '/404.html' ? 0 : 1);
     if (canonical.length) assert.equal(canonical[0].getAttribute('href'), siteUrl(path));
-    const item = editorial.get(path);
-    assert.equal(doc.querySelectorAll('[data-pagefind-body]').length, item || path === '/' ? 1 : 0);
+    assert.equal(doc.querySelectorAll('[data-pagefind-body]').length, item ? 1 : 0);
+    assert.equal(doc.querySelectorAll('form').length, path === '/buscar/' ? 1 : 0);
+    if (path === '/blog/') {
+      const expected = [...archive.values()].filter(entry => entry.type === 'post').sort((a, b) =>
+        b.pubDate.localeCompare(a.pubDate) || a.slug.localeCompare(b.slug));
+      const rows = doc.querySelectorAll('.indice-posts li');
+      assert.equal(rows.length, 774);
+      for (const [i, row] of Array.from(rows).entries()) {
+        const link = row.querySelector('a');
+        assert.equal(link.getAttribute('href'), expected[i].path);
+        assert.equal(link.textContent, expected[i].title);
+        assert.equal(row.querySelector('time').getAttribute('datetime'), expected[i].pubDate);
+      }
+    }
     if (item) {
       assert.equal(doc.querySelector('[data-pagefind-body] h1').textContent, item.title);
       const time = doc.querySelector('.data time');
@@ -132,7 +149,13 @@ async function checkHtml(policy) {
       assert.ok(body.textContent.trim());
       assert.equal(doc.querySelectorAll('iframe,form,object,embed,img,[srcset],style').length, 0);
       assert.equal(body.querySelectorAll('script,link,meta,base,a a,[src]').length, 0);
-      assert.doesNotMatch(body.innerHTML, /<!--|\[(caption|embed|youtube|polldaddy|wpvideo)\b|mailto:/i);
+      assert.ok(!/<!--|\[(?:caption|embed|youtube|polldaddy|wpvideo|contact-form|wpforms|metaslider)\b/i.test(body.innerHTML),
+        'Comando editorial no HTML.');
+      if (item.id === 183319) assert.equal((body.textContent.match(/\[código removido no acervo\]/g) ?? []).length, 6);
+      if (item.id === 177269) {
+        assert.ok(!body.textContent.includes('[e-mail removido no acervo]'));
+        assert.ok(body.textContent.split(/\s+/).length >= 30);
+      }
       if (item.id === 183315) assert.equal(body.querySelectorAll('pre').length, 4);
     }
     for (const element of doc.querySelectorAll('[href], [src]')) {
@@ -140,19 +163,33 @@ async function checkHtml(policy) {
       const url = new URL(value, siteUrl(path));
       if (element.localName === 'a') {
         assert.ok(['http:', 'https:'].includes(url.protocol) && !url.username && !url.password);
-        if (url.hostname !== new URL(SITE_URL).hostname) continue;
-        if (item && element.closest('.prose') && !url.port && !url.search && !url.hash &&
-            pending.get(url.pathname)?.includes(item.id)) continue;
+        const archivedLink = item && element.closest('.prose');
+        if (url.hostname.replace(/^www\./, '') !== new URL(SITE_URL).hostname) {
+          assert.ok(archivedLink, 'Link de navegação externo.');
+          continue;
+        }
+        if (archivedLink && removed.has(url.pathname)) {
+          assert.equal(historical404.get(item.id), removed.get(url.pathname));
+          assert.equal(url.href, siteUrl(url.pathname));
+          retired.add(item.id);
+          continue;
+        }
+        if (archivedLink && !routes.has(url.pathname)) {
+          legacy.push(item.id + ' ' + url.href);
+          continue;
+        }
+        if (!archivedLink) assert.equal(url.origin, SITE_URL);
+      } else {
+        assert.equal(url.origin, SITE_URL, 'Recurso fora da origem permitida.');
       }
-      assert.equal(url.origin, SITE_URL, 'Recurso fora da origem permitida.');
       await checkFile(routes.get(url.pathname) ?? url.pathname);
-      if (url.hash) {
-        const dest = url.pathname === path ? doc :
-          domino.createDocument(await readFile(join('dist', routes.get(url.pathname)), 'utf8'));
-        assert.ok(dest.getElementById(decodeURIComponent(url.hash.slice(1))), value);
-      }
+      if (url.hash) fragments.push([url.pathname, decodeURIComponent(url.hash.slice(1))]);
     }
   }
+  assert.equal(retired.size, historical404.size);
+  assert.equal(createHash('sha256').update(legacy.sort().join('\n')).digest('hex'), legacyDigest,
+    'Conjunto de referências históricas divergente.');
+  for (const [path, fragment] of fragments) assert.ok(anchors.get(path)?.has(fragment), 'Fragmento ausente.');
 }
 
 async function checkSearch() {
@@ -161,7 +198,7 @@ async function checkSearch() {
   assert.equal(manifest.version, '1.6.0');
   assert.deepEqual(Object.keys(manifest.languages), ['pt-br']);
   const language = manifest.languages['pt-br'];
-  assert.equal(language.page_count, 15);
+  assert.equal(language.page_count, 797);
   assert.ok(language.hash && language.wasm);
   await checkFile('pagefind/wasm.' + language.wasm + '.pagefind');
   await checkFile('pagefind/pagefind.js');
@@ -178,21 +215,19 @@ async function checkSearch() {
   try {
     index = createInstance({ basePath: base.href, baseUrl: '/', noWorker: true });
     const all = await index.search(null);
-    const documents = await Promise.all(all.results.map(result => result.data()));
-    const titles = new Map(documents.map(entry => [entry.url, entry.meta.title]));
-    assert.equal(titles.size, 15);
+    const titles = new Map();
+    for (let i = 0; i < all.results.length; i += 24) {
+      const batch = await Promise.all(all.results.slice(i, i + 24).map(result => result.data()));
+      for (const entry of batch) titles.set(entry.url, entry.meta.title);
+    }
+    assert.equal(all.results.length, 797);
+    assert.equal(titles.size, editorial.size);
     for (const [path, { title }] of editorial) assert.equal(titles.get(path), title);
     for (const [term, id] of [['indigestão', 180665], ['criptomoedas', 177261]]) {
-      const match = await index.search(term);
-      assert.equal(match.results.length, 1);
-      assert.equal((await match.results[0].data()).url, pilot.get(id).path);
+      const { results } = await index.search(term);
+      const urls = await Promise.all(results.map(async result => (await result.data()).url));
+      assert.ok(urls.includes(archive.get(id).path));
     }
-    const { results } = await index.search('publicações');
-    assert.equal(results.length, 1);
-    const entry = await results[0].data();
-    assert.equal(entry.url, '/');
-    assert.equal(entry.meta.title, 'Acervo de textos e publicações');
-    assert.match(entry.content, /publicações/);
   } finally {
     globalThis.fetch = originalFetch;
     await index?.destroy();
@@ -213,4 +248,4 @@ assert.doesNotMatch(htaccess, /includeSubDomains|preload/i);
 await checkSources();
 await checkHtml(policy);
 await checkSearch();
-console.log('17 HTMLs, links, canonical, tema, 2 WOFF2, CSP, HSTS e 15 documentos Pagefind em pt-br conferidos.');
+console.log('800 HTMLs, links, canonical, tema, 2 WOFF2, CSP, HSTS e 797 documentos Pagefind em pt-br conferidos.');

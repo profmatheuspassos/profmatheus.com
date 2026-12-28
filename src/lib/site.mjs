@@ -12,5 +12,6 @@ export function siteUrl(path) {
 export const SITE_NAME = 'profmatheus.com';
 export const NAVIGATION = [
   { href: '/', label: 'Início' },
+  { href: '/blog/', label: 'Blog' },
   { href: '/buscar/', label: 'Buscar' },
 ];

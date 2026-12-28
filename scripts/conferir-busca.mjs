@@ -7,7 +7,7 @@ import { createServer } from 'node:http';
 import { extname, resolve, sep } from 'node:path';
 import { chromium } from 'playwright';
 import { readCsp } from './htaccess.mjs';
-import { pilot } from './piloto.mjs';
+import { archive, catalog } from './piloto.mjs';
 
 const root = resolve('dist');
 const csp = readCsp(await readFile('dist/.htaccess', 'utf8'));
@@ -20,7 +20,10 @@ const types = {
   '.json': 'application/json',
   '.wasm': 'application/wasm',
 };
-const terms = ['publicações', 'zzzinexistentexyz', 'indigestão', 'criptomoedas', 'metodologia'];
+const terms = ['publicações', '"zzzinexistentexyz"', 'indigestão', 'criptomoedas', 'metodologia'];
+const missingPath = catalog.get(182131).path;
+const manifest = JSON.parse(await readFile(resolve(root, 'pagefind/pagefind-entry.json'), 'utf8'));
+assert.equal(manifest.languages['pt-br'].page_count, 797);
 const failures = [];
 const loaded = new Set();
 
@@ -40,7 +43,7 @@ const server = createServer(async (req, res) => {
     res.setHeader('Content-Type', types[extname(file)] ?? 'application/octet-stream');
     res.end(data);
   } catch {
-    res.writeHead(404).end();
+    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' }).end(await readFile(resolve(root, '404.html')));
   }
 });
 
@@ -86,14 +89,16 @@ try {
     page.on('worker', () => failures.push('Worker inesperado.'));
     page.on('response', response => {
       if (response.ok()) loaded.add(new URL(response.url()).pathname);
-      else failures.push('HTTP ' + response.status() + ' em ' + new URL(response.url()).pathname);
+      else if (response.status() !== 404 || new URL(response.url()).pathname !== missingPath) failures.push('Falha HTTP.');
     });
     return page;
   }
 
   const page = await newPage();
   const theme = page.getByRole('button', { name: 'Tema escuro' });
-  const paths = ['/', '/buscar/', '/404.html', ...Array.from(pilot.values(), entry => entry.path)];
+  const samples = [177273, 177261, 2942, 183315, 177581, 2710, 4247, 163621, 183319, 177269];
+  const paths = ['/', '/blog/', '/buscar/', '/404.html', ...samples.map(id => archive.get(id).path)];
+  const fullWidths = new Set(['/', '/blog/', '/buscar/', archive.get(177273).path, archive.get(183315).path]);
   const colors = { light: 'rgb(255, 255, 255)', dark: 'rgb(15, 17, 20)' };
   const captures = process.argv.includes('--capturas') ?
     await mkdtemp(resolve(tmpdir(), 'acervo-telas-')) : null;
@@ -165,17 +170,26 @@ try {
 
   for (const [id, host] of [[177581, 'docs.google.com/forms/'], [2644, 'pensarpoliticamente.files.wordpress.com/'],
     [183315, 'profmatheus.com/wp-content/uploads/']]) {
-    await visit(pilot.get(id).path, 'light');
+    await visit(archive.get(id).path, 'light');
     assert.equal(await page.locator('.prose img, .prose iframe, .prose form, .prose script').count(), 0);
     assert.equal(await page.locator('.prose a[href*="' + host + '"]').count(), 1);
     assert.ok(await page.locator('figure figcaption').isVisible());
   }
 
+  await visit(archive.get(177269).path, 'light');
+  assert.ok(await page.locator('.prose p').first().isVisible());
+  assert.ok((await page.locator('.prose').innerText()).split(/\s+/).length >= 30);
+  const missing = await page.goto(origin + missingPath);
+  assert.equal(missing.status(), 404);
+  assert.equal(await page.locator('h1').innerText(), 'Página não encontrada');
+  assert.deepEqual(await page.locator('main a').evaluateAll(nodes => nodes.map(a => a.pathname)),
+    ['/', '/blog/', '/buscar/']);
+
   for (const colorScheme of ['light', 'dark']) {
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
     for (const path of paths) {
       await visit(path, colorScheme);
-      for (const width of [320, 390, 768, 1024, 1440]) {
+      for (const width of (fullWidths.has(path) ? [320, 390, 768, 1024, 1440] : [390, 1440])) {
         await page.setViewportSize({ width, height: 850 });
         await page.evaluate(() => document.fonts.ready);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
@@ -217,6 +231,7 @@ try {
     await visit('/buscar/', colorScheme);
     await tabTo(page.locator('.pular'));
     await tabTo(page.getByRole('link', { name: 'Início', exact: true }));
+    await tabTo(page.getByRole('navigation').getByRole('link', { name: 'Blog' }));
     await tabTo(page.getByRole('navigation').getByRole('link', { name: 'Buscar' }));
     await tabTo(theme);
     await tabTo(page.getByRole('searchbox'));
@@ -224,46 +239,37 @@ try {
     await page.keyboard.press('Enter');
     const status = page.getByRole('status');
     await status.filter({ hasText: message }).waitFor();
-    assert.equal(await status.innerText(), message);
+    if (typeof message === 'string') assert.equal(await status.innerText(), message);
     assert.equal(page.url(), origin + '/buscar/');
   }
 
-  await search(terms[0], '1 resultado.', 'dark');
   const result = page.getByRole('list', { name: 'Resultados' }).getByRole('link');
-  assert.equal(await result.count(), 1);
-  assert.equal(await result.innerText(), 'Acervo de textos e publicações');
+  const found = /^\d+ resultados?\.$/;
+  for (const [term, id] of [[terms[2], 180665], [terms[3], 177261]]) {
+    await search(term, found, 'dark');
+    const link = page.locator('#resultados a[href$="' + archive.get(id).path + '"]');
+    assert.equal(await link.innerText(), archive.get(id).title);
+    await tabTo(page.getByRole('button', { name: 'Buscar', exact: true }));
+    await tabTo(result.first());
+    await link.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForURL(origin + archive.get(id).path);
+    assert.equal(await page.locator('h1').innerText(), archive.get(id).title);
+  }
+  await search(terms[4], found, 'light');
+  assert.ok(await result.count() > 1);
   assert.ok(loaded.has('/pagefind/pagefind.js'));
   assert.ok(loaded.has('/pagefind/wasm.pt-br.pagefind'));
-  await tabTo(page.getByRole('button', { name: 'Buscar', exact: true }));
-  await tabTo(result);
-  await page.keyboard.press('Enter');
-  await page.waitForURL(origin + '/');
-  await page.getByRole('heading', { name: 'Acervo de textos e publicações' }).waitFor();
-
-  await search(terms[0], '1 resultado.', 'light');
-  assert.equal(await result.count(), 1);
-  for (const [term, id] of [[terms[2], 180665], [terms[3], 177261]]) {
-    await search(term, '1 resultado.', 'dark');
-    assert.equal(await result.innerText(), pilot.get(id).title);
-    assert.equal(new URL(await result.getAttribute('href'), origin).pathname, pilot.get(id).path);
-    await tabTo(page.getByRole('button', { name: 'Buscar', exact: true }));
-    await tabTo(result);
-    await page.keyboard.press('Enter');
-    await page.waitForURL(origin + pilot.get(id).path);
-    assert.equal(await page.locator('h1').innerText(), pilot.get(id).title);
-  }
-  await search(terms[4], '3 resultados.', 'light');
-  assert.equal(await result.count(), 3);
   await search(terms[1], 'Nenhum resultado.', 'light');
   assert.equal(await result.count(), 0);
   await search(terms[1], 'Nenhum resultado.', 'dark');
   assert.equal(await result.count(), 0);
   await page.waitForLoadState('networkidle');
   assert.deepEqual(failures, []);
-  console.log('17 páginas × 2 temas × 5 larguras, impressão e teclado. Primeiro quadro e persistência conferidos.');
+  console.log(paths.length, 'páginas da amostra em dois temas, impressão, larguras responsivas e HTTP 404 conferidos.');
   console.log('Armazenamento indisponível, preferência inválida, sem JS e 2 fontes sem duplicação verificados.');
-  console.log('Chromium %s com JS e WASM, 0, 1 e 3 resultados, raiz, post e página filha verificados.', browser.version());
-  console.log('Nenhuma violação de CSP, requisição externa ou termo transmitido.');
+  console.log('Chromium %s com JS e WASM, busca vazia, múltiplos resultados, post e página filha verificados.', browser.version());
+  console.log('0 violações de CSP, 0 workers, 0 requisições externas e 0 termos transmitidos.');
 } finally {
   try {
     await browser?.close();

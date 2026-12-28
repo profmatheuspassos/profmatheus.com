@@ -40,6 +40,9 @@
   @media screen and (max-width: 42rem) {
     .prose table { display: block; overflow-x: auto; }
   }
+  .indice-posts { margin-top: 2rem; }
+  .indice-posts li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; padding: .625rem 0; border-bottom: 1px solid var(--divisoria); }
+  .indice-posts time { font-size: var(--text-pequeno); color: var(--texto-secundario); }
   .lista-posts { display: grid; gap: 1.25rem; }
   .cartao { background: var(--superficie); padding: 1.5rem; border-radius: var(--radius-cartao); }
   .cartao p + p { margin-top: .75rem; }
