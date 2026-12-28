@@ -12,10 +12,12 @@ export const FIXED_REDIRECTS = Object.freeze([
   // _wp_old_slug (post 177425) e _wp_old_date (post 178866)
   { from: '/2017/05/11/os-aparelhos-ideologicos-estado-2/', to: '/2017/05/11/os-aparelhos-ideologicos-do-estado-2/' },
   { from: '/2018/09/28/sorteio-dos-40-mil-inscritos-no-canal/', to: '/2018/09/27/sorteio-dos-40-mil-inscritos-no-canal/' },
-  // Atalhos internos históricos com destino equivalente publicado (S6-4A)
+  // Atalhos internos históricos com destino equivalente publicado (S6-4A e S7-3A)
   { from: '/livros/', to: '/sobre-o-autor/livros/' },
   { from: '/cursos/', to: '/sobre-o-autor/cursos/' },
   { from: '/inscreva-se/', to: '/inscreva-se-em-nossa-lista/' },
+  { from: '/termos-de-uso-dos-comentarios/', to: '/termos-de-uso-do-site/' },
+  { from: '/politica-de-privacidade/', to: '/aviso-de-privacidade-geral/' },
 ]);
 
 export function readCsp(htaccess) {
@@ -202,6 +204,7 @@ AddType application/wasm .wasm
 AddType image/avif .avif
 AddType image/webp .webp
 AddType image/gif .gif
+AddType application/pdf .pdf
 AddType application/vnd.openxmlformats-officedocument.wordprocessingml.document .docx
 AddType application/vnd.openxmlformats-officedocument.presentationml.presentation .pptx
 
@@ -218,6 +221,8 @@ Header always set X-Content-Type-Options "nosniff"
 Header always set X-Frame-Options "DENY"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+Header always set Cross-Origin-Opener-Policy "same-origin"
+Header always set Cross-Origin-Resource-Policy "same-origin"
 Header always set Content-Security-Policy "${csp}"
 
 <FilesMatch "\.(?:html|xml|txt)$">

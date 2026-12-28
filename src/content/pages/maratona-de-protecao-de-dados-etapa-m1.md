@@ -7,7 +7,7 @@ path: "/maratona-de-protecao-de-dados-etapa-m1/"
 
 ***
 
-<figure><img src="/midia/profmatheus/2021/05/CAPA-SYMPLA.webp" alt=""></figure>
+<figure><img src="/midia/profmatheus/2021/05/CAPA-SYMPLA.webp" alt="Capa da Maratona de Proteção de Dados — Etapa M1"></figure>
 
 ***
 

@@ -147,9 +147,12 @@ test('HSTS de um ano só em HTTPS, proteção de arquivos, MIME XML/RSS e revali
   for (const line of [
     'Options -Indexes', 'ErrorDocument 404 /404.html', 'AddType application/wasm .wasm',
     'AddType application/rss+xml .xml', 'AddCharset utf-8 .xml', 'ForceType application/xml',
+    'AddType application/pdf .pdf',
     'X-Frame-Options "DENY"', 'X-Content-Type-Options "nosniff"',
     'Referrer-Policy "strict-origin-when-cross-origin"',
     'Permissions-Policy "camera=(), microphone=(), geolocation=()"',
+    'Cross-Origin-Opener-Policy "same-origin"',
+    'Cross-Origin-Resource-Policy "same-origin"',
   ]) assert.ok(rules.includes(line), 'Diretiva ausente: ' + line);
   const pattern = new RegExp(rules.match(/^RewriteRule "([^"]+)" - \[R=404,L\]/m)[1]);
   assert.ok(pattern.test('.git/config') && pattern.test('pasta/.arquivo'));

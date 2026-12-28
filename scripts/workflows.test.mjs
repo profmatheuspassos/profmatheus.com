@@ -15,16 +15,23 @@ test('CI valida PR e push na main sem escrita nem publicação', () => {
   assert.equal(deploy.concurrency['cancel-in-progress'], false);
 });
 
-test('validação idêntica nos dois builds, com acesso apenas de leitura', () => {
+const pinnedAction = (repo) => new RegExp(`^${repo.replace('/', '\\/')}@[0-9a-f]{40}$`);
+
+test('validação idêntica nos dois builds, com acesso apenas de leitura e Actions pinadas por SHA', () => {
   for (const flow of [ci, deploy]) {
     assert.deepEqual(flow.permissions, { contents: 'read' });
     assert.deepEqual(flow.jobs.build.permissions, { contents: 'read' });
+    for (const job of Object.values(flow.jobs)) {
+      for (const step of job.steps) {
+        if (step.uses) assert.match(step.uses, /^[^@]+@[0-9a-f]{40}$/, 'Action sem SHA completo: ' + step.uses);
+      }
+    }
   }
   const steps = ci.jobs.build.steps;
   assert.deepEqual(deploy.jobs.build.steps.slice(0, -1), steps);
-  assert.equal(steps[0].uses, 'actions/checkout@v5');
+  assert.match(steps[0].uses, pinnedAction('actions/checkout'));
   assert.equal(steps[0].with['persist-credentials'], false);
-  assert.equal(steps[1].uses, 'actions/setup-node@v5');
+  assert.match(steps[1].uses, pinnedAction('actions/setup-node'));
   assert.equal(steps[1].with['node-version'], '22');
   assert.deepEqual(steps.slice(2).map(step => step.run), [
     'npm ci', 'npm test', 'rm -rf -- dist && npm run build',
@@ -42,11 +49,11 @@ test('publicação exclusivamente manual na main, com escrita isolada', () => {
 
 test('transfere arquivos ocultos e exige dist/.htaccess antes do rsync', () => {
   const upload = deploy.jobs.build.steps.at(-1);
-  assert.equal(upload.uses, 'actions/upload-artifact@v4');
+  assert.match(upload.uses, pinnedAction('actions/upload-artifact'));
   assert.equal(upload.with['include-hidden-files'], true);
   assert.equal(upload.with.path, 'dist/');
   const [download, sync] = deploy.jobs.publicar.steps;
-  assert.equal(download.uses, 'actions/download-artifact@v4');
+  assert.match(download.uses, pinnedAction('actions/download-artifact'));
   assert.equal(download.with.name, upload.with.name);
   assert.equal(download.with.path, 'dist/');
   assert.match(sync.run, /^test -s dist\/\.htaccess$[\s\S]*^rsync -a --checksum --delete --exclude \.git dist\//m);

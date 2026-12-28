@@ -7,6 +7,8 @@ path: "/contato/"
 
 Fique à vontade para entrar em contato comigo sempre que precisar. Estou à disposição para auxiliá-lo e tentarei responder o mais rapidamente possível.
 
-Para enviar suas críticas, sugestões e comentários basta preencher o formulário abaixo.
+Este site funciona como acervo estático e não possui formulário de contato ou sistema de comentários ativos.
 
-Este site funciona como acervo estático e não possui formulário ativo.
+Para enviar dúvidas, sugestões ou mensagens, escreva diretamente para [contato@dponapratica.com.br](mailto:contato@dponapratica.com.br) ou utilize um dos canais públicos listados na página [Redes sociais](/redes-sociais/).
+
+Para solicitações relacionadas à proteção de dados pessoais e ao exercício de direitos previstos na LGPD, escreva para [contato@dponapratica.com.br](mailto:contato@dponapratica.com.br) seguindo as orientações da página [Aviso de Privacidade](/aviso-de-privacidade-geral/).

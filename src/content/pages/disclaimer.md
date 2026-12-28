@@ -19,6 +19,6 @@ As informações contidas neste site têm o propósito meramente informativo, vi
 
 ### _Dúvidas, sugestões ou reclamações_
 
-Em caso de dúvidas, sugestões ou reclamações, entre em contato comigo diretamente pelo [formulário de contato](https://profmatheus.com/contato/).
+Em caso de dúvidas, sugestões ou reclamações, entre em contato comigo diretamente pela página de [Contato](/contato/).
 
 _**Prof. Matheus Passos**_

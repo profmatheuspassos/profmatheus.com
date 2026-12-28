@@ -41,10 +41,15 @@ As escolhas abaixo substituem as alternativas ainda apresentadas como abertas no
 | S6-3 | A | Regras `301` em salto único no `.htaccess` (sem `?p=`/`?page_id=`): `57` aliases D3 (inclusive `/page/N/`), `_wp_old_slug` (`177425`), `_wp_old_date` (`178866`), paginação `/page/N/` e taxonomias/datas derivadas dinamicamente de `dist/`, `/author/*` genérico (sem logins) e `/?s=...` → `/buscar/` (`QSD`). |
 | S6-4 | A | `301` para os `3` atalhos internos com destino publicado (`/livros/`, `/cursos/`, `/inscreva-se/`). Loja descontinuada, relatórios Jetpack, `/eventos/`, `/ebooks-gratuitos/`, `/listapd/` e itens excluídos em D5/D6 (incluindo atalho cujo destino foi excluído em D5/D6) permanecem em `404` natural. |
 | S6-5 | A | `sitemap.xml` (sem `<lastmod>`, exatamente `1.351` URLs indexáveis) e `robots.txt` via endpoints estáticos nativos em Astro, sem dependências novas. |
+| S7-1 | A | Sanitização direcionada nos documentos de `public/wp-content/uploads/` (`2012-1_aula_nazismo-cc3b3pia.pptx` + 6 PDFs próprios alvo), preservando caminhos, nomes e autoria bibliográfica acadêmica, com verificação binária em bytes brutos e streams descomprimidos. |
+| S7-2 | A | `ARCHIVE_NOTICE` preenchido em `src/lib/site.mjs` com `"Acervo de textos e publicações — mantido para consulta"`. |
+| S7-3 | A | Nova página nativa `/aviso-de-privacidade-geral/` (`Aviso de Privacidade`, identificando a Hostinger e o canal `contato@dponapratica.com.br`), remoção de `/termos-de-uso-dos-comentarios/` (`177467` em `excluded`) com `301` para `/termos-de-uso-do-site/`, `301` de `/politica-de-privacidade/` → `/aviso-de-privacidade-geral/`, rodapé atualizado para `Privacidade` e revisão das páginas institucionais. |
+| S7-4 | B | Pinagem por SHA completo de todas as GitHub Actions (`ci.yml` e `publicar.yml`), `AddType application/pdf .pdf`, `COOP`/`CORP` (`same-origin`), `alt` preenchido nas 4 imagens informativas e reforço de `scripts/conferir-build.mjs` (0 `.map`/`sourceMappingURL`, `alt` obrigatório e allowlist estrita de e-mails mantendo a saída padrão do Pagefind). |
+| S7-5 | A | Validador HTTP somente leitura `scripts/conferir-servidor.mjs` (`npm run check:server`) com suíte unitária e roteiro *go/no-go* de pré-produção e reversão em `docs/homologacao.md`. |
 
 ## Decisões em aberto
 
-Nenhuma decisão técnica ou editorial em aberto para o build estático. Seguem pendentes apenas as validações de homologação, DNS/TLS e virada de produção nas Sessões 7 e 8.
+Nenhuma decisão técnica ou editorial em aberto para o build estático. Seguem pendentes apenas a execução do roteiro de homologação (`docs/homologacao.md`), DNS/TLS e a virada de produção na Sessão 8.
 
 ## Segurança e operação
 
@@ -78,7 +83,7 @@ O Astro carrega o SVGO ao executar o otimizador. O projeto mantém `experimental
 
 O executor e o revisor devem repetir a auditoria e verificar as cadeias a cada mudança da árvore, novo aviso ou correção disponível e antes de habilitar qualquer otimização SVG. Manter o recurso desativado até nova avaliação. Retirar a exceção quando os avisos desaparecerem. Qualquer exposição ativa ou alerta adicional exige avaliação própria.
 
-Na Sessão 2, as auditorias JSON anteriores e posteriores à instalação exata de `@fontsource-variable/inter@5.3.0` e após a reinstalação limpa apresentaram os mesmos nove GHSAs, severidades e pacotes afetados. O lockfile acrescentou apenas a fonte. A exceção S1.5-A permanece inalterada.
+Na Sessão 7, `package-lock.json` permaneceu intocado e a auditoria confirmou novamente `0` críticos e exatamente os mesmos nove GHSAs, severidades e pacotes afetados da exceção S1.5-A.
 
 **Produção continua bloqueada.** Não disparar `publicar.yml`. Manter o fluxo manual restrito à `main`, validar mídias antes do processamento e sanitizar HTML externo antes da importação. O tratamento de imagens pelo Sätteri cobre somente parte desse trabalho.
 
@@ -88,12 +93,12 @@ A inspeção do Playwright confirmou que, com `CHROMIUM_PATH` ausente ou vazio, 
 | --- | --- | --- |
 | Em revisão | Executor e revisor | Conferir as duas dependências da 3A, a exceção S1.5-A e os hashes do build na revisão independente. |
 | A confirmar | Matheus e revisor | Conferir o resultado da CI no PR e após o merge. Confirmar permissões de escrita restritas à publicação e proteção da branch de destino. |
-| A confirmar | Matheus e executor | Conferir DNS, TLS dos dois hosts e comportamento do servidor para 301, HSTS, CSP, MIME, cache e 404 na homologação. |
-| A confirmar | Matheus | Confirmar acesso, backup restaurável, diretório de destino e vínculo da Hostinger com `publicacao`. Validar a transferência do .htaccess e só ativar o gatilho automático na virada aprovada. |
+| A confirmar | Matheus e executor | Conferir DNS, TLS dos dois hosts e comportamento do servidor para 301, 410, HSTS, CSP, COOP/CORP, MIME, cache e 404 na homologação (`docs/homologacao.md` e `npm run check:server`). |
+| A confirmar | Matheus | Confirmar acesso, backup restaurável, diretório de destino e vínculo da Hostinger com `publicacao`. Validar a transferência do `.htaccess` e só ativar o gatilho automático na virada aprovada. |
 
 ## Fila de trabalho
 
-O acervo reúne 773 posts e 23 páginas (796 publicações) com 176 imagens otimizadas e 25 documentos próprios recuperados na Sessão 4.
+O acervo reúne 773 posts, 22 páginas importadas do WordPress e 1 página institucional nativa (`/aviso-de-privacidade-geral/`), totalizando 796 publicações, com 176 imagens otimizadas e 25 documentos próprios sanitizados.
 
 | Estado | Responsável | Próxima ação e evidência de conclusão |
 | --- | --- | --- |
@@ -103,8 +108,9 @@ O acervo reúne 773 posts e 23 páginas (796 publicações) com 176 imagens otim
 | Integrada | Sessão 3B | Importação integral integrada em `87aa10e`. |
 | Integrada | Sessão 4 | Merge confirmado em `3519150` (176 mídias com 0 EXIF e ≤ 1600 px, 25 documentos próprios e exclusão de `2710`). |
 | Integrada | Sessão 5 | Merge confirmado em `00b9ab4` (`46` categorias, `1.481` tags canônicas, `57` aliases D3, `/blog/page/2/`…`/31/`, `/2009/`…`/2020/`, `2.370` HTMLs). |
-| Em revisão | Sessão 6 | Redirecionamentos `301`/`410` dinâmicos em `dist/.htaccess` (`77` `RewriteRule`s, `57` aliases D3, `_wp_old_slug`, `_wp_old_date`, paginação, datas `2009`–`2020`, autor, `/?s=`), `/rss.xml` nativo (`30` posts), `/sitemap.xml` (`1.351` URLs), `/robots.txt` e `<link rel="alternate">`. Conferir CI do PR e revisão independente. |
-| Aberta | Executor e revisor das sessões 7 e 8 | Validar homologação, backup, reversão, segurança e publicação. Registrar testes em produção. |
+| Integrada | Sessão 6 | Merge confirmado em `70bf430415bc6065368de8af3bf0c227aa7137e5` (redirecionamentos `301`/`410`, `/rss.xml`, `/sitemap.xml`, `/robots.txt`). |
+| Em revisão | Sessão 7 | Sanitização dos documentos (`S7-1A`), `ARCHIVE_NOTICE` (`S7-2A`), `/aviso-de-privacidade-geral/` + revisão institucional (`S7-3A`), pinagem por SHA + `COOP`/`CORP` + higiene `dist/` (`S7-4B`), `scripts/conferir-servidor.mjs` e `docs/homologacao.md` (`S7-5A`). Conferir CI do PR e revisão independente. |
+| Aberta | Executor e revisor da Sessão 8 | Executar `docs/homologacao.md`, backup, virada controlada na Hostinger, `npm run check:server` em produção e registro final. |
 | Aguardar aceite | Matheus | Autorizar separadamente a limpeza de `wp-export-tmp` após verificação da recuperação e da retenção privada. |
 
 Ao concluir cada item, registrar evidência e sessão no histórico e atualizar esta fila. Novas pendências devem identificar responsável, dependência e critério de conclusão.

@@ -44,7 +44,7 @@ Depois disso você terá a opção de criar uma conta no site da ABNT, caso aind
 
 Uma vez no sistema, você pode aprová-lo do jeito que se encontra. Ou então você tem a opção de fazer sugestões em relação ao texto do projeto. Você pode fazer correções de português, por exemplo. Pode sugerir o acréscimo de alguma coisa que falta por lá. Ou pode propor a remoção de algo que você considere que está “a mais” no projeto.
 
-![](/midia/profmatheus/2018/06/Captura-de-Tela-2018-06-25-as-14.46.28-2.webp)
+![Captura de tela do sistema de Consulta Nacional da ABNT](/midia/profmatheus/2018/06/Captura-de-Tela-2018-06-25-as-14.46.28-2.webp)
 
 Como redigir uma regra da ABNT? É só participar do processo de Consulta Nacional.
 

@@ -7,11 +7,11 @@ import domino from '@mixmark-io/domino';
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
 import sharp from 'sharp';
 import { parse } from 'yaml';
-import { ARCHIVE_NOTICE, SITE_URL, SITE_NAME, LANGUAGE, RSS_PATH, SITEMAP_PATH, siteUrl } from '../src/lib/site.mjs';
+import { ARCHIVE_NOTICE, PUBLIC_CONTACT_EMAIL, SITE_URL, SITE_NAME, LANGUAGE, RSS_PATH, SITEMAP_PATH, siteUrl } from '../src/lib/site.mjs';
 import { RSS_LIMIT, toRfc2822 } from '../src/lib/rss.mjs';
 import { FIXED_REDIRECTS, readCsp, renderHtaccess } from './htaccess.mjs';
 import { privacy } from './importar-wordpress.mjs';
-import { archive, catalog, excluded, sourceFile } from './piloto.mjs';
+import { archive, catalog, excluded, nativePages, sourceFile } from './piloto.mjs';
 import { POSTS_PER_PAGE, blogPageCount, blogPageRoute, formatDate } from '../src/lib/editorial.mjs';
 import {
   CATEGORY_LABELS,
@@ -34,6 +34,10 @@ for (const [id, entry] of archive) {
   editorial.set(entry.path, { ...entry, id });
   routes.set(entry.path, entry.path.slice(1) + 'index.html');
 }
+for (const [path, entry] of nativePages) {
+  editorial.set(path, { ...entry, id: 0 });
+  routes.set(path, path.slice(1) + 'index.html');
+}
 
 const orderedPosts = [...archive.values()]
   .filter(entry => entry.type === 'post')
@@ -45,10 +49,12 @@ for (let p = 2; p <= totalBlogPages; p++) {
   routes.set(path, path.slice(1) + 'index.html');
 }
 
-const removed = new Map([...excluded].filter(id => id !== 177216).map(id => [catalog.get(id).path, id]));
-const historical404 = new Map([[177465, 182131], [182814, 182795]]);
-// Assinatura dos pares de ID editorial e URL legada, medidos após a recuperação de mídias da Sessão 4.
-const legacyDigest = '4bd297f5e4a9b0b8c35b745ebdb4baf7cc3371334a6d0e13e7f66eaa92e7fd1b';
+const removed = new Map([...excluded]
+  .filter(id => id !== 177216 && !nativePages.has(catalog.get(id).path))
+  .map(id => [catalog.get(id).path, id]));
+const historical404 = new Map();
+// Assinatura dos pares de ID editorial e URL legada, medidos após a revisão institucional da Sessão 7.
+const legacyDigest = '5b6bcb17068a3421f2560ae98f018d41c69fb147aebc32d02f0f503ab5983ec2';
 const checked = new Set();
 
 const categoryCounts = new Map();
@@ -65,18 +71,29 @@ async function checkFile(file) {
 async function checkSources() {
   const files = await readdir('src/content', { recursive: true });
   const sources = files.filter(name => name.endsWith('.md'));
-  assert.equal(sources.length, archive.size);
+  assert.equal(sources.length, archive.size + nativePages.size);
   const remaining = new Map(archive);
+  const remainingNative = new Map(nativePages);
   for (const file of sources) {
     const text = await readFile(join('src/content', file), 'utf8');
     const data = parse(text.split(/^---$/m)[1]);
-    const item = remaining.get(data.wordpressId);
-    assert.ok(item, 'ID ausente, repetido ou fora do acervo.');
-    remaining.delete(data.wordpressId);
+    let item;
+    let itemId;
+    if (data.wordpressId === undefined) {
+      item = remainingNative.get(data.path);
+      assert.ok(item, 'Página nativa inesperada ou repetida: ' + data.path);
+      remainingNative.delete(data.path);
+      itemId = 0;
+    } else {
+      item = remaining.get(data.wordpressId);
+      assert.ok(item, 'ID ausente, repetido ou fora do acervo.');
+      remaining.delete(data.wordpressId);
+      itemId = data.wordpressId;
+    }
     assert.equal(data.title, item.title);
     assert.equal(data.pubDate, item.pubDate);
     assert.equal(data.draft ?? false, false);
-    privacy(text, data.wordpressId);
+    privacy(text, itemId);
     assert.equal(file, sourceFile(item));
     if (item.type === 'post') {
       assert.equal(data.slug, item.slug);
@@ -101,6 +118,8 @@ async function checkSources() {
     }
     assert.ok(!/<!--|<(?:script|iframe|form)\b/i.test(text), 'Marcação editorial inesperada.');
   }
+  assert.equal(remaining.size, 0);
+  assert.equal(remainingNative.size, 0);
 
   assert.equal(yearCounts.size, 12);
   assert.equal(categoryCounts.size, 46);
@@ -237,6 +256,8 @@ async function checkHtml(policy) {
       for (const img of Array.from(doc.querySelectorAll('img'))) {
         const src = img.getAttribute('src') ?? '';
         assert.ok(src.startsWith('/midia/'), 'Imagem fora de /midia/ em ' + item.id + ': ' + src);
+        assert.ok(img.hasAttribute('alt') && img.getAttribute('alt').trim().length > 0,
+          'Atributo alt ausente ou vazio em ' + (item.id || path) + ': ' + src);
         assert.equal(img.getAttribute('loading'), 'lazy');
         assert.equal(img.getAttribute('decoding'), 'async');
       }
@@ -254,6 +275,11 @@ async function checkHtml(policy) {
       const value = element.getAttribute('href') ?? element.getAttribute('src');
       const url = new URL(value, siteUrl(path));
       if (element.localName === 'a') {
+        if (url.protocol === 'mailto:') {
+          assert.equal(url.pathname.toLowerCase(), PUBLIC_CONTACT_EMAIL, 'mailto não autorizado em ' + path);
+          assert.ok(path === '/contato/' || path === '/aviso-de-privacidade-geral/', 'mailto fora de página autorizada: ' + path);
+          continue;
+        }
         assert.ok(['http:', 'https:'].includes(url.protocol) && !url.username && !url.password);
         const archivedLink = item && element.closest('.prose');
         if (url.hostname.replace(/^www\./, '') !== new URL(SITE_URL).hostname) {
@@ -354,6 +380,9 @@ function checkHtaccessRules(htaccess) {
   assert.ok(htaccess.includes('AddType application/rss+xml .xml'));
   assert.ok(htaccess.includes('AddCharset utf-8 .xml'));
   assert.ok(htaccess.includes('ForceType application/xml'));
+  assert.ok(htaccess.includes('AddType application/pdf .pdf'));
+  assert.ok(htaccess.includes('Header always set Cross-Origin-Opener-Policy "same-origin"'));
+  assert.ok(htaccess.includes('Header always set Cross-Origin-Resource-Policy "same-origin"'));
 
   const legacySection = htaccess.split('# HTTP e www chegam ao HTTPS canônico')[0];
   const validTargets = new Set([...routes.keys(), RSS_PATH]);
@@ -472,6 +501,29 @@ async function checkSearch() {
   }
 }
 
+async function checkDistHygiene() {
+  const files = await readdir('dist', { recursive: true });
+  const emailRe = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
+  // Exceção documentada (S7-4B): bundles padrão de UI do Pagefind não carregados pelo site.
+  const unusedPagefindUi = new Set([
+    'pagefind/pagefind-ui.js',
+    'pagefind/pagefind-component-ui.js',
+  ]);
+  for (const rel of files) {
+    assert.ok(!rel.endsWith('.map'), 'Source map inesperado em dist/: ' + rel);
+    if (!/\.(?:html|css|js|mjs|xml|txt|json)$/i.test(rel)) continue;
+    const text = await readFile(join('dist', rel), 'utf8');
+    if (/\.(?:css|js|mjs)$/i.test(rel)) {
+      assert.ok(!/sourceMappingURL/i.test(text), 'sourceMappingURL inesperado em dist/' + rel);
+    }
+    if (unusedPagefindUi.has(rel)) continue;
+    for (const match of text.matchAll(emailRe)) {
+      const found = match[0].toLowerCase();
+      assert.equal(found, PUBLIC_CONTACT_EMAIL, 'E-mail inesperado em dist/' + rel);
+    }
+  }
+}
+
 const htaccess = await readFile('dist/.htaccess', 'utf8');
 assert.equal(htaccess, await renderHtaccess('dist'), 'Regras ou hashes divergentes do build.');
 const policy = readCsp(htaccess);
@@ -490,5 +542,6 @@ await checkSitemap(indexableRoutes);
 await checkRss();
 checkHtaccessRules(htaccess);
 await checkMedia();
+await checkDistHygiene();
 await checkSearch();
-console.log('2370 HTMLs, 1351 URLs no sitemap, 30 itens no RSS, robots.txt, .htaccess, 46 categorias, 1481 tags, 12 anos, 31 páginas de blog, 176 mídias (0 EXIF), 25 documentos, links, canonical, noindex, tema, 2 WOFF2, CSP, HSTS e 796 documentos Pagefind em pt-br conferidos.');
+console.log('2370 HTMLs, 1351 URLs no sitemap, 30 itens no RSS, robots.txt, .htaccess, 46 categorias, 1481 tags, 12 anos, 31 páginas de blog, 176 mídias (0 EXIF), 25 documentos, higiene de dist/, links, canonical, noindex, tema, 2 WOFF2, CSP, HSTS, COOP/CORP e 796 documentos Pagefind em pt-br conferidos.');

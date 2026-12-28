@@ -167,7 +167,7 @@ test('o lote integral exige inventário completo e preserva a página inicial li
   assert.match(home.text, /path: "\/"/);
   assert.doesNotMatch(home.body, /metaslider/);
   assert.ok(archive.get(146055).title.startsWith('['));
-  assert.equal(archive.size, 796);
+  assert.equal(archive.size, 795);
 });
 
 test('campos descartados não deixam avisos órfãos; texto editorial pode conter marca neutra', () => {

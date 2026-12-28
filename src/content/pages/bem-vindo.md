@@ -25,19 +25,19 @@ Para além das áreas da **política** e do **direito**, também tenho relaç�
 
 ### _Estrutura do site_
 
-Se você quiser saber um pouco mais sobre mim, basta clicar [neste link](http://profmatheus.com/sobre-o-autor/) ou na página _Sobre o autor_, no menu acima.
+Se você quiser saber um pouco mais sobre mim, basta clicar [neste link](/sobre-o-autor/) ou na página _Sobre o autor_, no menu acima.
 
-Por outro lado, se você quiser saber um pouquinho da história do site basta [entrar aqui](http://profmatheus.com/sobre-o-site/) ou ainda na parte _Sobre este site_.
+Por outro lado, se você quiser saber um pouquinho da história do site basta [entrar aqui](/sobre-o-site/) ou ainda na parte _Sobre o site_.
 
-Convido você a ver alguns dos livros que já publiquei, seja individualmente, seja com amigos e colegas. Para tanto basta [clicar aqui](http://profmatheus.com/livros/).
+Convido você a ver alguns dos livros que já publiquei, seja individualmente, seja com amigos e colegas. Para tanto basta [clicar aqui](/sobre-o-autor/livros/).
 
-Coloquei também uma opção em que você pode ver quais cursos estou promovendo no momento. Pra isso é só clicar [neste link](http://profmatheus.com/cursos/). E ainda há a possibilidade de ver em quais eventos acadêmicos estou participando. É só ir diretamente por [este link](http://profmatheus.com/eventos/).
+Coloquei também uma opção em que você pode ver os cursos que já promovi. Pra isso é só clicar [neste link](/sobre-o-autor/cursos/).
 
-Disponibilizo também aqui no site uma série de artigos sobre temas diversos relacionados às áreas da **política**, do **direito** e da **tecnologia**. Isto, é claro, além de outros textos de cunho filosófico e/ou sociológico. Você pode ter acesso a este material [clicando aqui](http://profmatheus.com/blog/) ou no item _Blog_ no menu.
+Disponibilizo também aqui no site uma série de artigos sobre temas diversos relacionados às áreas da **política**, do **direito** e da **tecnologia**. Isto, é claro, além de outros textos de cunho filosófico e/ou sociológico. Você pode ter acesso a este material [clicando aqui](/blog/) ou no item _Blog_ no menu.
 
-Você pode também se inscrever no meu [Canal no YouTube](http://bit.ly/YTProfMatheusPassos), pode curtir minha [página no Facebook](http://www.facebook.com/profmatheus) ou pode ainda entrar em contato comigo via [Twitter](http://www.twitter.com/profmatheus) ou [Google+](https://plus.google.com/111131391680884176554). Ah, e tenho também um perfil no [Instagram](http://www.instagram.com/profmatheuspassos).
+Você pode também se inscrever no meu [Canal no YouTube](http://bit.ly/YTProfMatheusPassos), pode curtir minha [página no Facebook](http://www.facebook.com/profmatheus) ou pode ainda entrar em contato comigo via [Twitter](http://www.twitter.com/profmatheus). Ah, e tenho também um perfil no [Instagram](http://www.instagram.com/profmatheuspassos).
 
-Para terminar, quero agradecer pela sua presença por aqui e me colocar à disposição para conversarmos sobre temas relacionados à **política**, ao **direito** e à **tecnologia**. Basta [entrar em contato](http://profmatheus.com/contato/) que terei a maior satisfação em ouvir suas ideias!
+Para terminar, quero agradecer pela sua presença por aqui e me colocar à disposição para conversarmos sobre temas relacionados à **política**, ao **direito** e à **tecnologia**. Basta [entrar em contato](/contato/) que terei a maior satisfação em ouvir suas ideias!
 
 Obrigado pela sua presença!
 
