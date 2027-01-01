@@ -1,6 +1,6 @@
 # profmatheus.com
 
-Acervo estático em português do Brasil publicado em `https://profmatheus.com` para preservar textos, páginas, mídias, datas originais e caminhos históricos de Matheus Passos, preparado para consulta contínua e eventuais novas publicações em Markdown.
+Acervo de Direito e Tecnologia migrado de WordPress para Astro, com preservação de URLs, datas originais e mídias. O site é estático e usa Pagefind para busca no navegador. Os testes cobrem rotas, redirecionamentos, RSS e sitemap.
 
 ## Estado atual
 
@@ -150,3 +150,9 @@ Ao adicionar o primeiro novo post, nova página ou nova mídia no futuro:
 - [Plano de migração](docs/plano-migracao.md) *(histórico da migração)*
 - [Inventário do WordPress](docs/inventario-wordpress.md) *(histórico da migração)*
 - [Mapa de URLs](docs/mapa-urls.md) *(histórico da migração)*
+
+## Licenças
+
+- **Código do site**, incluindo componentes, estilos, scripts e configurações: [MIT](LICENSE).
+- **Textos e demais materiais autorais do acervo:** [CC BY-NC-ND 4.0](LICENSE-CONTEUDO.md).
+- **Materiais de terceiros:** seguem os termos dos respectivos titulares.
